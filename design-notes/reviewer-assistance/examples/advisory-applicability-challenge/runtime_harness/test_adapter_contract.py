@@ -13,6 +13,7 @@ from adapter_contract import (
     ToolCallRequest,
     ToolDefinition,
     ToolResult,
+    ToolExecutor,
     Usage,
     canonical_digest,
     dispatch_through_broker,
@@ -33,10 +34,10 @@ class FakeAdapter:
         self.closed = False
         self.continuations: list[Sequence[ToolResult]] = []
 
-    def start_run(self, request: AdapterRequest) -> AdapterTurn:
+    def start_run(self, request: AdapterRequest, tool_executor: ToolExecutor) -> AdapterTurn:
         return self.first_turn
 
-    def continue_run(self, continuation_state: Any, tool_results: Sequence[ToolResult]) -> AdapterTurn:
+    def continue_run(self, continuation_state: Any, tool_results: Sequence[ToolResult], tool_executor: ToolExecutor) -> AdapterTurn:
         self.continuations.append(tool_results)
         return self.next_turn
 
@@ -157,9 +158,10 @@ class AdapterContractTests(unittest.TestCase):
     def test_fake_adapter_conforms_to_provider_protocol(self):
         adapter = FakeAdapter(AdapterTurn(final_text="ok"))
         self.assertIsInstance(adapter, ProviderAdapter)
-        turn = adapter.start_run(self.request())
+        dispatcher = BrokerDispatcher(InstrumentedRuntime(), max_tool_calls=6)
+        turn = adapter.start_run(self.request(), dispatcher)
         self.assertEqual(turn.final_text, "ok")
-        next_turn = adapter.continue_run(turn.continuation_state, [])
+        next_turn = adapter.continue_run(turn.continuation_state, [], dispatcher)
         self.assertEqual(next_turn.final_text, "completed")
         adapter.close_run(turn.continuation_state)
         self.assertTrue(adapter.closed)
@@ -186,7 +188,7 @@ class AdapterContractTests(unittest.TestCase):
         import inspect
         self.assertEqual(
             list(inspect.signature(FakeAdapter.start_run).parameters),
-            ["self", "request"],
+            ["self", "request", "tool_executor"],
         )
         self.assertNotIn("runtime", inspect.signature(FakeAdapter.start_run).parameters)
 
