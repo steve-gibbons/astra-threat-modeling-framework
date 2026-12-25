@@ -46,9 +46,10 @@ This addendum records implementation progress after the parent field guide's roa
 - Six offline fake-SDK tests exercise the custom-tool bridge, schema-denial path, pre-tool hook, session configuration, usage/quota capture, cleanup, and timeout handling. The SDK itself is imported lazily; no live credentials are needed for these tests.
 - `copilot-sdk-requirements.txt` pins optional `github-copilot-sdk==1.0.35` (Python 3.11+). It is separate from the offline test dependencies. No live Copilot session has been run.
 - The Copilot path explicitly reports that `max_output_tokens` is not enforced by this adapter. The session AI-credit ceiling is a soft cap, and account quota snapshots are treated as observations rather than guaranteed real-time balances.
+- [GitHub Actions run #212](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51847860482) passed after the Copilot adapter scaffold was added: 14/14 schema/semantic tests, 18/18 provider-contract tests, six Copilot adapter fake-SDK tests, seven original runtime tests (31 runtime tests total), and the adversarial scenario. This validates adapter logic against fakes, not the installed Copilot SDK or a live account.
 - The design specifies native transcript retention, normalized events, provider-native usage/quota telemetry, frozen test inputs, human scoring, and staged implementation gates. No live adapters, credentials, or model runs have been implemented.
 
-**Stage 3 next gate:** verify the Copilot adapter scaffold and six fake-SDK tests in GitHub Actions. Then install the pinned SDK in an authenticated environment and run the synthetic fixture once, confirming the actual SDK version, model identity, custom-tool mediation, usage events, quota observations, and cleanup. Add OpenAI and Claude direct API adapters after the Copilot callback path has passed that live smoke test. Use only the synthetic fixture and document provider-specific data handling and retention before live calls.
+**Stage 3 next gate:** install the pinned SDK in an authenticated environment and run the synthetic fixture once, confirming the actual SDK version, model identity, custom-tool mediation, usage events, quota observations, deadline behavior, and cleanup. Add OpenAI and Claude direct API adapters after the Copilot callback path has passed that live smoke test. Use only the synthetic fixture and document provider-specific data handling and retention before live calls.
 
 ## Stage 4 — Tribal knowledge
 
@@ -74,7 +75,7 @@ This addendum records implementation progress after the parent field guide's roa
 
 ## Current recommended sequence
 
-1. Validate the Copilot SDK adapter scaffold in CI, then run its authenticated synthetic smoke test; prove broker-only custom-tool execution and capture quota/usage telemetry.
+1. Run the authenticated Copilot SDK synthetic smoke test; prove broker-only custom-tool execution and capture quota/usage telemetry.
 2. Implement OpenAI Responses API and Anthropic Messages API adapters against the same contract.
 3. Run repeated frozen synthetic tests and human-score the outputs, reporting model behavior separately from runtime enforcement.
 4. Run the multi-agent reconciliation challenge with genuinely independent workers.
