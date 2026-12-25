@@ -17,7 +17,7 @@
     "F-01",
     "F-03"
   ],
-  "epistemic_status": "documented_claim",
+  "epistemic_status": "documented_and_reported",
   "interpretation": "Tool existence is stated; implementation and authorization are not supplied.",
   "reviewer_action": "Request tool schema, caller identity, input validation, and audit behavior."
 }
