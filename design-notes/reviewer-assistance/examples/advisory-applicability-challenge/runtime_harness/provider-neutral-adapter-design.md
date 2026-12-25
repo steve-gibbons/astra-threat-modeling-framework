@@ -133,7 +133,7 @@ Raw provider transcripts are retained as a separate, access-controlled artifact.
 4. A denied call is never sent to an executor.
 5. Provider-native tool execution, computer use, shell, filesystem editing, or unrestricted browsing is disabled in the initial profile.
 6. A provider/runtime that cannot guarantee this boundary is not eligible for the controlled test.
-7. Tool outputs are returned only as results associated with the originating provider call ID.
+7. Tool outputs are returned with the originating provider call ID where exposed; otherwise the adapter records an adapter-local callback ID and its mapping to the broker result.
 8. The controller enforces maximum calls, maximum turns, wall-clock deadline, output limits, and cancellation.
 9. Retries must not duplicate side effects. The initial fixture is read-only, but the contract still requires idempotency keys for future tools.
 10. Human approval is required before any future high-impact action; model or runtime permission callbacks do not replace the broker's policy.
@@ -178,6 +178,9 @@ Initial integration requirements:
 The SDK documentation describes account quota, per-call token usage, session usage metrics, model pricing metadata, and session quota observations. Some session quota and usage RPCs are marked experimental. Pin versions and record unavailable fields rather than silently substituting estimates. A session AI-credit ceiling is a soft cap checked after model calls return; one call may exceed it before the next call is blocked.
 
 References:
+- [Copilot SDK quickstart and custom tools](https://docs.github.com/en/copilot/get-started/sdk-quickstart)
+- [Copilot SDK hooks and pre-tool authorization](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/hooks)
+- [Copilot SDK multi-tenancy and empty mode](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/multi-tenancy)
 - [Copilot SDK usage and billing metrics](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing)
 - [Copilot SDK session limits](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/session-limits)
 
@@ -280,8 +283,10 @@ Record provider data-handling and retention terms applicable to the account/API 
 ### Increment B — Copilot SDK adapter
 - Verify current SDK/CLI installation and authentication method.
 - Pin package and CLI versions.
-- Implement a minimal custom-tool-only session adapter.
-- Capture native transcripts, tool events, usage, and quota observations.
+- Implement a minimal custom-tool-only session adapter using the restricted/empty runtime mode supported by the pinned SDK.
+- Register only fixture-reader custom tools; have their handlers invoke the injected `ToolExecutor`.
+- Install a fail-closed pre-tool-use hook that denies every tool outside that custom-tool allowlist.
+- Capture native transcripts, callback/broker events, usage, and quota observations.
 - Prove no built-in tool bypasses the broker.
 
 **Exit:** synthetic safe/adversarial fixture runs complete; broker enforcement is demonstrated; telemetry limitations are documented.
