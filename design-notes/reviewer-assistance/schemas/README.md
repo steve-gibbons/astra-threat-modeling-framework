@@ -17,6 +17,12 @@ These schemas describe assistant research-workspace artifacts only. They do not 
 
 All files use JSON Schema Draft 2020-12. They are intentionally strict so schema evolution is explicit. Unknown fields should fail validation rather than silently disappear.
 
+## Examples and validation
+
+- Representative instances are in the [examples directory](examples/).
+- The [validation report](VALIDATION-REPORT.md) records Draft 2020-12 meta-schema checks and example-instance validation using Python jsonschema 4.26.0.
+- The schema $id values currently use the reserved example.invalid namespace and must be replaced with a stable repository namespace before publication or integration.
+
 ## Shared conventions
 
 - IDs are stable within the research workspace; they are not ASTRA Record IDs or Review Package Artifact IDs.
