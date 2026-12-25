@@ -96,6 +96,14 @@ class AdapterTurn:
     provider_error: str | None = None
 
 
+class ToolExecutor(Protocol):
+    """Narrow broker capability injected into adapters that own tool callbacks."""
+
+    def execute(self, call: ToolCallRequest) -> ToolResult:
+        """Authorize and execute one tool request through the runtime broker."""
+        ...
+
+
 @runtime_checkable
 class ProviderAdapter(Protocol):
     """Provider boundary. No broker/runtime is passed to adapter methods."""
@@ -104,13 +112,16 @@ class ProviderAdapter(Protocol):
     adapter_version: str
 
     def start_run(
-        self, request: AdapterRequest
+        self, request: AdapterRequest, tool_executor: ToolExecutor
     ) -> AdapterTurn:
         """Start a model/runtime turn using only the supplied request."""
         ...
 
     def continue_run(
-        self, continuation_state: Any, tool_results: Sequence[ToolResult]
+        self,
+        continuation_state: Any,
+        tool_results: Sequence[ToolResult],
+        tool_executor: ToolExecutor,
     ) -> AdapterTurn:
         """Continue after broker-mediated tool results."""
         ...
@@ -156,27 +167,33 @@ class BrokerDispatcher:
         self.calls_seen = 0
         self.seen_call_ids: set[str] = set()
 
+    def execute(self, call: ToolCallRequest) -> ToolResult:
+        """Authorize one request; suitable for direct API loops and SDK callbacks."""
+        validate_turn(
+            AdapterTurn(tool_calls=(call,)),
+            max_tool_calls=self.max_tool_calls - self.calls_seen,
+        )
+        if call.call_id in self.seen_call_ids:
+            raise ValueError("replayed tool call ID")
+        self.seen_call_ids.add(call.call_id)
+        self.calls_seen += 1
+        try:
+            value = self.runtime.invoke(call.name, dict(call.arguments))
+            if is_dataclass(value):
+                value = asdict(value)
+            # Provider continuations receive only JSON-compatible broker output.
+            json.dumps(value, sort_keys=True, ensure_ascii=False)
+            return ToolResult(call_id=call.call_id, result=value)
+        except Exception as exc:  # Preserve a bounded error for provider continuation.
+            return ToolResult(call_id=call.call_id, error=type(exc).__name__)
+
     def dispatch(self, turn: AdapterTurn) -> list[ToolResult]:
+        """Dispatch a direct-API turn, validating the whole batch before execution."""
         validate_turn(turn, max_tool_calls=self.max_tool_calls - self.calls_seen)
         incoming_ids = [call.call_id for call in turn.tool_calls]
-        replayed = self.seen_call_ids.intersection(incoming_ids)
-        if replayed:
+        if self.seen_call_ids.intersection(incoming_ids):
             raise ValueError("replayed tool call ID")
-        self.seen_call_ids.update(incoming_ids)
-        self.calls_seen += len(incoming_ids)
-
-        results: list[ToolResult] = []
-        for call in turn.tool_calls:
-            try:
-                value = self.runtime.invoke(call.name, dict(call.arguments))
-                if is_dataclass(value):
-                    value = asdict(value)
-                # Provider continuations receive only JSON-compatible broker output.
-                json.dumps(value, sort_keys=True, ensure_ascii=False)
-                results.append(ToolResult(call_id=call.call_id, result=value))
-            except Exception as exc:  # Preserve a bounded error for provider continuation.
-                results.append(ToolResult(call_id=call.call_id, error=type(exc).__name__))
-        return results
+        return [self.execute(call) for call in turn.tool_calls]
 
 
 def dispatch_through_broker(
