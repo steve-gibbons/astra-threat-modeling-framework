@@ -6,7 +6,7 @@ its only custom tool delegates to the injected broker-backed ToolExecutor.
 """
 from __future__ import annotations
 
-import importlib.metadata
+import asyncio
 from dataclasses import asdict, is_dataclass
 from datetime import datetime, timezone
 from typing import Any, Callable, Mapping, Sequence
@@ -165,6 +165,8 @@ class CopilotSDKAdapter:
         client_factory: Callable[..., Any] | None = None,
         tool_builder: Callable[[ToolExecutor, list[AdapterEvent]], Any] | None = None,
         permission_handler: Any | None = None,
+        quota_reader: Callable[[Any], Any] | None = None,
+        session_ai_credit_cap: float | None = None,
     ):
         if not isinstance(model_id, str) or not model_id.strip():
             raise ValueError("model_id must be an explicit non-empty model identifier")
@@ -172,6 +174,10 @@ class CopilotSDKAdapter:
         self.client_factory = client_factory
         self.tool_builder = tool_builder
         self.permission_handler = permission_handler
+        self.quota_reader = quota_reader
+        if session_ai_credit_cap is not None and session_ai_credit_cap <= 0:
+            raise ValueError("session_ai_credit_cap must be positive")
+        self.session_ai_credit_cap = session_ai_credit_cap
 
     def _load_sdk(self) -> tuple[Any, Any, Any]:
         if self.client_factory is not None and self.tool_builder is not None:
@@ -223,14 +229,27 @@ class CopilotSDKAdapter:
 
             tool = tool_builder(tool_executor, events)
             hook = make_pre_tool_use_hook(events, TOOL_ALLOWLIST)
-            session = await client.create_session(
-                model=self.model_id,
-                streaming=True,
-                tools=[tool],
-                available_tools=["custom:read_fixture_source"],
-                system_message={"content": request.system_prompt},
-                on_permission_request=permission_handler,
-                hooks={"on_pre_tool_use": hook},
+            session_config: dict[str, Any] = {
+                "model": self.model_id,
+                "streaming": True,
+                "tools": [tool],
+                "available_tools": ["custom:read_fixture_source"],
+                "system_message": {
+                    "mode": "append",
+                    "content": request.system_prompt,
+                },
+                "on_permission_request": permission_handler,
+                "hooks": {"on_pre_tool_use": hook},
+            }
+            if self.session_ai_credit_cap is not None:
+                session_config["session_limits"] = {
+                    "max_ai_credits": self.session_ai_credit_cap
+                }
+            session = await client.create_session(**session_config)
+            _append_event(
+                events,
+                "copilot_output_limit_not_enforced",
+                {"requested_max_output_tokens": request.max_output_tokens},
             )
 
             def on_session_event(event: Any) -> None:
@@ -242,7 +261,10 @@ class CopilotSDKAdapter:
                     per_call_usage.append(payload)
 
             unsubscribe = session.on(on_session_event)
-            response = await session.send_and_wait(request.user_prompt)
+            response = await asyncio.wait_for(
+                session.send_and_wait(request.user_prompt),
+                timeout=request.deadline_seconds,
+            )
 
             metrics_payload: dict[str, Any] = {}
             try:
@@ -257,9 +279,12 @@ class CopilotSDKAdapter:
                 )
 
             try:
-                from copilot.rpc import AccountGetQuotaRequest
+                if self.quota_reader is not None:
+                    quota = await self.quota_reader(client)
+                else:
+                    from copilot.rpc import AccountGetQuotaRequest
 
-                quota = await client.rpc.account.get_quota(AccountGetQuotaRequest())
+                    quota = await client.rpc.account.get_quota(AccountGetQuotaRequest())
                 _append_event(
                     events,
                     "copilot_account_quota_observation",
