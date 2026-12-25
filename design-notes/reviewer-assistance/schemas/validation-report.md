@@ -28,7 +28,7 @@ The repository now contains:
 - `requirements.txt`: PyYAML and jsonschema dependencies.
 - `tests/test-run-record.md`: records the isolated unit-test execution.
 
-Seven semantic helper unit tests passed in an isolated local harness; the validator module also passed Python bytecode compilation. The suite includes a workspace-wide identifier-collision case. The full `main()` path has not yet been run against the committed repository fixture tree, and the 21 migrated instances have not yet undergone the complete schema-validation run. See the [unit-test run record](tests/test-run-record.md).
+Seven semantic helper unit tests passed in an isolated local harness built from a mirror of the committed helper logic and test cases; the harness copy passed Python bytecode compilation. The suite includes a workspace-wide identifier-collision case. The checked-in validator itself has not yet been executed against the repository fixture tree. The full `main()` path has not yet been run against the committed repository fixture tree, and the 21 migrated instances have not yet undergone the complete schema-validation run. See the [unit-test run record](tests/test-run-record.md).
 
 ## 4. Explicit semantic boundary
 
