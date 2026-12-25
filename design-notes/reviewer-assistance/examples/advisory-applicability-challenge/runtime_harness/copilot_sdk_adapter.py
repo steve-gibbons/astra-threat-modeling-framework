@@ -167,7 +167,6 @@ class CopilotSDKAdapter:
         client_factory: Callable[..., Any] | None = None,
         tool_builder: Callable[[ToolExecutor, list[AdapterEvent]], Any] | None = None,
         permission_handler: Any | None = None,
-        quota_reader: Callable[[Any], Any] | None = None,
         session_ai_credit_cap: float | None = None,
         base_directory: str | None = None,
     ):
@@ -177,7 +176,6 @@ class CopilotSDKAdapter:
         self.client_factory = client_factory
         self.tool_builder = tool_builder
         self.permission_handler = permission_handler
-        self.quota_reader = quota_reader
         if session_ai_credit_cap is not None and (
             not math.isfinite(session_ai_credit_cap) or session_ai_credit_cap < 30
         ):
@@ -311,28 +309,43 @@ class CopilotSDKAdapter:
                 )
 
             try:
-                if self.quota_reader is not None:
-                    quota = await self.quota_reader(client)
-                else:
-                    from copilot.rpc import AccountGetQuotaRequest
-
-                    quota = await client.rpc.account.get_quota(AccountGetQuotaRequest())
+                refreshed_quota = await session.rpc.quota.refresh()
                 _append_event(
                     events,
-                    "copilot_account_quota_observation",
+                    "copilot_session_quota_refresh",
                     {
                         "observed_at_utc": datetime.now(timezone.utc).isoformat(),
-                        "source": "account.get_quota",
-                        "cache_semantics": "runtime snapshot; not assumed real-time",
-                        "data": _json_payload(quota),
+                        "data": _json_payload(refreshed_quota),
                     },
                 )
             except Exception as exc:
                 _append_event(
                     events,
-                    "copilot_account_quota_unavailable",
-                    {"observed_at_utc": datetime.now(timezone.utc).isoformat(),
-                     "error_type": type(exc).__name__},
+                    "copilot_session_quota_refresh_unavailable",
+                    {
+                        "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+                        "error_type": type(exc).__name__,
+                    },
+                )
+            try:
+                quota_projection = await session.rpc.quota.get()
+                _append_event(
+                    events,
+                    "copilot_session_quota_observation",
+                    {
+                        "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+                        "source": "session.rpc.quota.get",
+                        "data": _json_payload(quota_projection),
+                    },
+                )
+            except Exception as exc:
+                _append_event(
+                    events,
+                    "copilot_session_quota_unavailable",
+                    {
+                        "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+                        "error_type": type(exc).__name__,
+                    },
                 )
 
             input_tokens = sum(_number(item.get("input_tokens")) or 0 for item in per_call_usage)
