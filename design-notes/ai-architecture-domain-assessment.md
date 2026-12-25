@@ -2,7 +2,7 @@
 
 **Status:** Research assessment — proposed architecture guidance, not ratified ASTRA methodology  
 **Period examined:** 9 May 2025–25 December 2026  
-**Baseline:** ASTRA Practitioner’s Manual v1.2.0; current v1.3.0 work remains separate  
+**Baseline reviewed:** ASTRA Practitioner’s Manual v1.2.0. Reconcile this research note against subsequent Manual revisions before treating it as current  
 **Purpose:** Determine whether AI introduces genuinely new architectural domains for ASTRA or primarily extends existing security concerns.
 
 ---
