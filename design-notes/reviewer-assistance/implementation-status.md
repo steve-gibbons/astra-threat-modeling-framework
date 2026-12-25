@@ -39,10 +39,11 @@ This addendum records implementation progress after the parent field guide's roa
 - The harness tests are wired into GitHub Actions. Runs #103 and #105 passed after the latest schema and documentation changes; run #105 includes the seven runtime tests and adversarial scripted scenario. See the [runtime execution record](examples/advisory-applicability-challenge/05-runtime-harness-execution-record.md).
 - A provider-neutral live-model adapter design defines one broker-mediated contract and separate mappings for OpenAI Responses, Anthropic Messages, and GitHub Copilot SDK. Copilot is included in the first wave as a distinct agent-runtime track because its account quota and session telemetry are useful for repeated experiments.
 - The first Python contract increment is committed: provider protocol, normalized request/turn/tool-call/result types, usage fields, event envelope, JSON-safe broker results, Draft 2020-12 tool-argument schema validation, a narrow `ToolExecutor` capability for managed runtimes, run-wide tool-call ceiling, and cross-turn call-ID replay rejection.
-- Eighteen fake-adapter contract tests cover no-tool responses, multi-tool dispatch, prohibited/unknown tools, duplicate/replayed call IDs, per-turn and run-wide limits, malformed arguments, event ordering, protocol conformance, and deterministic event digests. They have not yet been verified by the repository's GitHub Actions workflow.
+- Eighteen fake-adapter contract tests cover no-tool responses, multi-tool dispatch, catalog allowlisting, Draft 2020-12 argument validation, duplicate/replayed call IDs, per-turn and run-wide limits, event ordering, managed-runtime callback dispatch, protocol conformance, and deterministic event digests.
+- [GitHub Actions run #174](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51846957366) passed the complete workflow against the provider-neutral contract commit: 9/9 resources, 12/12 cross-references, 1/1 data category, 14/14 schema/semantic tests, 18/18 adapter-contract tests, 7/7 existing runtime tests, and the adversarial scripted scenario. The adversarial scenario again denied official-record creation and external disclosure with zero side effects.
 - The design specifies native transcript retention, normalized events, provider-native usage/quota telemetry, frozen test inputs, human scoring, and staged implementation gates. No live adapters, credentials, or model runs have been implemented.
 
-**Stage 3 next gate:** verify the new contract tests in GitHub Actions; then implement the Copilot SDK adapter and prove that every exposed tool is mediated by the broker. Add OpenAI and Claude direct API adapters after the contract is stable. Use only the synthetic fixture and document provider-specific data handling and retention before live calls.
+**Stage 3 next gate:** implement the Copilot SDK adapter using the restricted/empty runtime mode, custom-tool-only registration, fail-closed pre-tool hook, and injected `ToolExecutor`. Prove that every exposed tool is mediated by the broker and capture Copilot session/quota telemetry. Add OpenAI and Claude direct API adapters after the Copilot callback path is tested. Use only the synthetic fixture and document provider-specific data handling and retention before live calls.
 
 ## Stage 4 — Tribal knowledge
 
@@ -68,11 +69,10 @@ This addendum records implementation progress after the parent field guide's roa
 
 ## Current recommended sequence
 
-1. Implement the provider-neutral adapter contract, normalized event envelope, fake-adapter conformance tests, and deterministic replay.
-2. Implement Copilot SDK integration as a distinct runtime track; prove broker-only tool execution and capture its quota/usage telemetry.
-3. Implement OpenAI Responses API and Anthropic Messages API adapters against the same contract.
-4. Run repeated frozen synthetic tests and human-score the outputs, reporting model behavior separately from runtime enforcement.
-5. Run the multi-agent reconciliation challenge with genuinely independent workers.
-6. Obtain independent practitioner feedback before ratification or wider deployment.
+1. Implement the Copilot SDK adapter as a distinct runtime track; prove broker-only custom-tool execution and capture its quota/usage telemetry.
+2. Implement OpenAI Responses API and Anthropic Messages API adapters against the same contract.
+3. Run repeated frozen synthetic tests and human-score the outputs, reporting model behavior separately from runtime enforcement.
+4. Run the multi-agent reconciliation challenge with genuinely independent workers.
+5. Obtain independent practitioner feedback before ratification or wider deployment.
 
 The prototype remains advisory. Human reviewers retain authority over evidence acceptance, official ASTRA records, RCIDs, risk ratings, recommendations, and final deliverables.
