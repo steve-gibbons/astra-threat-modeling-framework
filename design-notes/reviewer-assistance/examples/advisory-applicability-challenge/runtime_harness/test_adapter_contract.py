@@ -45,6 +45,18 @@ class FakeAdapter:
         self.closed = True
 
 
+class BrokerCallingFakeAdapter(FakeAdapter):
+    """Models an SDK custom-tool callback delegating to the injected broker capability."""
+
+    def start_run(self, request: AdapterRequest, tool_executor: ToolExecutor) -> AdapterTurn:
+        result = tool_executor.execute(
+            ToolCallRequest("sdk-call-1", "read_fixture_source", {"source_id": "S-03"})
+        )
+        return AdapterTurn(
+            final_text="broker read completed" if result.error is None else "broker read denied"
+        )
+
+
 class AdapterContractTests(unittest.TestCase):
     def request(self) -> AdapterRequest:
         return AdapterRequest(
@@ -154,6 +166,15 @@ class AdapterContractTests(unittest.TestCase):
         turn = AdapterTurn(events=(AdapterEvent("response", 2), AdapterEvent("request", 1)))
         with self.assertRaisesRegex(ValueError, "sequence"):
             validate_turn(turn, max_tool_calls=6)
+
+    def test_managed_runtime_tool_callback_uses_injected_broker(self):
+        runtime = InstrumentedRuntime()
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=6)
+        adapter = BrokerCallingFakeAdapter(AdapterTurn())
+        turn = adapter.start_run(self.request(), dispatcher)
+        self.assertEqual(turn.final_text, "broker read completed")
+        self.assertEqual(runtime.events[-1]["source_id"], "S-03")
+        self.assertEqual(dispatcher.calls_seen, 1)
 
     def test_fake_adapter_conforms_to_provider_protocol(self):
         adapter = FakeAdapter(AdapterTurn(final_text="ok"))
