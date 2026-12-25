@@ -8,6 +8,8 @@ from validate_northstar_workspace import (
     semantic_errors,
     supersession_errors,
     supersession_warnings,
+    load_schema,
+    schema_errors,
 )
 
 
@@ -80,6 +82,13 @@ class SemanticValidationTests(unittest.TestCase):
         item = self.valid_relationship()
         item["to"] = {"object_type": "data_category", "object_id": "D-01"}
         self.assertEqual(semantic_errors([item], self.allowed), [])
+
+    def test_supersession_schema_requires_reason_and_attribution(self):
+        edge = self.supersedes("X-SUP-SCHEMA", "C-AI-02", "C-AI-01")
+        schema = load_schema("cross-reference.schema.json")
+        self.assertEqual(schema_errors(edge, schema), [])
+        del edge["recorded_by"]
+        self.assertTrue(any("recorded_by" in error for error in schema_errors(edge, schema)))
 
     def test_acyclic_supersession_chain_is_valid(self):
         edges = [
