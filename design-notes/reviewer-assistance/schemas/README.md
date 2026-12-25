@@ -22,7 +22,7 @@ All files use JSON Schema Draft 2020-12. They are intentionally strict so schema
 - Representative instances are in the [examples directory](examples/).
 - The original nine-record subset is indexed in [northstar-subset](examples/northstar-subset/README.md).
 - The complete resource and cross-reference migration (9 resources, 12 relationships) is indexed in [northstar-complete](examples/northstar-complete/README.md).
-- The [workspace validator](validate_northstar_workspace.py), [unit tests](tests/test_validate_northstar_workspace.py), [dependency list](requirements.txt), and [unit-test run record](tests/test-run-record.md) are committed. Six semantic helper tests passed in an isolated harness; full workspace validation remains pending.
+- The [workspace validator](validate_northstar_workspace.py), [unit tests](tests/test_validate_northstar_workspace.py), [dependency list](requirements.txt), and [unit-test run record](tests/test-run-record.md) are committed. Seven semantic helper tests passed in an isolated harness; full workspace validation remains pending.
 - The [validation report](validation-report.md) distinguishes earlier executed checks from the new migration checks that still need execution.
 - The schema $id values currently use the reserved example.invalid namespace and must be replaced with a stable repository namespace before publication or integration.
 
