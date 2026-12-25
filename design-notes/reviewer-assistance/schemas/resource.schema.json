@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/astra/reviewer-assistance/0.1.0/resource.schema.json",
+  "title": "Reviewer-assistance resource",
+  "description": "A reusable source pointer and its bounded authority for reviewer research.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "resource_id", "title", "publisher", "source_class", "canonical_uri", "authority_for", "not_authority_for", "caveats"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "resource_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "publisher": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "source_class": { "enum": ["vendor_architecture_guidance", "vendor_product_documentation", "vendor_security_guidance", "government_publication", "standards_reference", "community_security_reference", "academic_research", "regulatory_text", "legal_guidance", "other"] },
+    "canonical_uri": { "type": "string", "format": "uri" },
+    "related_uris": { "type": "array", "items": { "type": "string", "format": "uri" }, "uniqueItems": true },
+    "publication_or_version": { "type": "string", "maxLength": 500 },
+    "last_verified_at": { "type": "string", "format": "date-time" },
+    "phases": { "type": "array", "items": { "enum": ["Align", "Study", "Target", "Review", "Analyze"] }, "uniqueItems": true },
+    "lenses": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 100 }, "uniqueItems": true },
+    "useful_for": { "type": "array", "items": { "type": "string", "maxLength": 1000 } },
+    "authority_for": { "type": "array", "minItems": 1, "items": { "type": "string", "maxLength": 1000 } },
+    "not_authority_for": { "type": "array", "minItems": 1, "items": { "type": "string", "maxLength": 1000 } },
+    "caveats": { "type": "array", "minItems": 1, "items": { "type": "string", "maxLength": 1000 } },
+    "freshness_policy": { "type": "string", "maxLength": 1000 },
+    "licence_or_access_note": { "type": "string", "maxLength": 1000 }
+  }
+}
