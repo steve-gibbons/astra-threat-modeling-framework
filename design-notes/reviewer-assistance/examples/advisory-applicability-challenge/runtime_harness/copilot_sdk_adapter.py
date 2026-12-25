@@ -233,6 +233,7 @@ class CopilotSDKAdapter:
                 runtime=RuntimeConnection.for_spawned_stdio(
                     base_directory=self.base_directory
                 ),
+                github={"use_logged_in_user": True},
             )
 
         return build_client, build_tool, lambda request, invocation: PermissionDecisionApproveOnce()
