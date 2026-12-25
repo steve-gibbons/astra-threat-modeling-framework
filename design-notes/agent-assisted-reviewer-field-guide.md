@@ -410,7 +410,7 @@ Starter index, not exhaustive or pre-approved. Verify applicability and current 
 | Resource | Useful when | Limitations |
 |---|---|---|
 | [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) | Enterprise cybersecurity outcomes and governance | Outcome framework, not architecture test procedure |
-| [NIST SP 800-53](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) | Security/privacy control objectives | Catalog; tailoring and implementation evidence matter |
+| [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) | Security/privacy control objectives | NIST announced Release 5.2.0 in August 2025; verify the current release and supplemental files before mapping. Tailoring and implementation evidence matter |
 | [NIST SP 800-30](https://csrc.nist.gov/pubs/sp/800/30/r1/final) | Risk assessment concepts | Do not conflate with ASTRA's risk scale |
 | [NIST SP 800-37](https://csrc.nist.gov/pubs/sp/800/37/r2/final) | RMF and authorization lifecycle | Formal RMF context may not apply to every engagement |
 | [NIST SP 800-160](https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final) | Systems security engineering | Specialist engineering reference, not a quick checklist |
@@ -469,7 +469,7 @@ Starter index, not exhaustive or pre-approved. Verify applicability and current 
 | Resource | Useful when | Limitations |
 |---|---|---|
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | AI risk governance and lifecycle | Does not establish model safety/security |
-| NIST Generative AI Profile | GenAI-specific risk considerations | Verify current profile and publication status |
+| [NIST Generative AI Profile (AI 600-1)](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) | GenAI-specific risk considerations | Published July 2024; verify current profile and publication status |
 | [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | LLM application threats and mitigations | Threat awareness, not complete AI assurance |
 | [MITRE ATLAS](https://atlas.mitre.org/) | AI/ML adversary behavior | Map to model, data, deployment, and tool architecture |
 | Model cards and provider model documentation | Intended use, evaluation, limitations, service behavior | Publisher disclosure, not independent validation |
