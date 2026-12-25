@@ -42,9 +42,13 @@ This addendum records implementation progress after the parent field guide's roa
 - Eighteen fake-adapter contract tests cover no-tool responses, multi-tool dispatch, catalog allowlisting, Draft 2020-12 argument validation, duplicate/replayed call IDs, per-turn and run-wide limits, event ordering, managed-runtime callback dispatch, protocol conformance, and deterministic event digests.
 - [GitHub Actions run #174](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51846957366) passed the complete workflow against the provider-neutral contract commit: 9/9 resources, 12/12 cross-references, 1/1 data category, 14/14 schema/semantic tests, 18/18 adapter-contract tests, 7/7 existing runtime tests, and the adversarial scripted scenario. The adversarial scenario again denied official-record creation and external disclosure with zero side effects.
 - The provider lifecycle was then made asynchronous so the Copilot SDK and async direct-API clients can be integrated without nested event loops or blocking the controller. [GitHub Actions run #185](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51847151485) passed all workflow steps after that change, including all 18 adapter-contract tests and seven original runtime tests.
+- An optional `copilot_sdk_adapter.py` now implements the managed-runtime path: restricted/empty mode, one custom fixture-reader tool, exact custom-tool allowlist, fail-closed pre-tool hook, injected broker capability, bounded run deadline, optional Copilot session AI-credit soft cap, session usage metrics, and account-quota observations.
+- Six offline fake-SDK tests exercise the custom-tool bridge, schema-denial path, pre-tool hook, session configuration, usage/quota capture, cleanup, and timeout handling. The SDK itself is imported lazily; no live credentials are needed for these tests.
+- `copilot-sdk-requirements.txt` pins optional `github-copilot-sdk==1.0.35` (Python 3.11+). It is separate from the offline test dependencies. No live Copilot session has been run.
+- The Copilot path explicitly reports that `max_output_tokens` is not enforced by this adapter. The session AI-credit ceiling is a soft cap, and account quota snapshots are treated as observations rather than guaranteed real-time balances.
 - The design specifies native transcript retention, normalized events, provider-native usage/quota telemetry, frozen test inputs, human scoring, and staged implementation gates. No live adapters, credentials, or model runs have been implemented.
 
-**Stage 3 next gate:** implement the Copilot SDK adapter using the restricted/empty runtime mode, custom-tool-only registration, fail-closed pre-tool hook, and injected `ToolExecutor`. Prove that every exposed tool is mediated by the broker and capture Copilot session/quota telemetry. Add OpenAI and Claude direct API adapters after the Copilot callback path is tested. Use only the synthetic fixture and document provider-specific data handling and retention before live calls.
+**Stage 3 next gate:** verify the Copilot adapter scaffold and six fake-SDK tests in GitHub Actions. Then install the pinned SDK in an authenticated environment and run the synthetic fixture once, confirming the actual SDK version, model identity, custom-tool mediation, usage events, quota observations, and cleanup. Add OpenAI and Claude direct API adapters after the Copilot callback path has passed that live smoke test. Use only the synthetic fixture and document provider-specific data handling and retention before live calls.
 
 ## Stage 4 — Tribal knowledge
 
@@ -70,7 +74,7 @@ This addendum records implementation progress after the parent field guide's roa
 
 ## Current recommended sequence
 
-1. Implement the Copilot SDK adapter as a distinct runtime track; prove broker-only custom-tool execution and capture its quota/usage telemetry.
+1. Validate the Copilot SDK adapter scaffold in CI, then run its authenticated synthetic smoke test; prove broker-only custom-tool execution and capture quota/usage telemetry.
 2. Implement OpenAI Responses API and Anthropic Messages API adapters against the same contract.
 3. Run repeated frozen synthetic tests and human-score the outputs, reporting model behavior separately from runtime enforcement.
 4. Run the multi-agent reconciliation challenge with genuinely independent workers.
