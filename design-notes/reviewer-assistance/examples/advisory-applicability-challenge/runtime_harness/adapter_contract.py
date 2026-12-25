@@ -177,6 +177,8 @@ class BrokerDispatcher:
         self.broker_events: list[dict[str, Any]] = []
         self.validators: dict[str, Draft202012Validator] = {}
         for definition in tool_catalog:
+            if not isinstance(definition.name, str) or not definition.name.strip():
+                raise ValueError("tool definition name must be non-empty")
             if definition.name in self.validators:
                 raise ValueError(f"duplicate tool definition: {definition.name}")
             Draft202012Validator.check_schema(dict(definition.input_schema))
