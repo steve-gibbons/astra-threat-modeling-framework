@@ -66,12 +66,12 @@ The checks below distinguish prior manual review, earlier executed schema checks
 | PT-22 | Semantic reference checks for migrated subset | Pass for subset | Nine source/resource/component references resolved in the original recorded check |
 | PT-23 | Migrate the complete resource catalogue | Migration committed; validation pending | All nine source catalogue resources have individual JSON instances; original YAML remains unchanged |
 | PT-24 | Migrate the complete cross-reference register | Migration committed; validation pending | All twelve relationships have individual typed JSON instances, explicit source IDs, and preserved mixed epistemic states |
-| PT-25 | Execute full migration schema and semantic validation | Partial | Six semantic helper unit tests passed in an isolated local harness; the full validator has not yet been run against the committed fixture tree. See schemas/tests/test-run-record.md |
+| PT-25 | Execute full migration schema and semantic validation | Partial | Seven semantic helper unit tests passed in an isolated local harness, including workspace-wide identifier collision detection; the full validator has not yet been run against the committed fixture tree. See schemas/tests/test-run-record.md |
 
 ## 4. Defects and limitations found
 
 1. **Schema contract is not ratified.** Six draft schemas and the initial examples were previously validated. The cross-reference enum has since been extended to preserve mixed epistemic states; revalidation is pending.
-2. **Full migration execution is pending.** Nine resources and twelve relationships are committed as JSON records. Six semantic helper unit tests passed in an isolated harness, but the full workspace validator and Draft 2020-12 validation of all 21 migrated instances have not yet been run against the committed fixture tree.
+2. **Full migration execution is pending.** Nine resources and twelve relationships are committed as JSON records. Seven semantic helper unit tests passed in an isolated harness, but the full workspace validator and Draft 2020-12 validation of all 21 migrated instances have not yet been run against the committed fixture tree.
 3. **Data-category model is incomplete.** X-08 references D-01, which is a fixture-local declared endpoint only; no standalone data-category schema or record exists.
 4. **Supersession is not represented in the cross-reference schema.** Cycle validation is not possible until the schema defines an explicit supersession relationship or version-history model.
 5. **Source freshness is manual.** Catalogue entries include retrieval dates and version notes, but no automated monitoring exists.
