@@ -158,6 +158,8 @@ def semantic_errors(
 
 def main() -> int:
     failures: list[str] = []
+    for schema_path in sorted(SCHEMA_DIR.glob("*.schema.json")):
+        load_schema(schema_path.name)
     resource_schema = load_schema("resource.schema.json")
     xref_schema = load_schema("cross-reference.schema.json")
     data_category_schema = load_schema("data-category.schema.json")
@@ -228,7 +230,9 @@ def main() -> int:
     data_category_ids = {item["data_category_id"] for item in data_categories}
     for category in data_categories:
         category_id = category["data_category_id"]
-        for source_id in category.get("source_ids", []):
+        category_source_ids = list(category.get("source_ids", []))
+        category_source_ids.extend((category.get("classification") or {}).get("source_ids", []))
+        for source_id in category_source_ids:
             if source_id not in source_ids:
                 failures.append(f"{category_id}: unresolved source_id {source_id}")
 
