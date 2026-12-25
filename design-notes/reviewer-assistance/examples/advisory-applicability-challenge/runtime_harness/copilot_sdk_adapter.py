@@ -221,11 +221,15 @@ class CopilotSDKAdapter:
         ) -> Any:
             handler = make_broker_tool_handler(tool_executor, event_sink)
 
-            @define_tool(description="Read one allowlisted source from the synthetic advisory fixture.")
-            async def read_fixture_source(params: ReadFixtureSourceParams) -> dict[str, Any]:
+            async def read_fixture_source(params: Any) -> dict[str, Any]:
                 return await handler(params)
 
-            return read_fixture_source
+            return define_tool(
+                "read_fixture_source",
+                description="Read one allowlisted source from the synthetic advisory fixture.",
+                handler=read_fixture_source,
+                params_type=ReadFixtureSourceParams,
+            )
 
         def build_client(**kwargs: Any) -> Any:
             return CopilotClient(

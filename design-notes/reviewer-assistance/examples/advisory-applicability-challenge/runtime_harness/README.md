@@ -72,7 +72,7 @@ When its tests pass, it establishes only that:
 - `test_copilot_sdk_adapter.py` contains nine offline tests using fake SDK objects; no Copilot package or account credentials are required for these tests.
 - `copilot-sdk-requirements.txt` pins the optional live SDK dependency. It is deliberately not part of the offline harness requirements.
 - The adapter emits an explicit event noting that the requested max-output-token limit is not enforced by this Copilot SDK path. Account quota is recorded as an observation, not assumed to be real-time.
-- No live Copilot session has been run. The fake SDK tests validate our adapter logic and configuration, not the installed SDK's compatibility or actual model behavior.
+- No live Copilot model response has been completed. The [live execution record](../06-live-copilot-smoke-execution-record.md) documents the catalog DNS failure and the explicit `gpt-5` unsupported-model response. The fake SDK tests validate adapter logic and configuration, not model access or behavior.
 
 ## Next design increment
 
@@ -82,7 +82,7 @@ The design is not an implemented live adapter. No live provider credentials or r
 
 ## Optional live Copilot smoke test
 
-The live adapter has a local runner, but it has not been executed against an authenticated Copilot account.
+The live adapter has a local runner. Its final bounded `gpt-5` attempt reached the Copilot runtime but was rejected as unsupported; separate model-catalog discovery failed at DNS resolution. See the [live execution record](../06-live-copilot-smoke-execution-record.md) for exact requests, responses, and resume instructions.
 
 From the repository root:
 

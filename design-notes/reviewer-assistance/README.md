@@ -47,6 +47,7 @@ It is deliberately a prototype, not a production agent, complete resource librar
 33. [Copilot SDK adapter offline tests](examples/advisory-applicability-challenge/runtime_harness/test_copilot_sdk_adapter.py)
 34. [Optional Copilot SDK dependency pin](examples/advisory-applicability-challenge/runtime_harness/copilot-sdk-requirements.txt)
 35. [Live Copilot synthetic smoke runner](examples/advisory-applicability-challenge/runtime_harness/run_copilot_smoke.py)
+36. [Live Copilot smoke execution record and resume gate](examples/advisory-applicability-challenge/06-live-copilot-smoke-execution-record.md)
 
 ## End-to-end flow
 
