@@ -195,7 +195,7 @@ For each lens, distinguish:
 
 ### 5.8 OT, cyber-physical systems, safety, and hazard analysis
 
-This is a high-consequence specialist area. The repository's emerging-technology architecture guidance already identifies complementary methods including ISA/IEC 62443, HAZOP, FMEA/FMECA, Fault Tree Analysis, LOPA, STPA, and MITRE ATT&CK for ICS. This matrix should link to that guidance and avoid creating a competing method catalogue.
+This is a high-consequence specialist area. The repository's [emerging-technology architecture profiles](emerging-technology-architecture-profiles.md) already identify complementary methods including ISA/IEC 62443, HAZOP, FMEA/FMECA, Fault Tree Analysis, LOPA, STPA, and MITRE ATT&CK for ICS. This matrix should remain the reviewer/competency index and avoid creating a competing method catalogue.
 
 | Lens / reference | Trigger / purpose | Candidate evidence | Boundary |
 |---|---|---|---|
@@ -212,7 +212,7 @@ This is a high-consequence specialist area. The repository's emerging-technology
 
 ### 5.9 AI, ML, LLM, and autonomous systems
 
-The repository already contains a separate AI architecture domain assessment with six candidate layers: model and learned behavior; data, knowledge, and context; orchestration, agency, and delegation; tools, connectors, and external action; runtime, infrastructure, and isolation; and evaluation, governance, and lifecycle.
+The repository already contains a separate [AI architecture domain assessment](ai-architecture-domain-assessment.md) with six candidate layers: model and learned behavior; data, knowledge, and context; orchestration, agency, and delegation; tools, connectors, and external action; runtime, infrastructure, and isolation; and evaluation, governance, and lifecycle.
 
 Use that assessment as the detailed source. This matrix adds reviewer capability and referral framing, not a duplicate AI checklist.
 
@@ -322,8 +322,8 @@ This section prevents the new matrix from duplicating or contradicting existing 
 | Topic | Existing repository coverage | Matrix treatment / remaining work |
 |---|---|---|
 | STRIDE and LINDDUN | Core ASTRA lenses and Manual context | Preserve as core; map reviewer competencies and evidence expectations |
-| Emerging technology and architecture profiles | Existing design note includes candidate lens selection, including OT, HAZOP, FMEA/FMECA, FTA, LOPA, STPA, and ATT&CK for ICS | Cross-link and align terminology; do not recreate its detailed trigger logic |
-| AI architecture | Existing AI domain assessment with six layers and cross-cutting properties | Cross-link; add role competence, evidence, and specialist boundaries |
+| Emerging technology and architecture profiles | [Existing design note](emerging-technology-architecture-profiles.md) includes candidate lens selection, including OT, HAZOP, FMEA/FMECA, FTA, LOPA, STPA, and ATT&CK for ICS | Cross-link and align terminology; do not recreate its detailed trigger logic |
+| AI architecture | [Existing AI domain assessment](ai-architecture-domain-assessment.md) with six layers and cross-cutting properties | Cross-link; add role competence, evidence, and specialist boundaries |
 | Business context, RCIDs, records | Manual v1.3.0 | Preserve existing method and vocabulary; no new RCIDs |
 | GRC, controls, assurance | Manual and ASTRA philosophy address governance and non-audit review | Clarify control-effectiveness vocabulary and boundary from audit/attestation |
 | Privacy | LINDDUN and RCID coverage | Expand privacy engineering, data governance, DPIA referral, lifecycle vocabulary |
