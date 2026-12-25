@@ -65,7 +65,7 @@ class FakeAdapter:
 class BrokerCallingFakeAdapter(FakeAdapter):
     """Models an SDK custom-tool callback delegating to the injected broker capability."""
 
-    def start_run(self, request: AdapterRequest, tool_executor: ToolExecutor) -> AdapterTurn:
+    async def start_run(self, request: AdapterRequest, tool_executor: ToolExecutor) -> AdapterTurn:
         result = tool_executor.execute(
             ToolCallRequest("sdk-call-1", "read_fixture_source", {"source_id": "S-03"})
         )
@@ -219,7 +219,7 @@ class AdapterContractTests(unittest.IsolatedAsyncioTestCase):
         adapter = FakeAdapter(AdapterTurn(final_text="ok"))
         self.assertIsInstance(adapter, ProviderAdapter)
         dispatcher = BrokerDispatcher(InstrumentedRuntime(), max_tool_calls=6, tool_catalog=TOOL_CATALOG)
-        turn = adapter.start_run(self.request(), dispatcher)
+        turn = await adapter.start_run(self.request(), dispatcher)
         self.assertEqual(turn.final_text, "ok")
         next_turn = await adapter.continue_run(turn.continuation_state, [], dispatcher)
         self.assertEqual(next_turn.final_text, "completed")
