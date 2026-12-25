@@ -157,8 +157,8 @@ def main() -> int:
         [item["source_id"] for item in source_records]
         + [item["resource_id"] for item in resources]
         + [item["relationship_id"] for item in relationships]
-        + re.findall(r"\\|\\s*(E-\\d+)\\s*\\|", entity_text)
-        + re.findall(r"\\|\\s*(C-[A-Z0-9-]+)\\s*\\|", claim_text)
+        + sorted(component_ids)
+        + sorted(claim_ids)
         + sorted(DECLARED_FIXTURE_ENDPOINTS["data_category"])
     )
     global_duplicates = duplicate_values(workspace_id_values)
