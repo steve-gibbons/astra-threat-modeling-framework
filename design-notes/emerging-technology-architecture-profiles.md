@@ -236,11 +236,59 @@ Keep four distinct claims separate:
 
 Accordingly, profile and sector-catalog inclusion means **recognized and considered**, not **fully supported, validated, certified, or expert-covered**. Be explicit about the boundary between an ASTRA architecture review and any specialist assessment it does not perform.
 
+### 5.2 Complementary analytical lenses and specialist methods
+
+STRIDE and LINDDUN remain ASTRA's core, complementary threat-modeling lenses: STRIDE structures security-threat discovery, while LINDDUN structures privacy-threat discovery. They are not intended to cover every engineering, operational, safety, reliability, or adversary-analysis question that may matter in a particular architecture.
+
+For some systems, ASTRA should identify and use **complementary analytical lenses** alongside STRIDE and LINDDUN. "Lens" is an umbrella term here, not a claim that all methods below are equivalent taxonomies or operate at the same level. Some are risk-assessment standards, some are hazard or failure-analysis methods, and some are threat-behavior knowledge bases. Their outputs answer different questions and should not be forced into STRIDE/LINDDUN categories.
+
+#### Candidate complementary methods and references
+
+| Method or reference | Primary question it helps answer | Appropriate use and boundary |
+|---|---|---|
+| **ISA/IEC 62443**, particularly 62443-3-2 | How should cybersecurity risk in an industrial automation and control system be assessed and partitioned? | A domain-specific IACS cybersecurity risk-assessment framework, including system-under-consideration definition, zones and conduits, risk assessment, target security levels, and security requirements. It is not a generic ASTRA extension or a substitute for applying the relevant standard. |
+| **NIST SP 800-82** | What OT-specific security considerations arise from performance, reliability, and safety requirements? | A broad OT security guide covering systems that monitor or affect the physical environment. Use it to inform architecture discovery and specialist escalation; check the current revision and draft status when applying it. |
+| **HAZOP** | What deviations from intended process conditions or operation could occur, and what could cause or follow them? | A structured process-hazard study, particularly relevant to process industries and other engineered operations. It is not a cyber threat taxonomy. |
+| **FMEA / FMECA** | How can components, software, processes, or human actions fail, and what are the local and system-level effects? | Failure-mode analysis that can expose accidental, systematic, and interface failures as well as security-relevant failure paths. It does not, by itself, establish that a system is safe. |
+| **Fault Tree Analysis (FTA)** | What combinations of events or failures could produce a defined undesirable outcome? | Useful for reasoning about causal combinations and failure propagation. It is not a substitute for a complete hazard or safety assessment. |
+| **Layer of Protection Analysis (LOPA)** | Are the credited independent protection layers sufficient for a defined process scenario? | A specialized process-safety analysis, normally performed by practitioners competent in the applicable process-safety discipline. ASTRA should not calculate or validate protection-layer adequacy. |
+| **Systems-Theoretic Process Analysis (STPA)** | How could unsafe control actions or inadequate control constraints produce a hazard? | Particularly relevant to complex, software-intensive, autonomous, and highly automated systems where unsafe outcomes can arise from interactions even without a simple component failure. It requires appropriate systems-safety competence. |
+| **MITRE ATT&CK for ICS** | How do adversaries behave in and against industrial control environments? | A threat-informed knowledge base of adversary tactics and techniques. It can enrich adversary scenarios and detection discussions, but it is not a risk-assessment method or a complete threat model. |
+
+These examples are a starting reference set, not an exhaustive approved-method catalog. Select the method because its analytical purpose fits the system and question—not because the organization belongs to a particular industry or uses a product labeled SCADA.
+
+#### Selection triggers
+
+Consider one or more complementary methods when the architecture or business context includes:
+
+- Software or connected devices that monitor, control, coordinate, or execute physical operations.
+- Automated or autonomous systems whose decisions or control actions can affect people, equipment, facilities, product quality, or the environment.
+- Process conditions where deviations from intended operating limits can create material consequences.
+- Interacting controllers, feedback loops, timing constraints, operator interventions, or safety interlocks.
+- Complex failure propagation, common-cause dependencies, degraded modes, or constrained recovery.
+- Safety, clinical, environmental, or other consequences that require engineering analysis beyond cybersecurity threat identification.
+- A need to understand adversary behavior specific to an operational technology environment.
+
+**Automation—not SCADA—is the discovery criterion.** SCADA is one supervisory-control architecture. Its absence does not establish that an environment is non-OT, non-industrial, low-automation, or low-consequence. Conversely, the presence of SCADA does not automatically mean every complementary method is required. Discover the actual control, execution, process, and safety architecture before selecting methods.
+
+#### How complementary methods relate to ASTRA
+
+1. Conduct ASTRA's existing business-context and architecture discovery. Identify the physical processes, operational objectives, software-mediated control, authority, dependencies, safety constraints, and consequences.
+2. Apply STRIDE and LINDDUN where relevant, retaining their distinct security and privacy purposes.
+3. Decide whether the architecture or consequences expose questions that need a complementary method. Record why the method is relevant; do not select it merely because a sector or technology label appears in a catalog.
+4. Where a specialist method is needed, involve a practitioner qualified in that discipline. ASTRA may frame the question, capture relevant context, and record the relationship to the review, but should not imply that an ASTRA practitioner has performed a HAZOP, LOPA, STPA, formal FMEA, or ISA/IEC 62443 assessment unless that work was actually conducted by competent personnel.
+5. Bring material outcomes back into the existing ASTRA review as sourced findings, assumptions, dependencies, risks, or action items using the existing workflow and record types. Assign existing RCIDs according to business consequences—not according to the name of the method or its terminology.
+6. Preserve provenance and scope: identify which method was applied, by whom, to what system boundary, under what assumptions, and whether its outputs were reviewed or verified. Record gaps and specialist work that remains outstanding.
+
+Complementary methods do not create new ASTRA RCIDs, scoring scales, mandatory artifacts, or a parallel ASTRA workflow. They do not replace STRIDE or LINDDUN; they address different analytical questions. Nor does their mention imply that ASTRA itself performs, validates, or certifies those specialist assessments.
+
+This distinction is essential to the domain-awareness and fitness-for-purpose boundary in section 5.1: ASTRA may recognize when a specialist method is relevant without claiming competence to perform it or fitness for purpose in that domain.
+
 ## 6. Recommended priority
 
 ### 6.1 Prioritize highly automated operational environments, including non-SCADA systems
 
-Prioritize architectures in which software-mediated control, sensing, coordination, or execution materially affects physical operations—even when the environment does not use conventional SCADA. SCADA is one supervisory-control pattern; its absence is not evidence that an environment is non-industrial, low-automation, or low-consequence.
+Prioritize architectures in which software-mediated control, sensing, coordination, or execution materially affects physical operations—even when the environment does not use conventional SCADA. SCADA is one supervisory-control pattern, not a risk-analysis method. For these architectures, consider the complementary analytical methods in section 5.2 alongside STRIDE and LINDDUN when their distinct purposes are relevant. SCADA's absence is not evidence that an environment is non-OT, non-industrial, low-automation, or low-consequence.
 
 Relevant environments include:
 
@@ -278,6 +326,13 @@ These priorities are practitioner research judgments, not a universal ranking of
 - NSA, [Model Context Protocol: Security Design Considerations](https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.PDF), May 2026. Agentic tool, identity, context, and trust concerns.
 - NIST, [AI RMF Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1). AI lifecycle and generative AI risk considerations.
 - MITRE, [ATLAS](https://atlas.mitre.org/). Adversarial techniques involving AI-enabled systems.
+- NIST, [SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security](https://csrc.nist.gov/pubs/sp/800/82/r3/final), September 2023. The NIST publication page notes that an initial public draft of Revision 4 was available in September 2026; check current revision status before relying on it.
+- IEC, [IEC 62443-3-2:2020](https://webstore.iec.ch/en/publication/30727), Security risk assessment for industrial automation and control systems.
+- ISA, [ANSI/ISA-62443-3-2-2020](https://www.isa.org/standard/isa--62443-3-2), summary of IACS risk assessment and zones/conduits.
+- IEC, [IEC 61882:2016](https://webstore.iec.ch/en/publication/24321), HAZOP studies — application guide.
+- IEC, [IEC 60812:2018](https://webstore.iec.ch/en/publication/26359), Failure modes and effects analysis (FMEA and FMECA).
+- MIT, [STPA Handbook](https://psas.mit.edu/get_file1.php?name=STPA_handbook.pdf), systems-theoretic process analysis.
+- MITRE, [ATT&CK for ICS](https://attack.mitre.org/tactics/ics/), adversary tactics and techniques for industrial control systems.
 
 Sources vary in authority and evidence type: government guidance, standards, research, and industry analysis. They inform the profile design; they do not imply that every technology is equally mature or equally relevant to every ASTRA review.
 
