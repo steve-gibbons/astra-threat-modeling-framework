@@ -2,7 +2,7 @@
 
 ## Authority and purpose
 
-Use the **ASTRA Practitioner’s Manual v1.2.0** as the authority for ASTRA methodology, terminology, record types, risk categories, scoring, treatment, and status meanings. This guide is a concise operational aid; it does not introduce alternative definitions or options.
+Use the **ASTRA Practitioner’s Manual v1.3.0** as the authority for ASTRA methodology, terminology, record types, risk categories, scoring, treatment, and status meanings. This guide is a concise operational aid; it does not introduce alternative definitions or options.
 
 The Unified Working Spreadsheet (UWS) is the working record for observations, assumptions, risks, action items, follow-up questions, and administrative to-dos. ASTRA is a collaborative review, not an audit.
 
