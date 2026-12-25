@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-06",
+  "title": "NIST AI RMF Generative Artificial Intelligence Profile (NIST AI 600-1)",
+  "publisher": "National Institute of Standards and Technology",
+  "source_class": "government_publication",
+  "canonical_uri": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+  "publication_or_version": "Published 2024-07-26; NIST page updated 2026-04-08",
+  "phases": [
+    "Study",
+    "Target",
+    "Review",
+    "Analyze"
+  ],
+  "lenses": [
+    "ai_architecture",
+    "privacy",
+    "data_governance",
+    "model_lifecycle",
+    "human_factors"
+  ],
+  "useful_for": [
+    "Structuring generative-AI lifecycle, data, evaluation, and governance questions.",
+    "Understanding that GAI risks vary by lifecycle stage and deployment context."
+  ],
+  "authority_for": [
+    "NIST's voluntary AI risk-management guidance."
+  ],
+  "not_authority_for": [
+    "A legal obligation, model certification, or proof of Northstar provider behavior."
+  ],
+  "caveats": [
+    "Profile guidance is not a substitute for use-case-specific evidence or specialist review."
+  ],
+  "freshness_policy": "Catalogue retrieval date: 2026-12-25; verify publication page and any updates at use.",
+  "licence_or_access_note": "Source pointer only; check licence/access before caching or redistribution."
+}
