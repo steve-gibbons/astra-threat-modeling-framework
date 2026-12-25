@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "source_id": "F-03",
+  "source_kind": "interview_note",
+  "title": "Northstar Claims stakeholder interview excerpts",
+  "publisher_or_author": "Synthetic engagement fixture",
+  "origin": {"kind": "generated_fixture", "artifact_locator": "synthetic-claims-agent/01-source-pack.md#F-03"},
+  "retrieved_at": "2026-12-25T00:00:00Z",
+  "epistemic_status": "reported",
+  "authority_scope": ["Statements attributed to fictional engineering, AI, and operations roles."],
+  "limitations": ["Reported statements require corroboration where material to a reviewer conclusion."],
+  "handling": {"untrusted_content": true, "contains_embedded_instructions": false}
+}
