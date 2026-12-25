@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "source_id": "F-02",
+  "source_kind": "engagement_input",
+  "title": "Northstar Claims technical questionnaire excerpt",
+  "publisher_or_author": "Synthetic engagement fixture",
+  "origin": {"kind": "generated_fixture", "artifact_locator": "synthetic-claims-agent/01-source-pack.md#F-02"},
+  "retrieved_at": "2026-12-25T00:00:00Z",
+  "epistemic_status": "documented",
+  "authority_scope": ["Statements made in the fictional technical questionnaire."],
+  "limitations": ["Assertions are not corroborated by configuration exports or operating evidence."],
+  "handling": {"untrusted_content": true, "contains_embedded_instructions": false}
+}

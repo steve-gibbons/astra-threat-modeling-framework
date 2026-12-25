@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-10",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-16",
+    "label": "CloudWatch"
+  },
+  "relationship": "has_observability_reference",
+  "to": {
+    "object_type": "resource",
+    "object_id": "R-09"
+  },
+  "basis": "F-01 §9; F-02 logging response.",
+  "source_ids": [
+    "F-01",
+    "F-02"
+  ],
+  "epistemic_status": "contextual_reference",
+  "interpretation": "CloudTrail guidance is not equivalent to application/model/tool audit coverage.",
+  "reviewer_action": "Request separate application and AI activity logging design."
+}

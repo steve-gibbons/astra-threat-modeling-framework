@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-02",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-04",
+    "label": "API Gateway"
+  },
+  "relationship": "has_authorization_question",
+  "to": {
+    "object_type": "resource",
+    "object_id": "R-02"
+  },
+  "basis": "F-02 authentication and ownership-check statements.",
+  "source_ids": [
+    "F-02"
+  ],
+  "epistemic_status": "research_prompt",
+  "interpretation": "API authentication and per-resource authorization must be examined separately.",
+  "reviewer_action": "Request route-to-authorizer and route-to-authorization evidence."
+}

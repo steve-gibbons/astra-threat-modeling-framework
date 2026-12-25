@@ -1,0 +1,4 @@
+# Optional live Copilot runtime dependency.
+# Microsoft Copilot SDK v2.0.16 requires Python >= 3.11.
+# Keep this pin separate from the offline harness dependencies.
+microsoft-copilot-sdk==2.0.16
