@@ -246,6 +246,8 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
     def test_session_ai_credit_cap_requires_sdk_minimum(self):
         with self.assertRaisesRegex(ValueError, "at least 30"):
             CopilotSDKAdapter(model_id="gpt-5.4", session_ai_credit_cap=29.0)
+        with self.assertRaisesRegex(ValueError, "finite"):
+            CopilotSDKAdapter(model_id="gpt-5.4", session_ai_credit_cap=float("nan"))
 
     def test_smoke_runner_requires_explicit_model(self):
         parser = build_parser()
