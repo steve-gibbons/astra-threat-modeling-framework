@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "claim_id": "CLAIM-EXAMPLE-001",
+  "statement": "The supplied architecture document states that the API uses a token authorizer.",
+  "epistemic_status": "documented",
+  "source_ids": ["SRC-EXAMPLE-001"],
+  "supporting_source_ids": ["SRC-EXAMPLE-001"],
+  "entity_ids": ["COMP-API-01"],
+  "applicability": "This is a statement about the supplied design document, not proof of deployed configuration.",
+  "limitations": ["No deployment configuration or operating evidence was supplied."],
+  "reviewer_question": "Can the route-to-authorizer configuration be provided?"
+}
