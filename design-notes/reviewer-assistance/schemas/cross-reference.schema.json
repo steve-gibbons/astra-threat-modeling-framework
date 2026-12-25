@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/astra/reviewer-assistance/0.1.0/cross-reference.schema.json",
+  "title": "Reviewer-assistance cross-reference",
+  "description": "A provenance-bearing typed relationship between workspace objects.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "relationship_id", "from", "relationship", "to", "basis", "epistemic_status", "interpretation"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "relationship_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$" },
+    "from": { "$ref": "#/$defs/endpoint" },
+    "relationship": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "to": { "$ref": "#/$defs/endpoint" },
+    "basis": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "source_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "epistemic_status": { "enum": ["documented_pattern_match", "documented_claim", "reported", "observed", "inferred", "assumed", "disputed", "unknown", "research_prompt", "contextual_reference"] },
+    "interpretation": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "reviewer_action": { "type": "string", "maxLength": 2000 },
+    "match_dimensions": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "uniqueItems": true },
+    "match_limitations": { "type": "array", "items": { "type": "string", "maxLength": 1000 } }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["object_type", "object_id"],
+      "properties": {
+        "object_type": { "enum": ["source", "resource", "task", "claim", "component", "data_category", "identity", "relationship", "gap", "advisory", "other"] },
+        "object_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "label": { "type": "string", "maxLength": 300 }
+      }
+    }
+  }
+}
