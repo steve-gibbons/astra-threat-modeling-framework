@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-25  
 **Scope:** Semantic helper unit tests only  
-**Status:** Six tests passed in an isolated local harness; full repository validator execution remains pending.
+**Status:** Seven tests passed in an isolated local harness; full repository validator execution remains pending.
 
 ## Environment
 
@@ -30,8 +30,9 @@ Results:
 | Unknown source ID reported | Pass |
 | Source ID absent from basis reported | Pass |
 | Duplicate IDs detected | Pass |
+| Cross-type identifier collision detected | Pass |
 
-**Result:** 6 tests passed.
+**Result:** 7 tests passed.
 
 ## Limitations
 
