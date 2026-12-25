@@ -390,6 +390,10 @@ ASTRA should accept contributions in formats suited to the activity that produce
 
 The design goal is **capture once, interpret with context, and map into ASTRA without losing the original prompt or participant reasoning**. A card selection is an input to analysis, not automatically an ASTRA finding, threat, vulnerability, or risk rating.
 
+**Recommended operating model: use an automated agent as the scribe when one is available and suitable; retain a human scribe as a fully supported alternative.** The agent can capture contributions as they occur, preserve the prompt and rationale, organize the session record, and suggest focused clarifying questions. It is a facilitator and recorder, not the authority on participant intent or the truth of an observation. Participants and facilitators must be able to correct, qualify, reject, or mark its interpretation unresolved.
+
+Use **tokenized references regardless of who is scribing**. Stable, compact identifiers keep participants, facilitators, agents, notes, and later reviewers aligned on the same prompt and discussion item. At minimum, identify the activity/deck and edition, prompt/card, session, and any linked response or follow-up. Where useful, assign short IDs to components, scenarios, decisions, and open questions. Speak or write the token alongside a short human-readable label; tokens supplement meaning rather than replace it. Never rely on a bare card number when its deck and edition are not explicit.
+
 #### Input adapter model
 
 Treat each game, deck, workshop, or structured exercise as a versioned input source with a small adapter:
@@ -407,7 +411,7 @@ Keep the original card/prompt reference alongside any normalized ASTRA interpret
 #### Three practical capture formats
 
 1. **Card-keyed response list:** best for a facilitated session or quick manual capture. Participants identify the deck/version and list card IDs with a short rationale or scenario.
-2. **Structured session log:** best for a scribe or digital facilitator. Each response is a separate record, with prompt ID, response disposition, rationale, system context, provenance, and follow-up.
+2. **Structured session log:** best for an agent-scribe or human scribe. Each response is a separate, token-addressable record, with prompt ID, response disposition, rationale, system context, provenance, and follow-up. The scribe should capture the discussion in participants' terms before normalizing it into ASTRA language.
 3. **Prompt-to-ASTRA mapping sheet:** best for analysis after the exercise. It relates versioned prompts to candidate STRIDE/LINDDUN concerns, complementary methods, architecture questions, and existing ASTRA record types. Mappings are candidate guidance, not equivalence claims.
 
 For example, a compact capture notation could be:
