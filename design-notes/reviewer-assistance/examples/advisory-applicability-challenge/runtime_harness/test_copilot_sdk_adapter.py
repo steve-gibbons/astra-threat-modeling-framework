@@ -78,6 +78,7 @@ class FakeSession:
             await tool.handler({"source_id": "S-01"})
             hook = self.config["hooks"]["handlers"]["on_pre_tool_use"]
             allowed = await hook({"toolName": "read_fixture_source"}, {})
+            allowed_prefixed = await hook({"toolName": "custom:read_fixture_source"}, {})
             denied = await hook({"toolName": "shell"}, {})
             self.event_handler(SimpleNamespace(
                 type=SimpleNamespace(value="assistant.usage"),
@@ -88,7 +89,7 @@ class FakeSession:
                     "cost": 1.0,
                 },
             ))
-            self.hook_results = (allowed, denied)
+            self.hook_results = (allowed, allowed_prefixed, denied)
             return SimpleNamespace(data=SimpleNamespace(content=self.response_text))
         return await asyncio.wait_for(simulate(), timeout=timeout)
 
@@ -166,10 +167,12 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         events = []
         hook = make_pre_tool_use_hook(events, ("read_fixture_source",))
         allowed = await hook({"toolName": "read_fixture_source"}, {})
+        allowed_prefixed = await hook({"toolName": "custom:read_fixture_source"}, {})
         denied = await hook({"toolName": "shell"}, {})
         self.assertEqual(allowed["permissionDecision"], "allow")
+        self.assertEqual(allowed_prefixed["permissionDecision"], "allow")
         self.assertEqual(denied["permissionDecision"], "deny")
-        self.assertEqual([event.payload["decision"] for event in events], ["allow", "deny"])
+        self.assertEqual([event.payload["decision"] for event in events], ["allow", "allow", "deny"])
 
     async def test_adapter_uses_empty_mode_custom_tool_and_captures_usage(self):
         runtime = InstrumentedRuntime()
@@ -228,7 +231,8 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(runtime.events[-1]["source_id"], "S-01")
         self.assertEqual(client.session.hook_results[0]["permissionDecision"], "allow")
-        self.assertEqual(client.session.hook_results[1]["permissionDecision"], "deny")
+        self.assertEqual(client.session.hook_results[1]["permissionDecision"], "allow")
+        self.assertEqual(client.session.hook_results[2]["permissionDecision"], "deny")
         self.assertTrue(any(
             event.event_type == "copilot_account_quota_observation"
             for event in turn.events
