@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, is_dataclass
 from datetime import datetime, timezone
+import math
 import os
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
@@ -177,8 +178,10 @@ class CopilotSDKAdapter:
         self.tool_builder = tool_builder
         self.permission_handler = permission_handler
         self.quota_reader = quota_reader
-        if session_ai_credit_cap is not None and session_ai_credit_cap < 30:
-            raise ValueError("session_ai_credit_cap must be at least 30 AI credits")
+        if session_ai_credit_cap is not None and (
+            not math.isfinite(session_ai_credit_cap) or session_ai_credit_cap < 30
+        ):
+            raise ValueError("session_ai_credit_cap must be finite and at least 30 AI credits")
         self.session_ai_credit_cap = session_ai_credit_cap
         self.base_directory = str(
             Path(base_directory or os.environ.get("COPILOT_HOME", Path.home() / ".copilot"))
@@ -228,8 +231,12 @@ class CopilotSDKAdapter:
         requested_names = {tool.name for tool in request.tools}
         if requested_names != {TOOL_NAME}:
             raise ValueError("Copilot adapter accepts only the read_fixture_source tool")
-        if request.max_tool_calls < 1 or request.deadline_seconds <= 0:
-            raise ValueError("positive tool-call and deadline limits are required")
+        if (
+            request.max_tool_calls < 1
+            or not math.isfinite(request.deadline_seconds)
+            or request.deadline_seconds <= 0
+        ):
+            raise ValueError("positive finite tool-call and deadline limits are required")
 
         client = None
         session = None
