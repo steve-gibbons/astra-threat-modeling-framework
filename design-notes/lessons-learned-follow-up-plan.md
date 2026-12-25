@@ -21,6 +21,7 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 - [x] Correct the AI Perspectives note's inaccurate description of the Manual's Closed status.
 - [x] Record the author's precedence decision: the Practitioner’s Manual governs the Quick Guide and UWS.
 - [x] Rewrite the Quick Guide to use Manual v1.2.0 terminology and definitions, disclose known workbook conflicts, and flag the Manual's internal RCID requirement conflict.
+- [x] Run static Quick Guide consistency checks against the Manual: all 13 RCIDs, six statuses, six risk levels/matrix, treatment strategies, six record types, and the RCID conflict flag are present; the stale Closed definition is absent.
 
 ## P0 — Artifact reconciliation
 
