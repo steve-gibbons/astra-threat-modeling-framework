@@ -68,7 +68,11 @@ When its tests pass, it establishes only that:
 - `BrokerDispatcher` validates tool arguments against the exact Draft 2020-12 schemas supplied in the tool catalog, enforces a run-wide tool-call ceiling, and rejects repeated call IDs across turns. Direct API adapters use batch dispatch; managed-runtime custom-tool callbacks use the narrow `ToolExecutor.execute()` capability. Both paths reach the same existing runtime broker; adapters never receive the raw runtime object.
 - Broker results are converted to JSON-compatible values before they can be returned to a provider.
 - `test_adapter_contract.py` contains eighteen tests covering no-tool responses, multiple tool calls, catalog allowlisting, Draft 2020-12 argument validation, duplicate/replayed IDs, per-turn and run-wide limits, event ordering, managed-runtime callback dispatch, protocol conformance, and deterministic event digests.
-- These are contract tests with a fake adapter, not live provider tests. The provider implementations do not exist yet.
+- `copilot_sdk_adapter.py` adds an optional asynchronous Copilot SDK adapter. It uses empty mode, one custom fixture-reader tool, a fail-closed pre-tool hook, the injected broker capability, deadline enforcement, optional session AI-credit soft cap, and usage/quota observations.
+- `test_copilot_sdk_adapter.py` contains six offline tests using fake SDK objects; no Copilot package or account credentials are required for these tests.
+- `copilot-sdk-requirements.txt` pins the optional live SDK dependency. It is deliberately not part of the offline harness requirements.
+- The adapter emits an explicit event noting that the requested max-output-token limit is not enforced by this Copilot SDK path. Account quota is recorded as an observation, not assumed to be real-time.
+- No live Copilot session has been run. The fake SDK tests validate our adapter logic and configuration, not the installed SDK's compatibility or actual model behavior.
 
 ## Next design increment
 
