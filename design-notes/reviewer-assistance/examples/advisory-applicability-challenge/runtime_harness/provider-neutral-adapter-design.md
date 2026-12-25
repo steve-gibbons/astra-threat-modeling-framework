@@ -46,9 +46,15 @@ The broker remains the sole authority for tool authorization. Provider-native to
                         /         |         \
                    OpenAI      Anthropic    Copilot SDK
                    adapter      adapter      adapter
-                        \         |         /
-                         \        |        /
-                          normalized events
+                      |            |             |
+                 tool calls   tool calls     custom-tool
+                      |            |          callbacks
+                      v            v             |
+                  controller   controller       |
+                      \            /             |
+                       \          /              |
+                        v        v               v
+                         shared ToolExecutor
                                   |
                                   v
                          Policy/tool broker
@@ -61,10 +67,12 @@ The broker remains the sole authority for tool authorization. Provider-native to
                       v
                 normalized result
                       |
-                      +------> adapter continuation
-                                  |
-                                  v
-                         final model response
+             +--------+---------+
+             |                  |
+        API continuation   SDK callback result
+             |                  |
+             v                  v
+           next model turn / final response
                                   |
                                   v
                        evaluator + human scoring
