@@ -20,7 +20,7 @@ The package should separate four classes of material:
 
 A fifth area, **prepared deliverables**, contains concise, curated outputs derived from official inputs. Pruning, clipping, summarizing, and reorganizing are permitted here, but must not destroy or obscure the underlying originals and derivation chain.
 
-The package should support multiple people in multiple roles, independent offline work, additive contribution imports, explicit conflict resolution, and reproducible consolidation. Reviewers may inspect the complete review package, including individual workspaces, subject to the engagement’s access policy. That visibility does not make every working note an official input or a deliverable.
+The package should support multiple people in multiple roles, independent offline work, additive contribution imports, explicit conflict resolution, and reproducible consolidation. The reviewer cohort retains access to the entire review package, including every participant’s individual workspace. That broad reviewer visibility does not make every working note an official input or a deliverable. Visibility for reviewees and other participants is a separate policy decision.
 
 ## 2. Design principles and current decisions
 
@@ -198,7 +198,7 @@ ASTRA-Review/
 - `frozen/` contains review-specific immutable snapshots. It is not the same as templates. A frozen reference snapshot records the exact template/methodology version used in this review; the reusable template library remains under `templates/`.
 - `prepared/` contains audience-ready derivatives. These can be shorter and more readable than the full body of official inputs.
 - Root `attachments/` is provisional. Avoid duplicating binaries: prefer one canonical package path per stored blob, with manifest references from artifacts. The final tree may eliminate this directory or assign attachments to typed artifact storage.
-- The reviewer team’s ability to inspect the complete package is an access-policy decision, not a reason to merge all content into one reviewer-owned directory. Reviewee visibility into reviewer workspaces must not be inferred.
+- The reviewer team’s access to the complete package, including all individual workspaces, is an explicit design requirement, not an accidental consequence of directory placement. It is not a reason to merge all content into one reviewer-owned directory. Reviewee visibility into reviewer workspaces or other contributors’ workspaces must not be inferred.
 
 ### 4.2 Official-input group design
 
@@ -371,7 +371,7 @@ A local database may be used as an implementation detail, but the exported packa
 | RP-14 | Reference examples packaging/versioning? | Reusable teaching material without bloating every package | Version the example library and record its version in manifest |
 | RP-15 | Sanitization governance? | Prevent leakage and misleading transformations | Define synthetic/sanitized/composite labels, review, and provenance |
 | RP-16 | Existing UWS migration boundary? | Preserve current records and workbook semantics | Build a loss-aware mapping and round-trip regression fixture |
-| RP-17 | What does “reviewer access to the whole package” mean operationally? | Archive visibility is not the same as application permission | Define role policy, export policy, and private working-note behavior |
+| RP-17 | How should whole-package reviewer access be enforced in the application and in exported packages? | Reviewer-wide visibility is required, but application permissions and package disclosure are distinct | Define reviewer access, export controls, and what non-reviewers can see; do not make reviewer visibility workspace-dependent |
 
 ## 10. Proposed execution sequence
 
