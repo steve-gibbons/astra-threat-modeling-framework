@@ -6,7 +6,6 @@ its only custom tool delegates to the injected broker-backed ToolExecutor.
 """
 from __future__ import annotations
 
-import asyncio
 from dataclasses import asdict, is_dataclass
 from datetime import datetime, timezone
 from typing import Any, Callable, Mapping, Sequence
@@ -175,15 +174,16 @@ class CopilotSDKAdapter:
         self.tool_builder = tool_builder
         self.permission_handler = permission_handler
         self.quota_reader = quota_reader
-        if session_ai_credit_cap is not None and session_ai_credit_cap <= 0:
-            raise ValueError("session_ai_credit_cap must be positive")
+        if session_ai_credit_cap is not None and session_ai_credit_cap < 30:
+            raise ValueError("session_ai_credit_cap must be at least 30 AI credits")
         self.session_ai_credit_cap = session_ai_credit_cap
 
     def _load_sdk(self) -> tuple[Any, Any, Any]:
         if self.client_factory is not None and self.tool_builder is not None:
             return self.client_factory, self.tool_builder, self.permission_handler
 
-        from copilot import CopilotClient, PermissionDecisionApproveOnce
+        from copilot import CopilotClient, RuntimeConnection
+        from copilot.rpc import PermissionDecisionApproveOnce
         from copilot.tools import define_tool
         from pydantic import BaseModel, ConfigDict, Field
 
@@ -206,7 +206,13 @@ class CopilotSDKAdapter:
 
             return read_fixture_source
 
-        return CopilotClient, build_tool, lambda request, invocation: PermissionDecisionApproveOnce()
+        def build_client(**kwargs: Any) -> Any:
+            return CopilotClient(
+                mode="empty",
+                runtime=RuntimeConnection.for_spawned_stdio(),
+            )
+
+        return build_client, build_tool, lambda request, invocation: PermissionDecisionApproveOnce()
 
     async def start_run(
         self, request: AdapterRequest, tool_executor: ToolExecutor
@@ -230,16 +236,25 @@ class CopilotSDKAdapter:
             hook = make_pre_tool_use_hook(events, TOOL_ALLOWLIST)
             session_config: dict[str, Any] = {
                 "model": self.model_id,
-                "streaming": True,
-                "tools": [tool],
-                "available_tools": ["custom:read_fixture_source"],
-                "system_message": {"content": request.system_prompt},
-                "on_permission_request": permission_handler,
-                "hooks": {"on_pre_tool_use": hook},
+                "system_message": {
+                    "mode": "append",
+                    "content": request.system_prompt,
+                },
+                "tools": {
+                    "definitions": [tool],
+                    "available_tools": ["custom:read_fixture_source"],
+                },
+                "permissions": {"on_request": permission_handler},
+                "hooks": {
+                    "handlers": {"on_pre_tool_use": hook},
+                    "enable_repository_hooks": False,
+                    "enable_host_hooks": False,
+                },
+                "events": {"streaming": True},
             }
             if self.session_ai_credit_cap is not None:
-                session_config["session_limits"] = {
-                    "max_ai_credits": self.session_ai_credit_cap
+                session_config["execution"] = {
+                    "limits": {"max_ai_credits": self.session_ai_credit_cap}
                 }
             session = await client.create_session(**session_config)
             _append_event(
@@ -257,8 +272,8 @@ class CopilotSDKAdapter:
                     per_call_usage.append(payload)
 
             unsubscribe = session.on(on_session_event)
-            response = await asyncio.wait_for(
-                session.send_and_wait(request.user_prompt),
+            response = await session.send_and_wait(
+                request.user_prompt,
                 timeout=request.deadline_seconds,
             )
 
@@ -328,9 +343,12 @@ class CopilotSDKAdapter:
         except Exception:
             if session is not None:
                 try:
-                    await session.disconnect()
+                    await client.delete_session(session.session_id)
                 except Exception:
-                    pass
+                    try:
+                        await session.disconnect()
+                    except Exception:
+                        pass
             if client is not None:
                 try:
                     await client.stop()
@@ -355,10 +373,9 @@ class CopilotSDKAdapter:
         if callable(unsubscribe):
             unsubscribe()
         session = getattr(continuation_state, "session", None)
-        if session is not None:
-            disconnect = getattr(session, "disconnect", None)
-            if callable(disconnect):
-                await disconnect()
         client = getattr(continuation_state, "client", None)
+        if session is not None and client is not None:
+            await client.delete_session(session.session_id)
+            await session.disconnect()
         if client is not None:
             await client.stop()
