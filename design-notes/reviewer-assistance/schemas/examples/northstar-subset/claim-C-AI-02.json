@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "claim_id": "C-AI-02",
+  "statement": "The fixture states that the AI cannot approve, deny, settle, or pay claims.",
+  "epistemic_status": "documented",
+  "source_ids": ["F-01", "F-02"],
+  "supporting_source_ids": ["F-01", "F-02"],
+  "entity_ids": ["E-11", "E-12", "E-13"],
+  "applicability": "This captures the design/questionnaire assertion only; technical enforcement is not demonstrated.",
+  "limitations": ["The tool schemas, execution identity policies, application state machine, and negative test evidence are absent."],
+  "reviewer_question": "What exact operations can each tool invoke, and where is the prohibition on claim decisions enforced?"
+}
