@@ -103,4 +103,8 @@ These remain supporting practices, not ASTRA core workflow requirements.
 
 ## Current execution state
 
-PR #2 merged the Manual, Quick Guide, reconciliation findings, calibration protocol, and this follow-up plan into `main` on 2026-12-25. The precedence decision and RCID rule are aligned: every record receives exactly one RCID, and otherwise uncategorized Critical Action Items use Review Completion / Information Gap. The next work is to reconcile the canonical UWS lookup and dependent workbook behavior, then run regression checks. Independent calibration still requires actual independent practitioners; do not fabricate results or substitute this assistant's own review.
+PR #2 merged the Manual, Quick Guide, reconciliation findings, calibration protocol, and this follow-up plan into `main` on 2026-12-25. The precedence decision and RCID rule are aligned: every record receives exactly one RCID, and otherwise uncategorized Critical Action Items use Review Completion / Information Gap.
+
+**Execution update (2026-12-25):** PR #1 merged the STRATA candidate lessons note. PR #5 superseded the stale-base PR #3 and merged the emerging-technology profiles, AI architecture assessment, CVE/CWE research plan, exercise-adapter note, questionnaire updates, and README links. PR #6 aligned the independent-practitioner calibration protocol to Manual v1.3.0 and explicitly gated participant sessions on UWS reconciliation and regression. PR #3 was closed as superseded. These merges add candidate guidance only; they do not ratify it or authorize release.
+
+The next substantive work is to reconcile the canonical UWS lookup and dependent workbook behavior, then run regression checks. Independent calibration still requires actual independent practitioners; do not fabricate results or substitute this assistant's own review.
