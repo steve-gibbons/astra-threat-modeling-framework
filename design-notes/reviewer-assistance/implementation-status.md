@@ -28,7 +28,7 @@ This addendum records implementation progress after the parent field guide's roa
 - X-08's D-01 data-category endpoint is explicitly declared as a fixture-local endpoint, not a separately validated record. A standalone data-category schema remains a design question.
 - Supersession-cycle validation is not implemented because the current cross-reference schema has no supersession field.
 
-**Stage 1 next gate:** decide the data-category and supersession models; then reconcile identifiers, versioning, access, and provenance with the review-package design before considering ratification.
+**Stage 1 next gate:** reconcile identifiers, versioning, access, and provenance with the review-package design; replace reserved schema IDs; obtain practitioner review before considering ratification.
 
 ## Stage 2 — Resource catalogue
 
