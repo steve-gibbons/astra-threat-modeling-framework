@@ -204,8 +204,8 @@ class AdapterContractTests(unittest.TestCase):
         second = EventEnvelope(**first.__dict__)
         self.assertEqual(canonical_digest(first), canonical_digest(second))
 
-    def test_adapter_contract_does_not_pass_runtime_to_provider(self):
-        # Provider methods accept request/continuation data, never the broker/runtime.
+    def test_adapter_contract_passes_only_narrow_tool_executor(self):
+        # The provider gets the broker capability, never the raw runtime object.
         import inspect
         self.assertEqual(
             list(inspect.signature(FakeAdapter.start_run).parameters),
