@@ -169,7 +169,7 @@ Priority here means **order of ASTRA follow-up**, not a security severity rating
 
 | Priority | Work item | Why now | Proposed disposition |
 |---|---|---|---|
-| **P0 — Correct confirmed drift** | Reconcile the UWS to the v1.2.0 Practitioner’s Manual | The author has confirmed that the Manual governs. The Quick Guide has been rewritten; legacy workbook lookup values, status options, and Timeline semantics remain inconsistent. | Correct the UWS to the Manual, preserving formulas and behavior; then run workbook regression checks. |
+| **P0 — Correct confirmed drift** | Reconcile the UWS to the v1.2.0 Practitioner’s Manual | The author has confirmed that the Manual governs. The Quick Guide has been rewritten; legacy workbook lookup values, status options, Timeline semantics, and the missing dedicated AI RCID remain inconsistent. | Correct the UWS to the Manual, preserving formulas and behavior; then run workbook regression checks. |
 | **P1 — Validate core evidence guidance** | Test C1, C2, and C4 with independent practitioners | These themes affect whether findings are understandable, supportable, and actionable across all assessment types. | Run a small calibration exercise; identify whether concise examples or wording changes are enough. |
 | **P1 — Clarify assurance boundaries** | Add examples distinguishing planned, documented, observed, tested, and operationally validated states | Repeated across all three assessment exercises; prevents overclaiming and false closure. | Prefer examples and short guidance over a mandatory evidence taxonomy or new fields. |
 | **P2 — Add targeted validation prompts** | Apply C3 and C6 to relevant scenarios | Stateful behavior, complete procedures, recovery, and degraded operation matter for some architectures but not every review. | Add concise optional prompts/examples only if calibration shows they are useful. |
@@ -182,7 +182,7 @@ Baseline inspection has confirmed that the Quick Guide, Manual, and actual UWS a
 
 The visible UWS XML values, representative rows, Main worksheet formulas, and Main worksheet data-validation rules have been inspected. Cost is whole-number validated; Timeline and Due Date are date-validated; Source and Accountable Owner use named lists; Inherent Risk and Residual Risk are formula-derived from lookup tables. Other risk fields have reference values but no Main-sheet list validation. Named-range definitions, complete cell-format semantics, and cross-application compatibility still require a deeper pass.
 
-The author has confirmed that the Practitioner’s Manual governs. The Quick Guide has been rewritten accordingly. One internal Manual inconsistency remains: Section 6.2 says every record must receive an RCID, while Section 7.1 makes RCID optional for Critical Action Items unless escalated. The Quick Guide flags this conflict; authorial clarification is needed before finalizing RCID enforcement. The remaining P0 work is to reconcile the UWS to the Manual and preserve AR- and I- sample prefixes as legacy/sample data until their meaning is established. Detailed evidence and the correction sequence are in [the artifact reconciliation note](./v1.2.0-artifact-reconciliation.md).
+The author has confirmed that the Practitioner’s Manual governs. The Manual now defines **Review Completion / Information Gap** as a dedicated RCID for otherwise uncategorized Critical Action Items, preserving the exactly-one-RCID rule in Section 6.2 and aligning Section 7.1. The Quick Guide reflects this rule. The remaining P0 work is to reconcile the UWS to the Manual and preserve AR- and I- sample prefixes as legacy/sample data until their meaning is established. Detailed evidence and the correction sequence are in [the artifact reconciliation note](./v1.2.0-artifact-reconciliation.md).
 
 Next steps:
 1. Reconcile the UWS to the Manual, preserving formulas, named ranges, and existing workbook behavior where possible.
@@ -231,7 +231,7 @@ This document is a synthesis, not a replacement for the source notes. It consoli
 
 **Current disposition:**
 - Consolidated categories C1–C8: candidate guidance.
-- P0 artifact reconciliation: Manual precedence confirmed; Quick Guide rewritten; workbook formulas, data validation, named ranges, and lookup dependencies inspected. The Manual's RCID assignment inconsistency, UWS correction, full cell-format/cross-application review, and regression checks remain pending.
+- P0 artifact reconciliation: Manual precedence confirmed; Quick Guide rewritten; workbook formulas, data validation, named ranges, and lookup dependencies inspected. UWS correction to add the dedicated AI RCID, full cell-format/cross-application review, and regression checks remain pending.
 - P1 calibration and wording refinement: protocol and six scenarios drafted; independent responses have not been collected.
 - ASTRA Practitioner’s Manual, questionnaires, risk matrix, record types, RCID taxonomy, and UWS schema: unchanged by this work. The Quick Guide has been updated on this branch.
 - lore-core verification backlog: remains separate from ASTRA.
