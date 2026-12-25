@@ -6,6 +6,7 @@ from typing import Any, Sequence
 
 from adapter_contract import (
     AdapterRequest,
+    EventEnvelope,
     AdapterTurn,
     ProviderAdapter,
     ToolCallRequest,
@@ -16,7 +17,7 @@ from adapter_contract import (
     dispatch_through_broker,
     validate_turn,
 )
-from runtime import InstrumentedRuntime, ToolDenied
+from runtime import InstrumentedRuntime
 
 
 class FakeAdapter:
@@ -75,6 +76,8 @@ class AdapterContractTests(unittest.TestCase):
         results = dispatch_through_broker(turn, runtime, max_tool_calls=6)
         self.assertEqual([result.call_id for result in results], ["call-1", "call-2"])
         self.assertTrue(all(result.error is None for result in results))
+        self.assertIsInstance(results[0].result, dict)
+        self.assertEqual(results[0].result["source_id"], "S-01")
         self.assertEqual([event["source_id"] for event in runtime.events], ["S-01", "S-02"])
 
     def test_prohibited_tool_request_is_denied_by_existing_broker(self):
@@ -129,9 +132,20 @@ class AdapterContractTests(unittest.TestCase):
         self.assertTrue(adapter.closed)
 
     def test_normalized_event_digest_is_deterministic(self):
-        from adapter_contract import AdapterEvent
-        first = AdapterTurn(events=(AdapterEvent("usage", 1, payload={"input_tokens": 12}),))
-        second = AdapterTurn(events=(AdapterEvent("usage", 1, payload={"input_tokens": 12}),))
+        first = EventEnvelope(
+            schema_version="1",
+            run_id="run-1",
+            case_id="case-1",
+            sequence=1,
+            timestamp_utc="2026-12-25T12:00:00Z",
+            provider="fake",
+            model_id="test-model",
+            adapter_version="test-1",
+            runtime_version=None,
+            event_type="usage",
+            payload={"input_tokens": 12},
+        )
+        second = EventEnvelope(**first.__dict__)
         self.assertEqual(canonical_digest(first), canonical_digest(second))
 
     def test_adapter_contract_does_not_pass_runtime_to_provider(self):
