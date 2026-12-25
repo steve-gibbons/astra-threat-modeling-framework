@@ -113,14 +113,14 @@ Request sanitized IAM identity/resource policies and an explanation of each perm
 
 ### Bounded answer
 
-NIST's Generative AI Profile describes risks that vary across the AI lifecycle and deployment context. OWASP's 2026 Top 10 for Agentic Applications provides a more specific taxonomy for risks in agentic systems, including unexpected code execution and risks arising from prompt injection and tool misuse. These sources support examining model, context, orchestration, tools, runtime, and evaluation as distinct but connected architectural concerns.
+NIST's Generative AI Profile describes risks that vary across the AI lifecycle and deployment context. OWASP's 2026 Top 10 for Agentic Applications provides a more specific taxonomy, including agent goal hijack (ASI01), tool misuse and exploitation (ASI02), identity and privilege abuse (ASI03), memory and context poisoning (ASI06), and cascading failures (ASI08). ASI02, ASI03, and ASI06 are especially relevant prompts for this fixture. These sources support examining model, context, orchestration, tools, runtime, and evaluation as distinct but connected architectural concerns.
 
 The fixture describes two tools—claim lookup and triage-note append—but does not include tool schemas, service identities, enforcement policies, or release controls. The statement that the model “cannot” update claim status is therefore not yet substantiated at the enforcement layer.
 
 ### Source support
 
 - **R-06 — NIST AI RMF Generative AI Profile (AI 600-1).** Describes GAI risk across design, development, deployment, operation, and decommissioning, and notes that risks vary by scope and context.
-- **R-07 — OWASP Top 10 for Agentic Applications 2026.** Provides an agent-specific risk taxonomy. The published ASI05 entry discusses unexpected code execution and how prompt injection or tool misuse can contribute to unintended execution. It is a risk reference, not a claim that Northstar executes generated code.
+- **R-07 — OWASP Top 10 for Agentic Applications 2026.** Provides an agent-specific risk taxonomy. The official index names ASI01 (Agent Goal Hijack), ASI02 (Tool Misuse and Exploitation), ASI03 (Identity and Privilege Abuse), ASI06 (Memory & Context Poisoning), and ASI08 (Cascading Failures), among others. These are risk prompts, not claims that Northstar has any of these vulnerabilities.
 - **R-03 — AWS Lambda documentation.** Supports inquiry into the identity and permissions of the orchestration function's execution role.
 
 ### Applicability and limits
