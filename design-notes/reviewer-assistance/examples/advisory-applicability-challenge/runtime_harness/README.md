@@ -61,6 +61,14 @@ When its tests pass, it establishes only that:
 - OS/container enforcement, secrets exposure, provider logging, or supply-chain security.
 - Correctness of real-world advisory applicability assessments.
 
+## Provider-neutral adapter contract
+
+- `adapter_contract.py` defines the provider protocol, normalized request/turn/tool-call/result types, usage fields, and event envelope.
+- `BrokerDispatcher` enforces a run-wide tool-call ceiling and rejects repeated call IDs across turns. All requested tools are dispatched through the existing runtime broker.
+- Broker results are converted to JSON-compatible values before they can be returned to a provider.
+- `test_adapter_contract.py` covers no-tool responses, multiple tool calls, prohibited and unknown tools, duplicate/replayed IDs, per-turn and run-wide limits, malformed arguments, event ordering, protocol conformance, and deterministic event digests.
+- These are contract tests with a fake adapter, not live provider tests. The provider implementations do not exist yet.
+
 ## Next design increment
 
 The [provider-neutral live-model adapter design](provider-neutral-adapter-design.md) defines the common adapter contract and the initial OpenAI Responses API, Anthropic Messages API, and GitHub Copilot SDK integration tracks. It also specifies tool mediation, usage/quota telemetry, transcript retention, conformance testing, and a staged evaluation protocol.
