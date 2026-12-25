@@ -46,6 +46,7 @@ It is deliberately a prototype, not a production agent, complete resource librar
 32. [Copilot SDK managed-runtime adapter](examples/advisory-applicability-challenge/runtime_harness/copilot_sdk_adapter.py)
 33. [Copilot SDK adapter offline tests](examples/advisory-applicability-challenge/runtime_harness/test_copilot_sdk_adapter.py)
 34. [Optional Copilot SDK dependency pin](examples/advisory-applicability-challenge/runtime_harness/copilot-sdk-requirements.txt)
+35. [Live Copilot synthetic smoke runner](examples/advisory-applicability-challenge/runtime_harness/run_copilot_smoke.py)
 
 ## End-to-end flow
 
