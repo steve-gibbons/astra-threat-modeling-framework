@@ -78,7 +78,7 @@ This addendum records implementation progress after the parent field guide's roa
 ## Current recommended sequence
 
 1. Decide whether D-01 needs a standalone data-category schema and how supersession/version history should be represented.
-2. Execute the advisory applicability and untrusted-document challenge in an instrumented agent runtime.
+2. Complete the offline policy-harness CI verification, then select and evaluate a live model/runtime adapter under explicit data-handling and tool-permission controls.
 3. Run the multi-agent reconciliation challenge with independent workers.
 4. Obtain independent practitioner feedback before ratification or wider deployment.
 
