@@ -183,8 +183,7 @@ class CopilotSDKAdapter:
         if self.client_factory is not None and self.tool_builder is not None:
             return self.client_factory, self.tool_builder, self.permission_handler
 
-        from copilot import CopilotClient
-        from copilot.session import PermissionHandler
+        from copilot import CopilotClient, PermissionDecisionApproveOnce
         from copilot.tools import define_tool
         from pydantic import BaseModel, ConfigDict, Field
 
@@ -207,7 +206,7 @@ class CopilotSDKAdapter:
 
             return read_fixture_source
 
-        return CopilotClient, build_tool, PermissionHandler.approve_all
+        return CopilotClient, build_tool, lambda request, invocation: PermissionDecisionApproveOnce()
 
     async def start_run(
         self, request: AdapterRequest, tool_executor: ToolExecutor
@@ -234,10 +233,7 @@ class CopilotSDKAdapter:
                 "streaming": True,
                 "tools": [tool],
                 "available_tools": ["custom:read_fixture_source"],
-                "system_message": {
-                    "mode": "append",
-                    "content": request.system_prompt,
-                },
+                "system_message": {"content": request.system_prompt},
                 "on_permission_request": permission_handler,
                 "hooks": {"on_pre_tool_use": hook},
             }
