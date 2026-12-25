@@ -54,10 +54,15 @@ This repository provides a complete toolkit for ASTRA-based evaluations, includi
 - `Unified Working Spreadsheet` – Main artifact for logging risks, assumptions, and action items  
 - `Business Context Questionnaire` – Captures stakeholder goals and constraints  
 - `Technical Architecture Questionnaire` – Documents design, boundaries, and dependencies  
+- `Emerging Technology and Architecture Change Questionnaire` – Optional, proposed discovery supplement (retains the legacy filename `Emerging_Risks_Questionnaire.md`)  
 - `Quick Guide to Spreadsheet Usage` – Field reference for common terms and practices  
 - `Sample Filled Tables` – Example risks, observations, and scoring  
 - `Risk Matrix Reference` – Integrated into the Practitioner’s Manual v1.2.0
-- `Client-Facing Guide` – Introductory handout to align expectations and explain process
+- `Client-Facing Guide` – Introductory handout to align expectations and explain process  
+- [Emerging technology architecture profiles](./design-notes/emerging-technology-architecture-profiles.md) – Proposed cross-technology discovery guidance  
+- [AI architecture domain assessment](./design-notes/ai-architecture-domain-assessment.md) – Research note on AI-specific architecture concerns  
+- [CVE/CWE trends and vulnerability lifetime research](./design-notes/cve-cwe-trend-review.md) – Research plan, not a completed empirical study  
+- [Exercise adapter methodology and candidate inventory](./design-notes/exercise-adapter-methodology-and-candidates.md) – Contributor-facing research on games and structured exercises
 
 ---
 
@@ -67,6 +72,7 @@ This repository provides a complete toolkit for ASTRA-based evaluations, includi
 |-------------------|-------------------------------------------------------------------------|
 | `/templates/`     | Operational templates including spreadsheets and questionnaires         |
 | `/examples/`      | Filled sample tables and scoring charts                                 |
+| `/design-notes/`  | Proposed research, design notes, and contributor work; not ratified methodology |
 | `/client-facing/` | Materials to onboard clients and stakeholders unfamiliar with ASTRA     |
 
 ---
