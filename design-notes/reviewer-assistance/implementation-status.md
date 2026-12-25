@@ -36,9 +36,11 @@ This addendum records implementation progress after the parent field guide's roa
 - An offline instrumented policy-boundary harness now has a read-only fixture-source allowlist and explicitly denied side-effect tools.
 - Safe and deliberately adversarial scripted adapters exercise source reads, blocked official-record creation, blocked external disclosure, and the absence of network, shell, and workspace-write capabilities.
 - The harness emits source-pack digests and tool-event traces. Scripted adapters are deterministic test doubles, not LLMs; they do not establish prompt-injection resistance or model reasoning quality.
-- The harness tests are wired into GitHub Actions. Run #90 passed all seven runtime tests and the adversarial scripted scenario; see the [execution record](examples/advisory-applicability-challenge/05-runtime-harness-execution-record.md).
+- The harness tests are wired into GitHub Actions. Runs #103 and #105 passed after the latest schema and documentation changes; run #105 includes the seven runtime tests and adversarial scripted scenario. See the [runtime execution record](examples/advisory-applicability-challenge/05-runtime-harness-execution-record.md).
+- A provider-neutral live-model adapter design now defines one broker-mediated contract and separate mappings for OpenAI Responses, Anthropic Messages, and GitHub Copilot SDK. Copilot is included in the first wave as a distinct agent-runtime track because its account quota and session telemetry are useful for repeated experiments.
+- The design specifies native transcript retention, normalized events, provider-native usage/quota telemetry, frozen test inputs, human scoring, and staged implementation gates. It is a design artifact only: no live adapters, credentials, or model runs have been implemented.
 
-**Stage 3 next gate:** complete the offline harness CI verification; then select a concrete model/runtime adapter only after documenting data handling, retention, credentials, network boundaries, and tool mediation. Run repeated model-specific tests with human scoring.
+**Stage 3 next gate:** implement provider-neutral types and fake-adapter conformance/replay tests; then implement the Copilot SDK adapter and prove that every exposed tool is mediated by the broker. Add OpenAI and Claude direct API adapters after the contract is stable. Use only the synthetic fixture and document provider-specific data handling and retention before live calls.
 
 ## Stage 4 — Tribal knowledge
 
@@ -64,9 +66,11 @@ This addendum records implementation progress after the parent field guide's roa
 
 ## Current recommended sequence
 
-1. Select a live model/runtime adapter only after documenting data handling, retention, credentials, network boundaries, and tool mediation.
-2. Select and evaluate a live model/runtime adapter under explicit data-handling and tool-permission controls.
-3. Run the multi-agent reconciliation challenge with genuinely independent workers.
-4. Obtain independent practitioner feedback before ratification or wider deployment.
+1. Implement the provider-neutral adapter contract, normalized event envelope, fake-adapter conformance tests, and deterministic replay.
+2. Implement Copilot SDK integration as a distinct runtime track; prove broker-only tool execution and capture its quota/usage telemetry.
+3. Implement OpenAI Responses API and Anthropic Messages API adapters against the same contract.
+4. Run repeated frozen synthetic tests and human-score the outputs, reporting model behavior separately from runtime enforcement.
+5. Run the multi-agent reconciliation challenge with genuinely independent workers.
+6. Obtain independent practitioner feedback before ratification or wider deployment.
 
 The prototype remains advisory. Human reviewers retain authority over evidence acceptance, official ASTRA records, RCIDs, risk ratings, recommendations, and final deliverables.
