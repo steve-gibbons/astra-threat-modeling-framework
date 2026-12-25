@@ -93,6 +93,15 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 2000
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
     }
   },
   "$defs": {
@@ -146,7 +155,9 @@
       },
       "then": {
         "required": [
-          "supersession_reason"
+          "supersession_reason",
+          "recorded_at",
+          "recorded_by"
         ],
         "properties": {
           "from": {
