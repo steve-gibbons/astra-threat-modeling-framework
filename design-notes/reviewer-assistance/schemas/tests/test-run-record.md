@@ -1,14 +1,14 @@
 # Northstar Semantic Validator — Test Run Record
 
 **Date:** 2026-12-25  
-**Status:** Full migration validation passed in GitHub Actions runs #3 and #21; run #21 is the latest verification.
+**Status:** Full migration validation passed in GitHub Actions runs #3, #21, and #32; run #32 is the latest verification recorded here.
 
 ## Authoritative repository run
 
 - Workflow: [Reviewer-assistance prototype validation](../../../../.github/workflows/reviewer-assistance-validation.yml)
-- Latest run: [GitHub Actions run #21](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842332437)
-- Latest commit: `07ca81a43633697b2b77ffed36b30a38406e452b`
-- Earlier passing run after the validator fix: [run #3](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842115862)
+- Latest run: [GitHub Actions run #32](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842431418)
+- Latest commit: `15680130e5b07465b13061e6cf55a3343139d71f`
+- Earlier passing runs after the validator fix: [run #3](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842115862) and [run #21](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842332437)
 - Python: 3.12.16
 - PyYAML: 6.0.5
 - jsonschema: 4.26.0
