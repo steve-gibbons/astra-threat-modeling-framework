@@ -199,14 +199,13 @@ The SDK exposes:
 The per-call `cost` value is a premium-request multiplier, not a monetary amount. `total_nano_aiu` is a provider-native accounting unit; do not relabel it as USD. The pinned v2.0.16 `AccountGetQuotaRequest` has no cache-policy field, so the adapter records the default quota response with a local observation timestamp and does not claim a forced refresh. The returned quota meters/details are observations, not a guarantee that every provider-side change is immediately reflected. [Issue #2619 in the deprecated GitHub SDK repository](https://github.com/github/copilot-sdk/issues/2619) reported process-lifetime caching in the older package; that behavior is not assumed to describe v2. Account quota and session quota/limit APIs are experimental. Pin versions and record unavailable fields rather than silently substituting estimates. A session AI-credit ceiling is a soft cap checked after model calls return; one call may exceed it before the next call is blocked. SDK v2 requires a configured maximum of at least 30 credits and greater than the credits already consumed in the accounting window.
 
 References:
-- [Copilot SDK quickstart and Python custom-tool API](https://docs.github.com/en/copilot/get-started/sdk-quickstart)
-- [Copilot SDK bundled runtime setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/bundled-cli)
+- [Microsoft Copilot SDK v2.0.16 Python README](https://github.com/microsoft/copilot-sdk/blob/v2.0.16/python/README.md)
+- [Microsoft Copilot SDK v2.0.16 client/session configuration](https://github.com/microsoft/copilot-sdk/blob/v2.0.16/python/copilot/client.py)
+- [Microsoft Copilot SDK v2.0.16 session lifecycle, hooks, and permissions](https://github.com/microsoft/copilot-sdk/blob/v2.0.16/python/copilot/session.py)
+- [Microsoft Copilot SDK v2.0.16 custom-tool decorator](https://github.com/microsoft/copilot-sdk/blob/v2.0.16/python/copilot/tools.py)
 - [Microsoft Copilot SDK PyPI package and release metadata](https://pypi.org/project/microsoft-copilot-sdk/)
-- [Copilot SDK hooks and pre-tool authorization](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/hooks)
-- [Copilot SDK multi-tenancy and empty mode](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/multi-tenancy)
-- [Copilot SDK usage and billing metrics](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing)
-- [Copilot SDK session limits](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/session-limits)
-- [Copilot SDK quota cache report](https://github.com/github/copilot-sdk/issues/2619)
+- [Copilot SDK usage and billing concepts](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing)
+- [Legacy Copilot SDK quota-cache report](https://github.com/github/copilot-sdk/issues/2619)
 
 ## 6. Usage, quota, and cost telemetry
 
