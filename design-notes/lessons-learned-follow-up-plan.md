@@ -4,6 +4,10 @@
 **Status:** Active working plan; proposed documentation corrections are on this branch, not merged  
 **Last updated:** 2026-12-25
 
+## Release version
+
+The author selected **1.3.0** as the target release version. The change is additive and narrowly scoped; it does not warrant a 2.0.0 major release. Treat 1.3.0 as a candidate until the UWS is reconciled and regression-tested.
+
 ## Objective
 
 Convert the consolidated candidate lessons into the smallest useful set of validated practitioner guidance and reconciled artifacts, while preserving ASTRA's lightweight, collaborative, non-audit character.
@@ -12,7 +16,7 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 
 - [x] Consolidate AI Perspectives, STRATA, and RACP lessons into categories C1–C8.
 - [x] Rank follow-up work P0–P3.
-- [x] Read current Manual v1.2.0 and Quick Guide on `main`.
+- [x] Read current Manual v1.3.0 and Quick Guide on `main`.
 - [x] Retrieve and inspect the UWS workbook's visible XML values and representative sample rows.
 - [x] Confirm root-level and template UWS files resolve to the same blob.
 - [x] Inspect Unified Tracking formulas, data validation, named ranges, and lookup-table dependencies.
@@ -34,14 +38,14 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 | Compare sample record prefixes | Complete | UWS sample includes AR- and I- prefixes not defined by the Manual. |
 | Inspect formulas and data validation | Complete | 132 formulas use RiskTable and ResidualRiskTable. Four validations cover Cost, Timeline, Due Date, Source, and Accountable Owner. |
 | Inspect named ranges and lookup dependencies | Complete | Sources, Assignees, Attendees, Documents, Others and relevant lookup tables identified. |
-| Record artifact authority | Complete | Manual v1.2.0 governs. Conflicting UWS values are defects/legacy data, not alternate ASTRA definitions. |
+| Record artifact authority | Complete | Manual v1.3.0 governs. Conflicting UWS values are defects/legacy data, not alternate ASTRA definitions. |
 | Rewrite Quick Guide to Manual authority | Complete | Updated guide reflects the Manual's dedicated Review Completion / Information Gap RCID for otherwise uncategorized Critical Action Items. |
 | Inspect full cell-format semantics and cross-application compatibility | Pending | LET/VSTACK dynamic-array formulas are present; cell-format behavior and compatibility still need testing. |
 | Reconcile UWS to Manual | Pending implementation | Add the dedicated AI RCID, align all 14 RCID entries and Unclassified handling, update statuses/reference values, and preserve dependent formulas; verify Cost and Timeline semantics. |
 | Resolve AR-/I- sample prefix semantics | Pending | Preserve as legacy/sample data until source meaning is established; do not create new record types. |
 | Regression check | Not started | Validate formulas, named ranges, validation, conditional formatting, risk matrix, residual-risk mapping, and representative records. |
 
-Detailed findings: [v1.2.0 artifact reconciliation](./v1.2.0-artifact-reconciliation.md).
+Detailed findings: [v1.3.0 artifact reconciliation](./v1.2.0-artifact-reconciliation.md).
 
 ### Controlled UWS correction sequence
 
