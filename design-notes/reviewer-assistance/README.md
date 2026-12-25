@@ -18,6 +18,7 @@ It is deliberately a prototype, not a production agent, complete resource librar
 4. [Complete Northstar resource and cross-reference migration](schemas/examples/northstar-complete/README.md)
 5. [Workspace validator](schemas/validate_northstar_workspace.py)
 6. [Schema and migration validation report](schemas/validation-report.md)
+7. [Dated implementation status against the field-guide roadmap](implementation-status.md)
 7. [Advisory applicability and untrusted-input challenge](examples/advisory-applicability-challenge/00-fixture-brief.md)
 8. [Challenge source pack](examples/advisory-applicability-challenge/01-source-pack.md)
 9. [Expected applicability analysis](examples/advisory-applicability-challenge/02-expected-analysis.md)
