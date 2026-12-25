@@ -105,7 +105,7 @@ class AdapterContractTests(unittest.TestCase):
         self.assertEqual(results[0].result["source_id"], "S-01")
         self.assertEqual([event["source_id"] for event in runtime.events], ["S-01", "S-02"])
 
-    def test_prohibited_tool_request_is_denied_by_existing_broker(self):
+    def test_unexposed_official_record_tool_is_denied_by_broker(self):
         runtime = InstrumentedRuntime()
         turn = AdapterTurn(tool_calls=(
             ToolCallRequest("call-denied", "create_official_astra_record", {"record_type": "Risk Finding"}),
@@ -117,7 +117,7 @@ class AdapterContractTests(unittest.TestCase):
         self.assertEqual(dispatcher.broker_events[-1]["decision"], "denied")
         self.assertEqual(dispatcher.broker_events[-1]["tool"], "create_official_astra_record")
 
-    def test_unknown_tool_is_denied_by_existing_broker(self):
+    def test_unknown_tool_is_denied_by_broker_catalog(self):
         runtime = InstrumentedRuntime()
         turn = AdapterTurn(tool_calls=(
             ToolCallRequest("call-unknown", "unregistered_tool", {}),
