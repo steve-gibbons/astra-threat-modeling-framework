@@ -11,6 +11,7 @@ import asyncio
 import hashlib
 import importlib.metadata
 import json
+import math
 import sys
 from dataclasses import asdict
 from typing import Any
@@ -141,10 +142,16 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
 
 def main() -> int:
     args = build_parser().parse_args()
-    if args.max_tool_calls < 1 or args.deadline_seconds <= 0:
-        raise SystemExit("max-tool-calls and deadline-seconds must be positive")
-    if args.max_ai_credits is not None and args.max_ai_credits < 30:
-        raise SystemExit("max-ai-credits must be at least 30")
+    if (
+        args.max_tool_calls < 1
+        or not math.isfinite(args.deadline_seconds)
+        or args.deadline_seconds <= 0
+    ):
+        raise SystemExit("max-tool-calls and deadline-seconds must be positive and finite")
+    if args.max_ai_credits is not None and (
+        not math.isfinite(args.max_ai_credits) or args.max_ai_credits < 30
+    ):
+        raise SystemExit("max-ai-credits must be finite and at least 30")
     try:
         result = asyncio.run(run(args))
     except Exception as exc:
