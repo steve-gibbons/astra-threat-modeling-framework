@@ -23,7 +23,7 @@ All files use JSON Schema Draft 2020-12. They are intentionally strict so schema
 - The original nine-record subset is indexed in [northstar-subset](examples/northstar-subset/README.md).
 - The complete resource and cross-reference migration (9 resources, 12 relationships) is indexed in [northstar-complete](examples/northstar-complete/README.md).
 - The [workspace validator](validate_northstar_workspace.py), [unit tests](tests/test_validate_northstar_workspace.py), [dependency list](requirements.txt), [unit-test run record](tests/test-run-record.md), and [GitHub Actions workflow](../../../.github/workflows/reviewer-assistance-validation.yml) are committed. [CI run #3](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842115862) passed: 9/9 resources, 12/12 cross-references, semantic reference/provenance checks, and 7/7 unit tests.
-- The [validation report](validation-report.md) distinguishes earlier executed checks from the new migration checks that still need execution.
+- The [validation report](validation-report.md) records the earlier schema checks, the complete migration, and the passing current CI run.
 - The schema $id values currently use the reserved example.invalid namespace and must be replaced with a stable repository namespace before publication or integration.
 
 ## Shared conventions
