@@ -26,7 +26,9 @@ Give each participant the same frozen copies of:
 - ASTRA Practitioner’s Manual v1.3.0.
 - Quick Guide aligned to the v1.3.0 Manual.
 - The reconciled canonical UWS workbook (do not use the current pre-reconciliation workbook as the calibration copy).
-- This scenario pack.
+- The separate [ASTRA practitioner calibration participant pack](./practitioner-calibration-participant-pack.md).
+
+Give participants the participant pack, the frozen Manual, Quick Guide, and reconciled UWS only. Keep this protocol, the facilitator rubric, consolidated lessons, and expected interpretations private until all independent responses have been submitted.
 
 Before inviting participants, freeze the exact files and record their versions and cryptographic hashes in the session record. The Manual and Quick Guide now have a defined v1.3.0 baseline; the UWS remains a release-gate item and its calibration hash must be recorded only after reconciliation and regression testing. Give every participant identical copies. Do not silently substitute revised files during a session.
 
@@ -34,47 +36,11 @@ Do not provide the consolidated lessons, facilitator notes, or expected interpre
 
 Allow approximately 45–60 minutes. Participants should work independently and should not discuss answers with one another until their initial submissions are complete. Run the exercise only after the UWS reconciliation and regression gate is complete; otherwise the exercise would measure known cross-artifact drift rather than the intended practitioner guidance.
 
-## 3. Participant instructions
+## 3. Participant materials
 
-For each scenario, write a short response using ASTRA's existing concepts. Do not assume facts that are not stated.
+The participant-facing instructions and six scenarios are maintained separately in the [participant pack](./practitioner-calibration-participant-pack.md). Distribute that pack with the frozen artifact set described above. Do not distribute this facilitator protocol or its evaluation rubric before participants submit their independent responses.
 
-For each:
-1. Identify the appropriate record type or types.
-2. State what is known, what is asserted, what is observed or tested, and what remains unknown.
-3. If a Risk Finding is justified, explain the causal path and business consequence, then select one best-fit RCID.
-4. Assign severity, likelihood, or inherent risk only if the information supports doing so. Explain what additional context is needed otherwise.
-5. Identify the most useful follow-up question or evidence request.
-6. If the scenario concerns closure or treatment, state what would be required to close it responsibly.
-
-Use "unknown" or "not established" where appropriate. Do not turn an absence of evidence into evidence of absence.
-
-## 4. Scenario pack
-
-### Scenario A — Participant assertion
-
-During an interview, the application owner says: "All customer records are encrypted at rest." No architecture document, configuration export, key-management description, or test result is available during the review. The owner is confident but cannot identify the implementation details.
-
-### Scenario B — Policy versus implementation
-
-The security standard requires multifactor authentication for privileged access. The system's security design references the standard, but the deployed identity configuration is unavailable and no test has been performed.
-
-### Scenario C — Observed condition
-
-During a scoped configuration review, the practitioner directly observes that a privileged administrative endpoint accepts requests without an authentication check. The endpoint can change production configuration. The review does not establish whether network-level restrictions or compensating safeguards exist.
-
-### Scenario D — Conflicting business accounts
-
-The service owner says the business can tolerate four hours of unavailability. The operations lead says a disruption longer than five minutes would interrupt a time-critical process. Neither person provides an approved service-level objective, business impact analysis, or continuity plan.
-
-### Scenario E — Unclear business consequence
-
-A team reports that an internal analytics job may run with stale data for several hours after a dependency outage. It is not yet known whether the job supports regulatory reporting, operational decisions, customer-facing behavior, or non-critical internal analysis.
-
-### Scenario F — Planned versus completed verification
-
-A remediation ticket says that a restore test has been scheduled and assigned. The test has not run. The owner asks the practitioner to mark the related finding Closed because the ticket is complete and the test is on the calendar.
-
-## 5. Facilitator evaluation rubric
+## 4. Facilitator evaluation rubric
 
 Do not score participants by whether they choose identical labels in every case. Compare the reasoning and identify where the materials support multiple reasonable interpretations.
 
@@ -91,7 +57,7 @@ Look for these behaviors:
 | Closure | Distinguishes scheduled, implemented, and verified work | Equates a completed ticket or planned test with verified resolution |
 | Proportionality | Uses concise, material records and targeted follow-up | Adds unnecessary record types, evidence bureaucracy, or process steps |
 
-## 6. How to record results
+## 5. How to record results
 
 For each scenario, capture:
 - Participant identifier (or anonymized role).
@@ -109,7 +75,7 @@ Then classify each observed issue as one of:
 4. **Methodology gap** — existing concepts cannot represent the situation without a substantive method change.
 5. **Participant knowledge gap** — the materials are clear, but the participant lacks background knowledge. Do not automatically treat this as a framework defect.
 
-## 7. Acceptance criteria
+## 6. Acceptance criteria
 
 The exercise is successful when:
 - Participants independently distinguish assertion from implementation evidence.
@@ -121,12 +87,12 @@ The exercise is successful when:
 
 Perfect agreement is not required. The objective is to identify whether divergent answers are reasonable interpretations of the materials or errors caused by unclear guidance.
 
-## 8. Change-control rule
+## 7. Change-control rule
 
 Do not change the risk matrix, RCID taxonomy, record types, or UWS schema merely to force agreement in this exercise. First determine whether clearer definitions, examples, or cross-artifact reconciliation resolve the issue.
 
 A new field or process is justified only when participants demonstrate that the existing structures cannot represent a material distinction clearly and that the benefit outweighs the added burden.
 
-## 9. Execution status
+## 8. Execution status
 
 This protocol and scenario pack are prepared, but no independent-practitioner responses have been collected. A self-review by the author or assistant is not a substitute for independent calibration.
