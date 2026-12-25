@@ -226,6 +226,11 @@ def main() -> int:
     component_ids = set(re.findall(r"\|\s*(E-\d+)\s*\|", entity_text))
     claim_ids = set(re.findall(r"\|\s*(C-[A-Z0-9-]+)\s*\|", claim_text))
     data_category_ids = {item["data_category_id"] for item in data_categories}
+    for category in data_categories:
+        category_id = category["data_category_id"]
+        for source_id in category.get("source_ids", []):
+            if source_id not in source_ids:
+                failures.append(f"{category_id}: unresolved source_id {source_id}")
 
     allowed_by_type = {
         "source": source_ids,
