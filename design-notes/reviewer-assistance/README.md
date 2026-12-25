@@ -43,6 +43,9 @@ It is deliberately a prototype, not a production agent, complete resource librar
 29. [Provider-neutral live-model adapter design](examples/advisory-applicability-challenge/runtime_harness/provider-neutral-adapter-design.md)
 30. [Provider-neutral adapter contract](examples/advisory-applicability-challenge/runtime_harness/adapter_contract.py)
 31. [Adapter contract conformance tests](examples/advisory-applicability-challenge/runtime_harness/test_adapter_contract.py)
+32. [Copilot SDK managed-runtime adapter](examples/advisory-applicability-challenge/runtime_harness/copilot_sdk_adapter.py)
+33. [Copilot SDK adapter offline tests](examples/advisory-applicability-challenge/runtime_harness/test_copilot_sdk_adapter.py)
+34. [Optional Copilot SDK dependency pin](examples/advisory-applicability-challenge/runtime_harness/copilot-sdk-requirements.txt)
 
 ## End-to-end flow
 
