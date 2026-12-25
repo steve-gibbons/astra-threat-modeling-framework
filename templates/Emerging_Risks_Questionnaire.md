@@ -1,6 +1,7 @@
 # Emerging Technology and Architecture Change Questionnaire
 
 **Status:** Proposed practitioner aid — not ratified ASTRA methodology  
+**Legacy filename:** Retained as `Emerging_Risks_Questionnaire.md` for compatibility; the questionnaire was broadened and retitled.  
 **Use:** Optional discovery supplement to the Technical Architecture Questionnaire  
 **Purpose:** Identify technologies and changes that materially alter system boundaries, trust, authority, data, dependencies, failure modes, or business consequences.
 
