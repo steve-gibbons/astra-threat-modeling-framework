@@ -64,6 +64,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--deadline-seconds", type=float, default=180.0)
     parser.add_argument("--max-ai-credits", type=float, default=None)
     parser.add_argument("--max-tool-calls", type=int, default=6)
+    parser.add_argument(
+        "--copilot-home",
+        default=None,
+        help="Copilot runtime data directory; defaults to COPILOT_HOME or ~/.copilot.",
+    )
     return parser
 
 
@@ -97,6 +102,7 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     adapter = CopilotSDKAdapter(
         model_id=args.model,
         session_ai_credit_cap=args.max_ai_credits,
+        base_directory=args.copilot_home,
     )
     turn = None
     try:
@@ -118,6 +124,8 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
             "provider_network_access": True,
             "broker_tool_network_access": False,
             "workspace_writes": False,
+            "runtime_state_writes_possible": True,
+            "session_data_deleted_on_close": True,
             "final_text": turn.final_text,
             "usage": asdict(turn.usage) if turn.usage else None,
             "adapter_events": [asdict(event) for event in turn.events],
@@ -135,6 +143,8 @@ def main() -> int:
     args = build_parser().parse_args()
     if args.max_tool_calls < 1 or args.deadline_seconds <= 0:
         raise SystemExit("max-tool-calls and deadline-seconds must be positive")
+    if args.max_ai_credits is not None and args.max_ai_credits < 30:
+        raise SystemExit("max-ai-credits must be at least 30")
     try:
         result = asyncio.run(run(args))
     except Exception as exc:
