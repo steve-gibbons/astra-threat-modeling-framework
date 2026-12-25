@@ -78,6 +78,39 @@ A separate instance or branch identifier may be needed for concurrent branches o
 - Encryption and access control must be considered separately from compression because native encrypted-archive support varies.
 - A reviewer must be able to extract and inspect a package using ordinary tools without corrupting its meaning; a package validator should detect missing files, changed hashes, broken references, and unsupported schema versions.
 
+### 2.6 Compartmentalized access and confidentiality
+
+Access compartmentalization is a first-class package and application requirement. The package may contain inputs, working objects, evidence, decisions, and outputs that must not be visible to every participant or every reviewer. Access can be restricted by several independent and composable means, including but not limited to encryption.
+
+Keep these concerns distinct:
+
+- **Identity:** who or what is requesting access (person, group, service, or offline device identity).
+- **Role and assignment:** the participant's review responsibilities and time-bounded group membership. A role is not, by itself, a universal permission.
+- **Authorization:** which actions are allowed on which objects, versions, collections, or compartments, under what conditions.
+- **Compartmentation:** which objects and relationships are grouped behind a particular access boundary.
+- **Confidentiality/encryption:** protection of content at rest, in transit, and in exported or exchanged packages.
+- **Integrity and provenance:** evidence that content and its history have not been silently altered.
+- **Disclosure/publication:** explicit selection and transformation of material for a particular recipient or audience.
+
+Candidate access scopes include an individual artifact or version, a participant workspace, an official-input group, a frozen source collection, a sensitive evidence set, a prepared deliverable, and the package as a whole. A single artifact may have multiple versions with different access policies; access to one version must not imply access to every version or its derivatives.
+
+Access policy should be expressible independently of directory names. A candidate policy decision needs at least a subject (person/group/device), action (discover/list, read, create, revise, submit, accept, annotate, export, publish, administer), target (artifact/version/collection/compartment), and applicable conditions (assignment, purpose, phase, device state, or other review-specific constraints). The final model must define policy inheritance, explicit grants and denials, conflict precedence, and how policy changes are recorded. Avoid assuming that filesystem placement or a role label alone enforces access.
+
+The reviewer cohort retains broad access to the whole review package as a default design requirement, but this does not prohibit explicitly restricted compartments. Any exceptions to reviewer-wide access must be deliberate, documented, and supported by the engagement's governance and policy. Reviewee and external-contributor access is narrower and must be granted explicitly; no participant should gain access merely because they share a role or appear in the same package.
+
+Encryption is one control, not the whole authorization model:
+
+- Consider encryption at package, compartment, and/or individual-object granularity. Package-wide encryption is simple but may prevent useful selective disclosure; per-object encryption can support finer boundaries but increases key, metadata, and operational complexity.
+- Use established, interoperable cryptographic formats and well-reviewed implementations. Do not invent a cipher, key-wrapping scheme, or home-grown encryption format.
+- Design key ownership, distribution, recovery, rotation, revocation, and offline availability before selecting a format. A participant who must work offline needs an authorized way to obtain and retain the necessary keys.
+- Removing a participant's future authorization cannot make already disclosed plaintext or previously copied keys disappear. Revocation limits future access; it cannot retroactively recall knowledge or copies.
+- Consider metadata leakage. Filenames, directory paths, artifact IDs, sizes, timestamps, participant names, relationship graphs, and even the existence of a compartment may be sensitive. A visible manifest must not inadvertently reveal protected content or relationships.
+- Integrity hashes and signatures do not provide confidentiality; encryption does not establish that a contributor was authorized to submit or approve an artifact.
+- Export and prepared-output workflows must apply recipient-specific disclosure rules. A concise report may still expose sensitive source details through quotations, attachments, metadata, or links.
+- Do not rely solely on ZIP's optional encryption feature. Archive encryption support varies across platforms and does not, by itself, provide selective object-level authorization or a complete key-management model.
+
+The access-control model must also work offline. It should define what a device can access while disconnected, how policy and key changes are reconciled later, how stale authorization is handled, and how the package behaves when policy metadata or required keys are unavailable. Do not promise instantaneous revocation for disconnected devices.
+
 ## 3. Repository artifact inventory
 
 The inventory below is based on the current Manual v1.3.0, questionnaires, Quick Guide, planned-improvements note, and UWS reconciliation record. It is a discovery inventory, not a claim that every review must produce every artifact.
@@ -198,7 +231,7 @@ ASTRA-Review/
 - `frozen/` contains review-specific immutable snapshots. It is not the same as templates. A frozen reference snapshot records the exact template/methodology version used in this review; the reusable template library remains under `templates/`.
 - `prepared/` contains audience-ready derivatives. These can be shorter and more readable than the full body of official inputs.
 - Root `attachments/` is provisional. Avoid duplicating binaries: prefer one canonical package path per stored blob, with manifest references from artifacts. The final tree may eliminate this directory or assign attachments to typed artifact storage.
-- The reviewer team’s access to the complete package, including all individual workspaces, is an explicit design requirement, not an accidental consequence of directory placement. It is not a reason to merge all content into one reviewer-owned directory. Reviewee visibility into reviewer workspaces or other contributors’ workspaces must not be inferred.
+- The reviewer team’s broad access to the complete package, including all individual workspaces, is the default design requirement, subject to explicit restricted compartments and engagement governance. This is not an accidental consequence of directory placement. Reviewee visibility into reviewer workspaces or other contributors’ workspaces must not be inferred. Access boundaries may cut across directory boundaries.
 
 ### 4.2 Official-input group design
 
@@ -235,6 +268,8 @@ The manifest is the package index and integrity map. It should describe artifact
 | `relationships` | Links to related artifacts/versions | Typed, directed edges |
 | `source_reference` | External source metadata | URL/URI, locator, owner, access/availability, version evaluated |
 | `provenance` | Origin and transformation history | Distinguish reported, observed, documented, inferred, synthetic, sanitized, composite |
+| `access_policy_ref` | Reference to the applicable access policy/compartment | Avoid embedding policy only in path names; support per-version restrictions |
+| `encryption_metadata_ref` | Reference to encryption envelope/key metadata where applicable | Never place plaintext secrets or raw key material in the manifest |
 | `schema/type` | Structured record type/schema | Enables validation and future migration |
 
 These are conceptual fields, not a finalized JSON Schema. Avoid requiring personal contact details in every artifact; use participant references and collect only what the engagement needs.
@@ -371,7 +406,10 @@ A local database may be used as an implementation detail, but the exported packa
 | RP-14 | Reference examples packaging/versioning? | Reusable teaching material without bloating every package | Version the example library and record its version in manifest |
 | RP-15 | Sanitization governance? | Prevent leakage and misleading transformations | Define synthetic/sanitized/composite labels, review, and provenance |
 | RP-16 | Existing UWS migration boundary? | Preserve current records and workbook semantics | Build a loss-aware mapping and round-trip regression fixture |
-| RP-17 | How should whole-package reviewer access be enforced in the application and in exported packages? | Reviewer-wide visibility is required, but application permissions and package disclosure are distinct | Define reviewer access, export controls, and what non-reviewers can see; do not make reviewer visibility workspace-dependent |
+| RP-17 | How should whole-package reviewer access be enforced in the application and in exported packages? | Reviewer-wide visibility is the default, with explicit restricted compartments | Define reviewer access, restricted-compartment exceptions, export controls, and what non-reviewers can see |
+| RP-18 | What access-control model and compartment granularity are required? | Restrictions may apply across workspaces, official inputs, frozen sources, versions, and outputs | Model subjects, actions, targets, conditions, policy inheritance, grants/denials, and audit events |
+| RP-19 | What encryption and key-management model is viable offline? | Selective confidentiality, portability, recovery, and revocation interact | Compare package/compartment/object encryption; test key provisioning, offline use, rotation, recovery, revocation limits, and metadata leakage |
+| RP-20 | How are recipient-specific exports and derived outputs sanitized? | Prepared reports and attachments can leak protected source information | Define disclosure review, redaction, link/attachment handling, and traceability without exposing restricted metadata |
 
 ## 10. Proposed execution sequence
 
@@ -382,7 +420,8 @@ A local database may be used as an implementation detail, but the exported packa
 5. **Archive interoperability test:** test extract/edit/repackage/import on target operating systems and devices; evaluate path, Unicode, size, corruption, and encryption handling.
 6. **Round-trip and merge tests:** test UWS import, package export/import, additive merge, conflict handling, and prepared-output traceability.
 7. **Revise and ratify:** resolve open questions with evidence; only then freeze package tree, archive profile, and schema version.
-8. **Application architecture:** derive local storage, workspace UX, submission, review, consolidation, and export behavior from the validated package model.
+8. **Security and disclosure prototype:** model access policies and compartments; test encrypted and unencrypted exchange, offline authorization, key lifecycle, metadata leakage, and recipient-specific exports.
+9. **Application architecture:** derive local storage, workspace UX, submission, review, consolidation, access enforcement, and export behavior from the validated package model.
 
 ## 11. Current status
 
@@ -396,6 +435,8 @@ A local database may be used as an implementation detail, but the exported packa
 - [ ] Validate the provisional tree against every artifact class and multiple participant scenarios.
 - [ ] Prototype and validate manifest/schema.
 - [ ] Test archive interoperability and offline workflows.
+- [ ] Define compartment/access policy semantics, including reviewer-wide access and explicit exceptions.
+- [ ] Evaluate encryption granularity, key lifecycle, offline authorization, metadata leakage, and recipient-specific export controls.
 - [ ] Decide unresolved lifecycle, security, and merge semantics.
 - [ ] Prepare the reference-example collection.
 
