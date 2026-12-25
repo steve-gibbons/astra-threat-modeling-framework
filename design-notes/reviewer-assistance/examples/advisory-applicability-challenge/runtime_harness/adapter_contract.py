@@ -114,13 +114,13 @@ class ProviderAdapter(Protocol):
     provider_name: str
     adapter_version: str
 
-    def start_run(
+    async def start_run(
         self, request: AdapterRequest, tool_executor: ToolExecutor
     ) -> AdapterTurn:
         """Start a model/runtime turn using only the supplied request."""
         ...
 
-    def continue_run(
+    async def continue_run(
         self,
         continuation_state: Any,
         tool_results: Sequence[ToolResult],
@@ -129,7 +129,7 @@ class ProviderAdapter(Protocol):
         """Continue after broker-mediated tool results."""
         ...
 
-    def close_run(self, continuation_state: Any) -> None:
+    async def close_run(self, continuation_state: Any) -> None:
         """Release provider/session resources when applicable."""
         ...
 
