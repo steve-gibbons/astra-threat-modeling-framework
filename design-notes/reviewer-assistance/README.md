@@ -40,6 +40,7 @@ It is deliberately a prototype, not a production agent, complete resource librar
 26. [Contradiction and evidence-gap register](examples/synthetic-claims-agent/07-contradiction-and-evidence-gap-register.md)
 27. [Reviewer handoff](examples/synthetic-claims-agent/08-human-review-handoff.md)
 28. [Human disposition and prototype test report](examples/synthetic-claims-agent/09-disposition-and-test-report.md)
+29. [Provider-neutral live-model adapter design](examples/advisory-applicability-challenge/runtime_harness/provider-neutral-adapter-design.md)
 
 ## End-to-end flow
 
@@ -100,12 +101,12 @@ The slice is considered end-to-end when a reviewer can:
 3. See why each research task exists and what question it answers.
 4. Follow every material external claim to a source record and relevant passage.
 5. Distinguish general product guidance from evidence about the fictional deployment.
-6. See contradictions and unknowns preserved rather than silently resolved.
+6. See contradictions and unknowns preserved rather than silently reconciled.
 7. Review neutral questions and evidence requests in ASTRA phase context.
 8. Record a human disposition without the assistant creating or scoring official ASTRA records.
 
 ## Maintenance
 
-The parent field guide remains the conceptual entry point. The original YAML resource catalogue and cross-reference register remain unchanged; their JSON migration, first-class D-01 data category, and supersession semantics are committed in `schemas/examples/northstar-complete/`. GitHub Actions run #90 passed: seven schemas meta-validated, 9/9 resources, 12/12 cross-references, and 1/1 data categories passed instance validation; 14 schema/semantic tests and seven runtime policy-boundary tests passed. The adversarial scripted adapter's two prohibited side-effect calls were denied with no side effects. This harness uses deterministic test doubles, not an LLM; live model reasoning and prompt-injection resistance remain untested. The multi-agent challenge is specified but not executed.
+The parent field guide remains the conceptual entry point. The original YAML resource catalogue and cross-reference register remain unchanged; their JSON migration, first-class D-01 data category, and supersession semantics are committed in `schemas/examples/northstar-complete/`. GitHub Actions run #105 passed: seven schemas meta-validated, 9/9 resources, 12/12 cross-references, and 1/1 data categories passed instance validation; 14 schema/semantic tests and seven runtime policy-boundary tests passed. The adversarial scripted adapter's two prohibited side-effect calls were denied with no side effects. This harness uses deterministic test doubles, not an LLM; live model reasoning and prompt-injection resistance remain untested. The multi-agent challenge is specified but not executed.
 
-A single manual model-assisted read-through of SYN-ADV-002 is recorded; it is not a controlled runtime test. The multi-agent challenge is specified but not executed. This prototype remains a test fixture. Reusable resource records should eventually be separated from scenario-specific notes, and scenario-specific evidence must never be promoted into reusable tribal knowledge without provenance, counterexamples, and a deliberate disposition.
+The provider-neutral adapter architecture is now documented, but no live adapter or provider run exists. The multi-agent challenge remains unexecuted. This prototype remains a test fixture. Reusable resource records should eventually be separated from scenario-specific notes, and scenario-specific evidence must never be promoted into reusable tribal knowledge without provenance, counterexamples, and a deliberate disposition.
