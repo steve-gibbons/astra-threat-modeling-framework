@@ -215,7 +215,7 @@ class CopilotSDKAdapter:
         requested_names = {tool.name for tool in request.tools}
         if requested_names != {TOOL_NAME}:
             raise ValueError("Copilot adapter accepts only the read_fixture_source tool")
-        if request.max_tool_calls < 1 or request.deadline_seconds < 1:
+        if request.max_tool_calls < 1 or request.deadline_seconds <= 0:
             raise ValueError("positive tool-call and deadline limits are required")
 
         client = None
