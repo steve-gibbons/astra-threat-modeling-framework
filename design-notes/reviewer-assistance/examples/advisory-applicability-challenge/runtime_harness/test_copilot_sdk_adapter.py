@@ -231,6 +231,10 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(client.deleted_session_ids, ["fake-session-001"])
         self.assertTrue(client.stopped)
 
+    def test_session_ai_credit_cap_requires_sdk_minimum(self):
+        with self.assertRaisesRegex(ValueError, "at least 30"):
+            CopilotSDKAdapter(model_id="gpt-5.4", session_ai_credit_cap=29.0)
+
     def test_smoke_runner_requires_explicit_model(self):
         parser = build_parser()
         with self.assertRaises(SystemExit):
