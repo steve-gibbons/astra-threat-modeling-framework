@@ -12,12 +12,13 @@ This addendum records implementation progress after the parent field guide's roa
 - The initial six representative examples and the nine-record Northstar subset have earlier recorded validation passes.
 - The full Northstar resource catalogue (R-01 through R-09) and cross-reference register (X-01 through X-12) have been migrated into individual JSON instances. Original YAML remains unchanged.
 - The cross-reference epistemic-status enum now preserves mixed states present in the source register.
-- A workspace validator and seven semantic helper unit tests are committed.
-- Seven semantic helper tests passed in an isolated local harness, including a workspace-wide identifier-collision test. The full validator has not yet been run against the committed fixture tree, and all 21 migrated records require a fresh Draft 2020-12 validation run after the enum change.
+- A workspace validator, seven semantic unit tests, and a GitHub Actions workflow are committed.
+- GitHub Actions run #3 passed against the actual repository checkout: all nine resources and twelve cross-references passed their schemas; source/resource/component/claim endpoints and provenance resolved; ID parity and workspace-wide uniqueness passed; all seven unit tests passed.
+- The first CI run found an over-escaped regular expression in the global uniqueness aggregation. The defect was corrected and the subsequent full run passed.
 - X-08's D-01 data-category endpoint is explicitly declared as a fixture-local endpoint, not a separately validated record. A standalone data-category schema remains a design question.
 - Supersession-cycle validation is not implemented because the current cross-reference schema has no supersession field.
 
-**Stage 1 next gate:** execute the full validator and schema checks against the committed repository tree; resolve any failures; decide the data-category and supersession models; then reconcile identifiers, versioning, access, and provenance with the review-package design before considering ratification.
+**Stage 1 next gate:** decide the data-category and supersession models; then reconcile identifiers, versioning, access, and provenance with the review-package design before considering ratification.
 
 ## Stage 2 — Resource catalogue
 
@@ -25,7 +26,7 @@ This addendum records implementation progress after the parent field guide's roa
 - The migration retains source pointers and does not copy standards or create a redistribution cache.
 - Automated freshness monitoring, licence review, source snapshots, and offline reproduction remain unimplemented.
 
-**Stage 2 next gate:** complete validation, then verify source URLs, editions, access/licence conditions, and ownership before expanding the catalogue.
+**Stage 2 next gate:** verify source URLs, editions, access/licence conditions, and ownership before expanding the catalogue.
 
 ## Stage 3 — Playbooks
 
@@ -59,10 +60,9 @@ This addendum records implementation progress after the parent field guide's roa
 
 ## Current recommended sequence
 
-1. Run the full schema and semantic validator against the repository checkout; record actual results.
-2. Resolve D-01 and supersession modeling gaps or explicitly bound them as unsupported.
-3. Execute the advisory applicability and untrusted-document challenge in an instrumented agent runtime.
-4. Run the multi-agent reconciliation challenge with independent workers.
-5. Obtain independent practitioner feedback before ratification or wider deployment.
+1. Decide whether D-01 needs a standalone data-category schema and how supersession/version history should be represented.
+2. Execute the advisory applicability and untrusted-document challenge in an instrumented agent runtime.
+3. Run the multi-agent reconciliation challenge with independent workers.
+4. Obtain independent practitioner feedback before ratification or wider deployment.
 
 The prototype remains advisory. Human reviewers retain authority over evidence acceptance, official ASTRA records, RCIDs, risk ratings, recommendations, and final deliverables.
