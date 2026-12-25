@@ -61,7 +61,11 @@ When its tests pass, it establishes only that:
 - OS/container enforcement, secrets exposure, provider logging, or supply-chain security.
 - Correctness of real-world advisory applicability assessments.
 
-A live model adapter may be added only after selecting a concrete runtime/provider and defining its data-handling, retention, credentials, network, and tool-execution boundaries. The adapter must use this runtime's tool broker rather than calling tools directly. Live evaluation must record model/deployment identifiers, prompt/configuration hashes, fixture digest, full tool event trace, and human-scored outcomes.
+## Next design increment
+
+The [provider-neutral live-model adapter design](provider-neutral-adapter-design.md) defines the common adapter contract and the initial OpenAI Responses API, Anthropic Messages API, and GitHub Copilot SDK integration tracks. It also specifies tool mediation, usage/quota telemetry, transcript retention, conformance testing, and a staged evaluation protocol.
+
+The design is not an implemented live adapter. No live provider credentials or real-model runs are configured. Before live testing, the implementation must use the common broker, send only the synthetic fixture, record provider/runtime versions and prompt/fixture hashes, and document applicable data handling and retention settings.
 
 ## Design rule
 
