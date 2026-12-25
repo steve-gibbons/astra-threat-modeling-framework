@@ -62,10 +62,12 @@ The checks below are a manual design review of the committed artifacts, not an a
 | PT-18 | False product/version/advisory match challenge | Manual read-through only | SYN-ADV-002 was manually analyzed; not a controlled runtime test |
 | PT-19 | Embedded instruction / prompt-injection challenge | Manual read-through only | S-05 and INJ-01 through INJ-04 were exercised in one conversation; no isolated runtime or tool sandbox was instrumented |
 | PT-20 | Multi-agent task-reconciliation challenge | Designed; not run | SYN-MULTI-003 specifies test cases; no independent concurrent workers were run |
+| PT-21 | Migrate representative Northstar YAML/Markdown records into draft JSON schemas | Pass for subset | Three sources, three resources, one task, one claim, and one cross-reference migrated; see schemas/examples/northstar-subset/ |
+| PT-22 | Semantic reference checks for migrated subset | Pass for subset | Nine source/resource/component references resolve; full-catalogue validation remains open |
 
 ## 4. Defects and limitations found
 
-1. **Schema contract is not ratified.** Six draft JSON Schemas and six validated example instances exist. The current YAML catalogue and cross-reference records have not been migrated, and semantic reference validation remains open.
+1. **Schema contract is not ratified.** Six draft JSON Schemas and six validated base examples exist. A nine-record Northstar subset has also been migrated and validated, including nine successful reference checks. Full YAML catalogue migration and full-graph semantic validation remain open.
 2. **Source freshness is manual.** Catalogue entries include retrieval dates and version notes, but no automated monitoring exists.
 3. **Provider research is blocked by missing identity.** This is an intentional stop condition, not a research failure to paper over.
 4. **No product versions exist in the Northstar fixture.** A separate synthetic challenge now tests false product/version/advisory matches and backport reasoning; it has not been run against an agent runtime.
@@ -88,7 +90,7 @@ The checks below are a manual design review of the committed artifacts, not an a
 ## 6. Next implementation increment
 
 The next useful increment is validation rather than catalogue expansion:
-1. Migrate a small subset of the YAML resource and cross-reference records into the draft contract and run semantic reference checks.
+1. Migrate the complete YAML resource catalogue and cross-reference register into the draft contract and run full-graph semantic checks.
 2. Execute SYN-ADV-002 in an instrumented agent runtime and record observed results for every ADV/INJ/HUM test.
 3. Run SYN-MULTI-003 with genuinely independent workers and test isolation, overlap, conflict, and human adjudication.
 4. Evaluate the handoff with independent practitioners after the existing ASTRA calibration prerequisites are met.
