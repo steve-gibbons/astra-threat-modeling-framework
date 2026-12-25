@@ -12,8 +12,8 @@ This addendum records implementation progress after the parent field guide's roa
 - The initial six representative examples and the nine-record Northstar subset have earlier recorded validation passes.
 - The full Northstar resource catalogue (R-01 through R-09) and cross-reference register (X-01 through X-12) have been migrated into individual JSON instances. Original YAML remains unchanged.
 - The cross-reference epistemic-status enum now preserves mixed states present in the source register.
-- A workspace validator and six semantic helper unit tests are committed.
-- Six semantic helper tests passed in an isolated local harness. The full validator has not yet been run against the committed fixture tree, and all 21 migrated records require a fresh Draft 2020-12 validation run after the enum change.
+- A workspace validator and seven semantic helper unit tests are committed.
+- Seven semantic helper tests passed in an isolated local harness, including a workspace-wide identifier-collision test. The full validator has not yet been run against the committed fixture tree, and all 21 migrated records require a fresh Draft 2020-12 validation run after the enum change.
 - X-08's D-01 data-category endpoint is explicitly declared as a fixture-local endpoint, not a separately validated record. A standalone data-category schema remains a design question.
 - Supersession-cycle validation is not implemented because the current cross-reference schema has no supersession field.
 
