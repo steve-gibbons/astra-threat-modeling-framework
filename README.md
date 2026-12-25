@@ -57,7 +57,10 @@ This repository provides a complete toolkit for ASTRA-based evaluations, includi
 - `Quick Guide to Spreadsheet Usage` – Field reference for common terms and practices  
 - `Sample Filled Tables` – Example risks, observations, and scoring  
 - `Risk Matrix Reference` – Integrated into the Practitioner’s Manual v1.3.0
-- `Client-Facing Guide` – Introductory handout to align expectations and explain process
+- `Client-Facing Guide` – Introductory handout to align expectations and explain process  
+- [Emerging technology architecture profiles](./design-notes/emerging-technology-architecture-profiles.md) – Optional cross-technology discovery guidance  
+- [AI architecture domain assessment](./design-notes/ai-architecture-domain-assessment.md) – Research assessment, not ratified methodology  
+- [CVE/CWE trends and vulnerability lifetime research](./design-notes/cve-cwe-trend-review.md) – Research plan, not a completed empirical study
 
 ---
 
