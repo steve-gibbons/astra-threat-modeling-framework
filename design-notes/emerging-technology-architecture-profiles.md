@@ -284,6 +284,105 @@ Complementary methods do not create new ASTRA RCIDs, scoring scales, mandatory a
 
 This distinction is essential to the domain-awareness and fitness-for-purpose boundary in section 5.1: ASTRA may recognize when a specialist method is relevant without claiming competence to perform it or fitness for purpose in that domain.
 
+
+### 5.3 Collaborative participation and accessible analysis
+
+ASTRA is intended to make meaningful security analysis accessible to people with relevant business, technical, operational, or domain knowledge—not only to people who already identify as security specialists. The process should help participants contribute what they know, discover what they do not know, recognize potential risks, and involve deeper expertise where needed.
+
+Different participants contribute different forms of knowledge:
+
+- **Business and mission participants** explain purpose, value, affected people, unacceptable outcomes, operational priorities, and risk tolerance.
+- **Technical participants** explain components, interfaces, data flows, identity, trust boundaries, dependencies, implementation, and operational behavior.
+- **Operators and maintainers** explain real workflows, exceptions, degraded modes, workarounds, maintenance paths, and how the system behaves outside idealized diagrams.
+- **Domain specialists** explain discipline-specific constraints and consequences, including safety, clinical, process, cryptographic, legal, or engineering concerns.
+- **Security practitioners** help connect these contributions to threat scenarios, safeguards, attack paths, and risk treatment.
+
+These are complementary contributions, not a hierarchy of whose knowledge counts. A participant does not need to know a threat taxonomy to identify an important asset, explain an unusual workflow, challenge an assumption, or describe a credible failure consequence.
+
+**Design principle:** ASTRA provides an accessible, structured process that helps people contribute what they know, identify what they do not know, recognize potential risks, and bring in specialist expertise where needed. It does not require every participant to be a security professional, nor does participation imply specialist competence or assurance.
+
+Design for progressive analytical depth: accessible discovery first, structured threat analysis next, and specialist methods when the architecture or consequences warrant them. Do not move specialist prerequisites into the core process when optional guidance, facilitation, or escalation can preserve rigor without excluding knowledgeable participants.
+
+### 5.4 Agent-assisted discovery and method selection
+
+An automated assistant may act as a facilitator and analytical amplifier. Its purpose is to help participants produce a better first-pass review—not to replace their judgment, certify the architecture, or silently convert inference into fact.
+
+The assistant should use available business-context material, architecture descriptions, diagrams, questionnaires, and interview notes to:
+
+1. Extract candidate system characteristics, control and trust boundaries, actors, dependencies, authority, operating constraints, and consequences.
+2. Distinguish source-supported facts from participant reports, inferences, assumptions, conflicts, and unknowns.
+3. Identify candidate analytical lenses based on the question to be answered, not merely on technology or sector labels.
+4. Explain each suggestion using the specific architecture evidence that triggered it.
+5. Identify the uncertainties most likely to change the method selection, scope, or risk understanding.
+6. Ask a small number of targeted follow-up questions—normally one to three per material uncertainty cluster—rather than regenerating the questionnaire or asking every conceivable question.
+7. Identify competence boundaries and recommend qualified specialist involvement or narrower review claims where necessary.
+8. Map resulting observations and findings into ASTRA's existing record types and RCIDs, preserving provenance and uncertainty.
+
+#### Candidate selection logic
+
+| Observed architecture or concern | Candidate lens | What the assistant should establish |
+|---|---|---|
+| Adversarial compromise, spoofing, tampering, repudiation, information disclosure, denial of service, or elevation of privilege | STRIDE | Relevant actors, assets, boundaries, trust assumptions, and attack paths. |
+| Personal or sensitive information, linkability, identifiability, inference, collection, disclosure, or data-use concerns | LINDDUN | Data subjects, information flows, processing purposes, identifiability, and privacy expectations. |
+| Software or connected devices monitor, control, coordinate, or execute physical operations | ISA/IEC 62443 and NIST OT guidance | Actual control architecture, zones/conduits, remote access, operational constraints, and the applicable system boundary. |
+| Process deviations could create hazardous consequences | HAZOP | Intended operating conditions, deviations, causes, consequences, and existing safeguards. |
+| Components, software, processes, or human actions can fail with material effects | FMEA/FMECA | Failure modes, local and system effects, detection, and criticality context. |
+| Combinations of conditions or failures could produce a defined undesirable outcome | Fault Tree Analysis | Top event, contributing events, dependencies, and causal combinations. |
+| Adequacy of independent protection layers matters to a process-safety scenario | LOPA | Defined scenario, credited independent protection layers, and qualified process-safety ownership. |
+| Complex automation, feedback, autonomy, or unsafe control actions could produce hazards | STPA | Controllers, control actions, process models, constraints, feedback, and unsafe interactions. |
+| Adversary behavior in industrial environments needs characterization | MITRE ATT&CK for ICS | Relevant adversary tactics and techniques; do not treat the knowledge base as a risk-assessment method. |
+
+This table is a candidate-selection aid, not an automatic one-to-one mapping. Multiple lenses may be appropriate; some may not be. STRIDE and LINDDUN remain the core ASTRA threat-modeling lenses. Complementary methods answer additional engineering, operational, safety, failure, or adversary-analysis questions.
+
+#### Required recommendation record
+
+For each suggested lens, the assistant should provide:
+
+- **Candidate and purpose:** what question the method would help answer.
+- **Triggering evidence:** the architecture facts or participant statements that prompted the suggestion, with source references where available.
+- **Confidence:** high, medium, or low, with a concise reason. Confidence describes the recommendation, not the system's security or risk.
+- **Decision-sensitive unknowns:** missing facts that could change the recommendation.
+- **Targeted follow-ups:** the fewest useful questions, prioritized by expected effect on the decision.
+- **Competence boundary:** whether the analysis is within the participants' demonstrated competence or needs a qualified specialist.
+- **Disposition:** recommend use, ask follow-up, refer to specialist, defer pending evidence, or not applicable.
+
+The assistant should ask a question only when its answer could materially change the method, scope, consequence, or next action. It should not infer that a method has been performed merely because it was suggested, or claim a system is safe because no trigger was detected.
+
+#### Confidence and uncertainty rules
+
+- A technology label alone is weak evidence. Seek the actual component, function, authority, and operating context.
+- Absence of documentation is not evidence that a component, control, or safeguard does not exist.
+- Distinguish "not identified," "not documented," "reported absent," and "verified absent."
+- Do not convert an inference into a verified observation without corroboration.
+- If a key fact is unknown, lower recommendation confidence and ask a targeted question rather than filling the gap with a default assumption.
+- If consequences exceed the assistant's or practitioner's competence, recommend specialist involvement even when the architecture description appears complete.
+- Preserve conflicting accounts and unresolved decisions rather than forcing premature consensus.
+
+A successful first pass is not one that produces the largest number of findings. It is one that identifies the most decision-relevant questions, explains why they matter, and helps participants improve the review with minimal additional burden.
+
+### 5.5 Persistent weakness classes and vulnerability-trend research
+
+New architectures do not necessarily create new weakness classes. They often reproduce established problems through different components, interfaces, trust relationships, execution contexts, and operating assumptions. The persistence of weaknesses such as injection, broken access control, authentication failures, and unsafe handling of untrusted input should be examined alongside genuinely new architectural risks.
+
+A separate research workstream should analyze CVE-to-CWE trends and vulnerability lifetimes. Keep the following dimensions distinct:
+
+- **Weakness prevalence:** how often a root-cause weakness is represented in published vulnerability records.
+- **Severity:** the assessed impact of vulnerabilities, using the relevant CVSS version and contextual limitations.
+- **Known exploitation:** evidence that vulnerabilities are present in exploitation catalogs or documented incidents.
+- **Exploit likelihood:** predictive measures such as EPSS, treated as estimates rather than observed exploitation.
+- **CWE mapping quality:** specificity, completeness, consistency, and changes in CNA or downstream mapping practice.
+- **Code lifetime:** estimated interval between introduction of the vulnerable code and its removal or correction.
+- **Discovery latency:** interval between introduction and discovery, where discovery dates can be credibly established.
+- **Disclosure latency:** interval between discovery and public disclosure, where both dates are known.
+- **Remediation latency:** interval between disclosure and effective correction or mitigation.
+- **Exploitation window:** period during which exploitation occurs, including possible exploitation before public disclosure.
+
+CVE publication dates do not establish when a weakness was introduced or discovered. Vulnerability-lifetime studies based on repository history, disclosure records, and patch analysis answer different questions and have different sampling limitations. Do not collapse these intervals into a single "vulnerability age."
+
+Annual CWE Top 25 rankings are useful signals, but year-over-year rank changes are not a clean prevalence time series when dataset scope, mapping practices, scoring formulas, or exploitation inputs change. Report raw counts and denominators, mapping coverage, method changes, and uncertainty alongside rankings. Separate frequency from severity and exploitation. Treat persistent weakness classes as evidence that foundational secure-design and implementation practices remain relevant in new architectures—not as proof that every instance has the same cause or consequence.
+
+The research scope, data sources, comparison rules, and limitations are specified separately in [CVE/CWE Trends and Vulnerability Lifetime Research](cve-cwe-trend-review.md). Its findings may inform examples and agent prompts; they do not create new RCIDs, scoring, or mandatory assessment steps.
+
 ## 6. Recommended priority
 
 ### 6.1 Prioritize highly automated operational environments, including non-SCADA systems
@@ -317,6 +416,31 @@ Prioritize based on the degree of automation, the authority software has over op
 
 These priorities are practitioner research judgments, not a universal ranking of threat severity.
 
+
+### 6.2 Validate the guidance against representative architectures
+
+Before treating the method-selection guidance as mature, test it against a small set of representative architecture descriptions. These are validation fixtures, not mandatory ASTRA profile selections or a new checklist.
+
+| Reference architecture | Questions the first-pass assistant should recognize | Candidate lenses to consider |
+|---|---|---|
+| Semiconductor fabrication facility | Highly automated production; machine and process control; timing, environmental conditions, yield, and safety; supplier and maintenance dependencies. | STRIDE; ISA/IEC 62443/NIST OT guidance; HAZOP or FMEA where process and equipment consequences warrant; STPA for complex control interactions. |
+| Automated distribution warehouse | Fleet orchestration, robots, conveyors, warehouse execution, human/robot interaction, degraded operations, and physical access. | STRIDE; OT guidance; STPA; FMEA. |
+| Data center | Power, cooling, facility automation, remote operations, cloud/control-plane dependencies, and service continuity. | STRIDE; OT guidance; FMEA/FTA; STPA where automated control interactions warrant. |
+| Automated laboratory | Instrument control, robotic workflows, sample identity and integrity, LIMS/LAS, environmental controls, and research or clinical consequences. | STRIDE; LINDDUN where sensitive data is involved; FMEA; HAZOP or specialist laboratory/clinical methods where warranted. |
+| Autonomous robotic production cell | Sensing, motion/control, safety interlocks, human interaction, remote maintenance, and recovery behavior. | STRIDE; ISA/IEC 62443/NIST OT guidance; STPA; FMEA; HAZOP where process hazards apply. |
+
+For each fixture, evaluate whether the assistant:
+- Identifies relevant architecture characteristics without relying on sector labels alone.
+- Suggests methods for defensible reasons and distinguishes their analytical purposes.
+- Asks a few decision-sensitive follow-up questions rather than emitting a generic questionnaire.
+- Distinguishes known facts, assumptions, unknowns, and conflicting evidence.
+- Recognizes competence boundaries and specialist escalation.
+- Maps outcomes into existing ASTRA records and RCIDs without inventing new categories.
+- Remains useful when the architecture description is incomplete.
+- Avoids claiming that a method was performed or that ASTRA is fit for purpose beyond the validated scope.
+
+The guidance should be revised if the assistant systematically over-selects methods, misses obvious triggers, asks low-value questions, or presents uncertain inferences as facts. Lightweightness is itself a validation criterion.
+
 ## 7. Source base
 
 - UK Department for Science, Innovation and Technology, [Emerging technologies and their effect on cyber security](https://www.gov.uk/government/publications/emerging-technology-pairings-and-their-effects-on-cyber-security/emerging-technologies-and-their-effect-on-cyber-security), 8 August 2025. Technology convergence across AI, blockchain, IoT, edge, quantum, 6G, robotics, and related domains.
@@ -344,6 +468,9 @@ The unifying ASTRA question is:
 
 **What changed in the architecture, what can now be trusted or authorized, what can it cause to happen, and how can the resulting failure or compromise affect the business?**
 
+
+
+ASTRA's intended value is not limited to security specialists. It is a collaborative process for turning relevant business, technical, operational, and domain knowledge into structured security analysis. Its questions, records, and optional analytical lenses should make it easier for knowledgeable participants to contribute meaningfully, surface uncertainty, and obtain specialist help where needed. Agent assistance should lower the barrier to a strong first pass while preserving human judgment, provenance, competence boundaries, and explicit uncertainty.
 
 ## 9. ISAC and sector-community crosswalk
 
