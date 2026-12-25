@@ -111,6 +111,86 @@ Encryption is one control, not the whole authorization model:
 
 The access-control model must also work offline. It should define what a device can access while disconnected, how policy and key changes are reconciled later, how stale authorization is handled, and how the package behaves when policy metadata or required keys are unavailable. Do not promise instantaneous revocation for disconnected devices.
 
+
+### 2.7 Per-review cryptographic identity and provisioning profiles
+
+Each review should establish a distinct cryptographic identity and key hierarchy. Provisioning must support a continuum of operating models, from a lone consultant creating a package on demand to an organization issuing sealed, pre-provisioned project kits. These are provisioning profiles over one package and identity model, not separate package formats.
+
+The following profiles are candidates; their names and security claims are provisional:
+
+| Profile | Intended operator | Provisioning model |
+|---|---|---|
+| **Ad hoc** | Lone consultant | Generate unique project identity and keys locally when creating each review. |
+| **Prepared** | Independent practitioner or small consultancy | Use documented repeatable procedures and protected recovery arrangements; generate unique project keys on demand. |
+| **Pre-provisioned** | Consultancy or small organization | Issue individually keyed, sealed project packets from controlled storage. |
+| **Managed** | Larger organization or higher-assurance engagement | Pre-provisioned packets, quorum-controlled project-master authority, compartment key sets, formal escrow, custody, and lifecycle records. |
+
+The package format, artifact identity model, access-policy concepts, provenance, and interoperability expectations should remain consistent across profiles. A profile may offer fewer operational assurances, but must not silently change the meaning of package data or claim controls it does not provide.
+
+#### 2.7.1 Project key hierarchy
+
+Candidate logical key roles:
+
+- **Project master:** review-specific root of cryptographic authority. It should authorize or authenticate subordinate key lifecycle operations, not serve as the routine bulk-encryption or document-signing key.
+- **Project general-purpose set:** project-wide operational keys, with encryption and signing purposes kept separate.
+- **Compartment key sets:** separate keys for compartments whose confidentiality or access policy differs from the project-wide default. A compartment should be independently protectable and re-keyable.
+- **Participant identities:** individual identities and keys for attributable signing and recipient encryption. Shared team encryption must not be mistaken for individual accountability.
+
+These are logical roles, not a decision about the exact number or physical construction of key pairs. Algorithm, format, key derivation, wrapping, and certificate choices remain open pending requirements and interoperability testing.
+
+#### 2.7.2 Quorum-controlled project master
+
+For profiles that require independent custody, project-master authority should support an M-of-N quorum. The threshold and custodian count are review configuration, not universal constants.
+
+Evaluate threshold cryptography and threshold secret-sharing/reconstruction as distinct implementation approaches. Do not imply that several copies of one private key constitute independent quorum custody. Routine review operations should not require master-key quorum participation.
+
+The design must address custodian succession, loss or compromise of shares, recovery, rotation, project closure, and evidence of authorized quorum operations. Project administration must not automatically confer master-key authority.
+
+#### 2.7.3 Communication package and public-key bootstrap
+
+A communication package should accompany the review packet and support offline bootstrap. It should be understandable to a novice while remaining independently auditable.
+
+Candidate contents:
+
+- Public keys/certificates and a signed key manifest.
+- Key fingerprints, identifiers, owners/recipient groups, purposes, scopes, validity, issuer, and status.
+- A novice-oriented GnuPG path with installation-source verification, authenticated fingerprint checking, import, encryption, decryption, signature verification, expected results, and failure guidance.
+- An implementation-independent conformance specification.
+- Clearly classified implementation profiles: required, supported and tested, alternative/not yet validated, and unsupported.
+- Test vectors, known-good and negative fixtures, and reproducible verification instructions.
+
+GnuPG is a candidate reference bootstrap, not the definition of conformance. Alternative implementations should be assessed against the same behavior and interoperability requirements. Including a public key in a packet does not by itself authenticate its owner; key authenticity must chain to a separately established trust anchor or an explicitly documented out-of-band verification ceremony. Private keys and quorum shares must not be distributed in the communication package.
+
+#### 2.7.4 Project-kit provisioning and escrow
+
+An organization may prepare unique project kits before a particular review is commissioned. A new project can then requisition a sealed packet from controlled storage. The trust infrastructure and escrow custodians may be established before any individual project exists.
+
+A candidate pre-provisioned kit may contain unique project initialization material, bootstrap configuration, public verification material, a signed inventory, an initial administrator activation credential, and authenticated references to separately held recovery arrangements. It must not contain a universal reusable project secret or place the complete quorum-controlled project-master private key on one seed medium.
+
+The project initiation lifecycle should include authorization and requisition, seal and identity verification, custody transfer recording, controlled activation, forced replacement of any initial administrator credential, verification of the resulting project identity, participant/key enrollment, and recording of the activation event. A kit is one-time-use and must have explicit inventory states such as prepared, issued, activated, compromised, expired, and retired.
+
+Escrow key material and custodians may be provisioned in advance, but escrow must not become an undocumented universal decryption backdoor. Permitted recovery operations, quorum requirements, scope, audit evidence, and limits must be explicit. A lost or missing kit is treated as a potential compromise, not merely as an administrative replacement request.
+
+#### 2.7.5 Ad hoc and lightweight operation
+
+The ad hoc profile is a first-class use case, not an exception. A lone consultant should be able to create a fresh review identity and keys locally without an HSM, certificate authority, quorum service, organizational escrow department, or live network dependency.
+
+At minimum, this profile should provide unique per-review keys, separation of encryption and signing purposes, authenticated public-key distribution, a signed project manifest, private-key exclusion from shared packages, and a documented backup/recovery procedure. Compartment keys should be available when needed but need not be mandatory for every review.
+
+The profile must state its assurance limits honestly. A single operator cannot claim independent M-of-N custody by keeping multiple copies of one secret. Lightweight operation must reduce ceremony and dependencies, not bypass verification or reuse project secrets across reviews.
+
+#### 2.7.6 Open cryptographic design constraints
+
+- Public-key distribution is not authorization; the access-policy model remains authoritative.
+- Encryption and signing keys have distinct purposes.
+- Reviewer-team encryption does not replace individual attribution.
+- Offline devices cannot receive instantaneous revocation. Define validity, expiry, stale-policy handling, and reconciliation.
+- Recovery must not silently defeat compartmentation; loss of one compartment key should not necessarily strand the entire review.
+- Encryption does not hide metadata unless the chosen design protects it.
+- A signed manifest, hashes, and certificates do not substitute for endpoint security or authorization.
+- No custom cryptographic algorithms or home-grown key-wrapping formats.
+- Do not select OpenPGP, certificate profiles, or a specific quorum construction solely because one implementation makes it convenient; derive profiles from requirements and test actual interoperability.
+
 ## 3. Repository artifact inventory
 
 The inventory below is based on the current Manual v1.3.0, questionnaires, Quick Guide, planned-improvements note, and UWS reconciliation record. It is a discovery inventory, not a claim that every review must produce every artifact.
@@ -410,6 +490,11 @@ A local database may be used as an implementation detail, but the exported packa
 | RP-18 | What access-control model and compartment granularity are required? | Restrictions may apply across workspaces, official inputs, frozen sources, versions, and outputs | Model subjects, actions, targets, conditions, policy inheritance, grants/denials, and audit events |
 | RP-19 | What encryption and key-management model is viable offline? | Selective confidentiality, portability, recovery, and revocation interact | Compare package/compartment/object encryption; test key provisioning, offline use, rotation, recovery, revocation limits, and metadata leakage |
 | RP-20 | How are recipient-specific exports and derived outputs sanitized? | Prepared reports and attachments can leak protected source information | Define disclosure review, redaction, link/attachment handling, and traceability without exposing restricted metadata |
+| RP-21 | Which provisioning profiles and assurance claims are required? | Support lone consultants through managed organizations without fragmenting package semantics | Define profile requirements, dependencies, limitations, and conformance tests |
+| RP-22 | What project-master quorum construction and lifecycle are appropriate? | Independent custody, recovery, succession, and offline operation | Compare threshold cryptography and secret-sharing approaches; test operational recovery and custodian succession |
+| RP-23 | What belongs in the communication package and how is its trust bootstrap authenticated? | Novice usability must coexist with independent verification and alternative implementations | Specify signed key manifest, GnuPG walkthrough, conformance profile, supported alternatives, and test fixtures |
+| RP-24 | How are project kits provisioned, stored, issued, activated, and retired? | Pre-provisioning and escrow must be auditable and resistant to reuse or compromise | Define kit inventory states, custody ceremony, activation, forced credential replacement, escrow boundary, and retirement |
+| RP-25 | What is the minimum secure ad hoc profile? | A lone consultant must be able to create a project without enterprise infrastructure | Define local generation, key separation, public-key authentication, backup/recovery, and explicit assurance limits |
 
 ## 10. Proposed execution sequence
 
@@ -437,6 +522,8 @@ A local database may be used as an implementation detail, but the exported packa
 - [ ] Test archive interoperability and offline workflows.
 - [ ] Define compartment/access policy semantics, including reviewer-wide access and explicit exceptions.
 - [ ] Evaluate encryption granularity, key lifecycle, offline authorization, metadata leakage, and recipient-specific export controls.
+- [ ] Define ad hoc, prepared, pre-provisioned, and managed provisioning profiles and their assurance boundaries.
+- [ ] Specify project-master quorum options, communication-package contents/conformance, and project-kit/escrow lifecycle.
 - [ ] Decide unresolved lifecycle, security, and merge semantics.
 - [ ] Prepare the reference-example collection.
 
