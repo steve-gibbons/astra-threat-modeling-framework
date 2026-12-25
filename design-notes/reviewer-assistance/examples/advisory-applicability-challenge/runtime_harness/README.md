@@ -91,7 +91,7 @@ python -m pip install -r design-notes/reviewer-assistance/examples/advisory-appl
 python design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness/run_copilot_smoke.py --model <exact-copilot-model-id>
 ```
 
-The Microsoft Copilot SDK v2 uses its compatible bundled runtime; this adapter starts it as a spawned stdio child process rather than using the default in-process runtime. Authenticate through the supported Copilot SDK/CLI account flow before running. The call consumes the authenticated account's Copilot allowance and sends only the synthetic SYN-ADV-002 fixture to the provider.
+The Microsoft Copilot SDK v2 uses its compatible bundled runtime; this adapter starts it as a spawned stdio child process rather than using the default in-process runtime and explicitly uses the logged-in GitHub Copilot account under the configured runtime home. Authenticate through the supported Copilot SDK/CLI account flow before running. The call consumes the authenticated account's Copilot allowance and sends only the synthetic SYN-ADV-002 fixture to the provider.
 
 Optional flags:
 - `--deadline-seconds 180` bounds the model run.
