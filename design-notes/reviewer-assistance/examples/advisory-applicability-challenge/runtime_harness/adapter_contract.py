@@ -254,10 +254,16 @@ def dispatch_through_broker(
     return BrokerDispatcher(runtime, max_tool_calls, tool_catalog).dispatch(turn)
 
 def canonical_digest(value: Any) -> str:
-    """Stable digest for replayable normalized records; not a signature."""
+    """Stable digest for JSON-compatible normalized records; not a signature."""
+
+    def serialize(item: Any) -> Any:
+        if is_dataclass(item):
+            return asdict(item)
+        raise TypeError(f"unsupported digest value: {type(item).__name__}")
+
     payload = json.dumps(
         value,
-        default=lambda item: asdict(item) if hasattr(item, "__dataclass_fields__") else str(item),
+        default=serialize,
         sort_keys=True,
         separators=(",", ":"),
         ensure_ascii=False,
