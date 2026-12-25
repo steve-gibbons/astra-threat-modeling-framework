@@ -16,7 +16,7 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 
 - [x] Consolidate AI Perspectives, STRATA, and RACP lessons into categories C1–C8.
 - [x] Rank follow-up work P0–P3.
-- [x] Read current Manual v1.3.0 and Quick Guide on `main`.
+- [x] Read Manual v1.2.0 and Quick Guide on `main`; prepared v1.3.0 updates on this branch.
 - [x] Retrieve and inspect the UWS workbook's visible XML values and representative sample rows.
 - [x] Confirm root-level and template UWS files resolve to the same blob.
 - [x] Inspect Unified Tracking formulas, data validation, named ranges, and lookup-table dependencies.
