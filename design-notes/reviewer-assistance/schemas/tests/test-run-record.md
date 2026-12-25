@@ -1,13 +1,14 @@
 # Northstar Semantic Validator — Test Run Record
 
 **Date:** 2026-12-25  
-**Status:** Full migration validation passed in GitHub Actions.
+**Status:** Full migration validation passed in GitHub Actions runs #3 and #21; run #21 is the latest verification.
 
 ## Authoritative repository run
 
 - Workflow: [Reviewer-assistance prototype validation](../../../../.github/workflows/reviewer-assistance-validation.yml)
-- Run: [GitHub Actions run #3](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842115862)
-- Commit: `9388d12f56aea1d2d8959071eb417626b0101ff6`
+- Latest run: [GitHub Actions run #21](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842332437)
+- Latest commit: `07ca81a43633697b2b77ffed36b30a38406e452b`
+- Earlier passing run after the validator fix: [run #3](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842115862)
 - Python: 3.12.16
 - PyYAML: 6.0.5
 - jsonschema: 4.26.0
@@ -49,7 +50,7 @@ The validator reported that all cross-reference endpoints and provenance referen
 
 ## Defect found and corrected
 
-The first workflow run failed because the workspace-wide identifier aggregation used over-escaped regular expressions, which yielded empty-string entries. The validator was corrected to aggregate the already-parsed component and claim identifier sets. Run #3 passed after that correction.
+The first workflow run failed because the workspace-wide identifier aggregation used over-escaped regular expressions, which yielded empty-string entries. The validator was corrected to aggregate the already-parsed component and claim identifier sets. Runs #3 and #21 passed after that correction; run #21 revalidated the current branch after the status documentation was updated.
 
 ## Remaining validation boundaries
 
