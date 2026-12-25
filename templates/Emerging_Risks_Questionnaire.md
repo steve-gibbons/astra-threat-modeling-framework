@@ -6,6 +6,9 @@
 
 ---
 
+
+**Participation:** This questionnaire is designed for collaborative discovery. Participants may contribute business, technical, operational, or domain knowledge without needing to know security terminology or perform specialist analysis. Record what is known, how it is known, what is inferred, and what remains unresolved. Use the follow-up prompts to make gaps actionable; do not treat uncertainty as a participant failure.
+
 ## 1. Scope and change trigger
 
 - What technology, architecture, service, operating model, or capability is new or materially changing?
@@ -92,6 +95,11 @@ Use ASTRA's existing RCIDs to classify consequences. Technology family, attack t
 - What information or decision is required to complete the review?
 
 Use existing ASTRA record types and source/provenance fields. Do not create mandatory evidence scores or a parallel risk register.
+
+
+### Optional agent-assisted first pass
+
+An assistant may propose candidate profiles and analytical lenses from the available architecture and business context. Treat these as hypotheses, not determinations. For each suggestion, the assistant should state the architecture evidence that triggered it, its confidence and why, the missing facts that could change the recommendation, and no more than a few targeted follow-up questions. It should distinguish facts, reports, inferences, assumptions, and unknowns; identify specialist competence needs; and preserve all resulting provenance in existing ASTRA records. A suggested method is not evidence that the method was performed.
 
 ## 8. Disposition
 
