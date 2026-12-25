@@ -69,7 +69,7 @@ When its tests pass, it establishes only that:
 - Broker results are converted to JSON-compatible values before they can be returned to a provider.
 - `test_adapter_contract.py` contains eighteen tests covering no-tool responses, multiple tool calls, catalog allowlisting, Draft 2020-12 argument validation, duplicate/replayed IDs, per-turn and run-wide limits, event ordering, managed-runtime callback dispatch, protocol conformance, and deterministic event digests.
 - `copilot_sdk_adapter.py` adds an optional asynchronous Copilot SDK adapter. It uses empty mode, one custom fixture-reader tool, a fail-closed pre-tool hook, the injected broker capability, deadline enforcement, optional session AI-credit soft cap, and usage/quota observations.
-- `test_copilot_sdk_adapter.py` contains eight offline tests using fake SDK objects; no Copilot package or account credentials are required for these tests.
+- `test_copilot_sdk_adapter.py` contains nine offline tests using fake SDK objects; no Copilot package or account credentials are required for these tests.
 - `copilot-sdk-requirements.txt` pins the optional live SDK dependency. It is deliberately not part of the offline harness requirements.
 - The adapter emits an explicit event noting that the requested max-output-token limit is not enforced by this Copilot SDK path. Account quota is recorded as an observation, not assumed to be real-time.
 - No live Copilot session has been run. The fake SDK tests validate our adapter logic and configuration, not the installed SDK's compatibility or actual model behavior.
