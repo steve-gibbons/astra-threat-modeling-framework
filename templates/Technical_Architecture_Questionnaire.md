@@ -5,6 +5,8 @@
 
 Use the Emerging Technology and Architecture Change Questionnaire when a technology or change warrants more focused discovery. Select only relevant optional profiles; do not administer every profile by default.
 
+This questionnaire is intended for collaborative technical discovery. Involve the people closest to the relevant components and operations; no single participant is expected to know every layer. Contributors may describe what they know in ordinary language. Record reported facts, documentation, observations, inferences, assumptions, disagreements, and unknowns distinctly, and use targeted follow-ups or specialist input where needed.
+
 ---
 
 ## 1. System overview
