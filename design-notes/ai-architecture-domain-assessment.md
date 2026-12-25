@@ -280,3 +280,16 @@ AI is not simply another cloud domain. It introduces new behavior-shaping, decis
 **Recommended direction:** develop an optional AI architecture overlay for ASTRA, centered on model and learned behavior; data and context; orchestration and agency; tools and external action; runtime and isolation; and evaluation and lifecycle. Preserve the existing ASTRA workflow, record types, RCIDs, risk matrix, and lightweight character.
 
 The key architectural question is no longer only “What does this system connect to?” It is also: **“What can this system decide to do, using whose authority, based on which information, and with what ability to stop or reverse it?”**
+
+
+---
+
+## 11. Relationship to the broader emerging-technology architecture model
+
+The AI overlay is one optional profile in a broader ASTRA architecture-profile approach. It should be considered alongside the foundational cloud profile and other applicable profiles for IoT/edge/OT/robotics, quantum and cryptographic transition, distributed systems, space and communications, digital twins, and biotechnology/neurotechnology.
+
+The common discovery model asks about components and control planes, identity and trust, authority, information, integrity and provenance, dependencies, propagation, observability, containment and recovery, and lifecycle/exit. The AI profile adds the six AI-specific layers above; it does not replace the common questions.
+
+See [Emerging Technology Architecture Profiles](emerging-technology-architecture-profiles.md) for the cross-technology model and profile catalog. See the updated [Emerging Technology and Architecture Change Questionnaire](../templates/Emerging_Risks_Questionnaire.md) for the intake and profile-selection prompts.
+
+The distinction remains: cloud is a foundational architecture model; AI is a distinct behavior-and-agency model; other profiles are activated by material architectural characteristics, not by novelty alone.
