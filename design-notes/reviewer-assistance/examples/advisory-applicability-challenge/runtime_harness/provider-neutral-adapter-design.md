@@ -179,7 +179,7 @@ Initial integration requirements:
 - Pin both the Copilot SDK package and the Copilot CLI/runtime version. The Python SDK's bundled runtime/download behavior must be recorded with the selected package version.
 - Start from the SDK's restricted/empty mode where supported by the pinned version; do not use the ordinary CLI-agent mode for this fixture.
 - Register only the custom tools needed for the six-source fixture. Do not configure MCP servers, skills, workspace directories, repository context, attachments, or built-in terminal/file tools.
-- Use a fail-closed `on_pre_tool_use` hook that denies every tool name outside the exact registered custom-tool allowlist. A permission prompt is not a substitute for this policy.
+- Use a fail-closed `on_pre_tool_use` hook that denies every tool name outside the exact registered custom-tool allowlist. The Python adapter uses a per-request `PermissionDecisionApproveOnce` callback only for SDK permission mediation; it is not a blanket policy. The pre-tool hook and empty-mode tool allowlist remain authoritative.
 - Each custom-tool handler validates the supplied arguments and calls only the injected `ToolExecutor.execute()`. It must not perform filesystem, network, shell, or other I/O itself.
 - Treat the Copilot SDK as a managed agent loop: its custom-tool callback is invoked internally, and the callback returns the broker's result to the SDK. Capture the callback request, broker decision, and returned result as separate events.
 - Capture session, assistant, sub-agent, tool, and usage events where the SDK exposes them.
