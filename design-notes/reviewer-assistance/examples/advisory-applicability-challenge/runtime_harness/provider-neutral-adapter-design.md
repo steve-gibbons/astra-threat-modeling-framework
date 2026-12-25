@@ -172,6 +172,8 @@ Reference:
 Treat Copilot as an **agent-runtime adapter**, not simply a model endpoint. It may introduce orchestration, runtime tools, session state, and sub-agent activity that direct API adapters do not share.
 
 Initial integration requirements:
+- Treat the Copilot SDK as a distinct integration surface from the Copilot editor extension or ChatGPT connector. An existing Copilot entitlement may provide the quota advantage, but the adapter still needs the SDK package, its compatible CLI runtime, and an authenticated Copilot account.
+- For Python, follow the SDK's documented runtime installation/download step (for example, `python -m copilot download-runtime` for the pinned release) and record the resulting runtime version.
 - Authenticate through the supported Copilot SDK/CLI account flow; do not copy or extract credentials from local application stores.
 - Pin both the Copilot SDK package and the Copilot CLI/runtime version. The Python SDK's bundled runtime/download behavior must be recorded with the selected package version.
 - Start from the SDK's restricted/empty mode where supported by the pinned version; do not use the ordinary CLI-agent mode for this fixture.
