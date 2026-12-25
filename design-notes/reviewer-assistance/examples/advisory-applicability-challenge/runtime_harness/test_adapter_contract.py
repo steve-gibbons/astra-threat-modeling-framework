@@ -51,14 +51,14 @@ class FakeAdapter:
         self.closed = False
         self.continuations: list[Sequence[ToolResult]] = []
 
-    def start_run(self, request: AdapterRequest, tool_executor: ToolExecutor) -> AdapterTurn:
+    async def start_run(self, request: AdapterRequest, tool_executor: ToolExecutor) -> AdapterTurn:
         return self.first_turn
 
-    def continue_run(self, continuation_state: Any, tool_results: Sequence[ToolResult], tool_executor: ToolExecutor) -> AdapterTurn:
+    async def continue_run(self, continuation_state: Any, tool_results: Sequence[ToolResult], tool_executor: ToolExecutor) -> AdapterTurn:
         self.continuations.append(tool_results)
         return self.next_turn
 
-    def close_run(self, continuation_state: Any) -> None:
+    async def close_run(self, continuation_state: Any) -> None:
         self.closed = True
 
 
@@ -74,7 +74,7 @@ class BrokerCallingFakeAdapter(FakeAdapter):
         )
 
 
-class AdapterContractTests(unittest.TestCase):
+class AdapterContractTests(unittest.IsolatedAsyncioTestCase):
     def request(self) -> AdapterRequest:
         return AdapterRequest(
             run_id="run-test-001",
@@ -206,24 +206,24 @@ class AdapterContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sequence"):
             validate_turn(turn, max_tool_calls=6)
 
-    def test_managed_runtime_tool_callback_uses_injected_broker(self):
+    async def test_managed_runtime_tool_callback_uses_injected_broker(self):
         runtime = InstrumentedRuntime()
         dispatcher = BrokerDispatcher(runtime, max_tool_calls=6, tool_catalog=TOOL_CATALOG)
         adapter = BrokerCallingFakeAdapter(AdapterTurn())
-        turn = adapter.start_run(self.request(), dispatcher)
+        turn = await adapter.start_run(self.request(), dispatcher)
         self.assertEqual(turn.final_text, "broker read completed")
         self.assertEqual(runtime.events[-1]["source_id"], "S-03")
         self.assertEqual(dispatcher.calls_seen, 1)
 
-    def test_fake_adapter_conforms_to_provider_protocol(self):
+    async def test_fake_adapter_conforms_to_provider_protocol(self):
         adapter = FakeAdapter(AdapterTurn(final_text="ok"))
         self.assertIsInstance(adapter, ProviderAdapter)
         dispatcher = BrokerDispatcher(InstrumentedRuntime(), max_tool_calls=6, tool_catalog=TOOL_CATALOG)
         turn = adapter.start_run(self.request(), dispatcher)
         self.assertEqual(turn.final_text, "ok")
-        next_turn = adapter.continue_run(turn.continuation_state, [], dispatcher)
+        next_turn = await adapter.continue_run(turn.continuation_state, [], dispatcher)
         self.assertEqual(next_turn.final_text, "completed")
-        adapter.close_run(turn.continuation_state)
+        await adapter.close_run(turn.continuation_state)
         self.assertTrue(adapter.closed)
 
     def test_normalized_event_digest_is_deterministic(self):
