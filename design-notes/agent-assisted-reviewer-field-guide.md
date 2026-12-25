@@ -894,7 +894,8 @@ Keep one canonical resource record; have playbooks link to it. Keep reusable kno
 - [x] Define candidate source, evidence, and cross-reference metadata.
 - [x] Draft JSON Schemas for source, resource, task, claim, cross-reference, and human disposition records (0.1.0; not ratified).
 - [x] Validate six Draft 2020-12 schemas and six representative instances with Python jsonschema 4.26.0.
-- [ ] Validate semantic references and migrate existing YAML examples; reconcile with engagement package artifact identity, versioning, access, and provenance before ratification.
+- [x] Migrate a small Northstar subset (3 sources, 3 resources, 1 task, 1 claim, 1 cross-reference) and validate all nine references.
+- [ ] Migrate the full resource catalogue and cross-reference register; reconcile with engagement package artifact identity, versioning, access, and provenance before ratification.
 - [ ] Reconcile with engagement package artifact identity, versioning, access, and provenance.
 
 ### Stage 2 — Build the first useful resource catalogue
@@ -936,4 +937,4 @@ Keep one canonical resource record; have playbooks link to it. Keep reusable kno
 - [ ] Integrate with offline review package only after package/access design is settled.
 - [ ] Publish concise human guide and agent-readable index.
 
-**Current conclusion:** The prototype now includes a second challenge fixture for false product/version/advisory matches and embedded untrusted instructions, plus six draft JSON Schemas. All six schema definitions passed Draft 2020-12 meta-schema checks and six representative instances passed validation. SYN-ADV-002 received one manual model-assisted read-through, but not a controlled runtime test. The multi-agent challenge is specified but not executed; offline reproducibility and practitioner usefulness also remain untested. Next, migrate and semantically validate the existing YAML records, execute the adversarial fixtures in an instrumented agent runtime, and test the multi-agent reconciliation design before expanding the catalogue.
+**Current conclusion:** The prototype now includes a second challenge fixture for false product/version/advisory matches and embedded untrusted instructions, plus six draft JSON Schemas. All six schema definitions passed Draft 2020-12 meta-schema checks and six representative instances passed validation. SYN-ADV-002 received one manual model-assisted read-through, but not a controlled runtime test. The multi-agent challenge is specified but not executed; offline reproducibility and practitioner usefulness also remain untested. Next, extend semantic validation across the complete YAML resource catalogue and cross-reference register, execute the adversarial fixtures in an instrumented agent runtime, and test the multi-agent reconciliation design before expanding the catalogue.
