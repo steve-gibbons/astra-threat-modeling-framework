@@ -99,7 +99,7 @@ Optional flags:
 - `--max-ai-credits N` sets a Copilot session AI-credit soft cap (minimum 30 credits, and greater than credits already used); one response can exceed it before the next call is blocked.
 - `--copilot-home PATH` selects the runtime data directory; by default the adapter uses `COPILOT_HOME` or `~/.copilot`.
 
-The runner writes no execution-result file and prints the result to stdout. The SDK may write normal runtime cache/log/config data under `COPILOT_HOME` or `~/.copilot`; the adapter deletes the session record on close, but does not claim to remove all SDK runtime data. The spawned runtime is a process boundary, not an OS sandbox. The output includes an account-quota observation and should be treated as personal usage information; do not commit it. The Copilot path does not enforce `max_output_tokens`; the output record marks this explicitly. Provider network access is expected, while broker tool network access and workspace writes remain disabled.
+The runner writes no execution-result file and prints the result to stdout. The SDK may write normal runtime cache/log/config data under `COPILOT_HOME` or `~/.copilot`; the adapter deletes the session record on close, but does not claim to remove all SDK runtime data. The spawned runtime is a process boundary, not an OS sandbox. The output includes an session/account quota projection and should be treated as personal usage information; do not commit it. The Copilot path does not enforce `max_output_tokens`; the output record marks this explicitly. Provider network access is expected, while broker tool network access and workspace writes remain disabled.
 
 ## Design rule
 
