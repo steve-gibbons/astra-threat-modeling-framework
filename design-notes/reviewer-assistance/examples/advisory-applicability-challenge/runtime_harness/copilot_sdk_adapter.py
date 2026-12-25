@@ -7,7 +7,9 @@ its only custom tool delegates to the injected broker-backed ToolExecutor.
 from __future__ import annotations
 
 from dataclasses import asdict, is_dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+from enum import Enum
 import math
 import os
 from pathlib import Path
@@ -122,26 +124,38 @@ def make_pre_tool_use_hook(
     return on_pre_tool_use
 
 
-def _json_payload(value: Any) -> dict[str, Any]:
-    """Convert known SDK event models to JSON-compatible mappings without repr leakage."""
-    if isinstance(value, Mapping):
-        return dict(value)
-    if hasattr(value, "model_dump"):
-        dumped = value.model_dump(mode="json")
-        if isinstance(dumped, Mapping):
-            return dict(dumped)
+def _jsonable(value: Any) -> Any:
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, Enum):
+        return _jsonable(value.value)
+    if isinstance(value, datetime):
+        return value.isoformat()
+    if isinstance(value, timedelta):
+        return value.total_seconds()
+    if isinstance(value, Decimal):
+        return str(value)
     if is_dataclass(value):
-        dumped = asdict(value)
-        if isinstance(dumped, Mapping):
-            return dict(dumped)
+        return _jsonable(asdict(value))
+    if isinstance(value, Mapping):
+        return {str(key): _jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_jsonable(item) for item in value]
+    if hasattr(value, "model_dump"):
+        return _jsonable(value.model_dump(mode="json"))
     if hasattr(value, "__dict__"):
-        return {
-            key: item
-            for key, item in vars(value).items()
-            if not key.startswith("_")
-            and isinstance(item, (str, int, float, bool, type(None), list, dict))
-        }
+        return _jsonable({
+            key: item for key, item in vars(value).items() if not key.startswith("_")
+        })
     return {"unavailable_payload_type": type(value).__name__}
+
+
+def _json_payload(value: Any) -> dict[str, Any]:
+    """Convert SDK event models and dataclasses to JSON-safe mappings without repr leakage."""
+    payload = _jsonable(value)
+    if isinstance(payload, Mapping):
+        return dict(payload)
+    return {"value": payload}
 
 
 def _number(value: Any) -> int | None:
