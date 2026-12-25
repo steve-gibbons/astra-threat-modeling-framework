@@ -1,7 +1,7 @@
 # ASTRA Lessons-Learned Follow-up Plan
 
-**Branch:** `consolidation/lessons-learned-2026-12-25`  
-**Status:** Active working plan; proposed documentation corrections are on this branch, not merged  
+**Branch:** `main` (PR #2 merged 2026-12-25; post-merge follow-up)  
+**Status:** Active post-merge execution plan; Practitioner’s Manual and Quick Guide updates are integrated; UWS reconciliation and regression remain pending  
 **Last updated:** 2026-12-25
 
 ## Release version
@@ -103,4 +103,4 @@ These remain supporting practices, not ASTRA core workflow requirements.
 
 ## Current execution state
 
-The precedence decision and RCID rule are now aligned: every record receives exactly one RCID, and otherwise uncategorized Critical Action Items use Review Completion / Information Gap. The next autonomous work is to update the UWS lookup and dependent workbook behavior, then run regression checks. Independent calibration still requires actual independent practitioners; do not fabricate results or substitute this assistant's own review.
+PR #2 merged the Manual, Quick Guide, reconciliation findings, calibration protocol, and this follow-up plan into `main` on 2026-12-25. The precedence decision and RCID rule are aligned: every record receives exactly one RCID, and otherwise uncategorized Critical Action Items use Review Completion / Information Gap. The next work is to reconcile the canonical UWS lookup and dependent workbook behavior, then run regression checks. Independent calibration still requires actual independent practitioners; do not fabricate results or substitute this assistant's own review.
