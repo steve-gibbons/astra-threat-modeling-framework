@@ -136,29 +136,54 @@ def validate_turn(turn: AdapterTurn, max_tool_calls: int) -> None:
             raise ValueError("tool name must be a non-empty string")
         if not isinstance(call.arguments, Mapping):
             raise TypeError("tool arguments must be a mapping")
+        try:
+            json.dumps(dict(call.arguments), sort_keys=True, ensure_ascii=False)
+        except (TypeError, ValueError) as exc:
+            raise TypeError("tool arguments must be JSON-compatible") from exc
     sequences = [event.sequence for event in turn.events]
     if sequences != sorted(sequences) or len(set(sequences)) != len(sequences):
         raise ValueError("event sequence values must be unique and increasing")
 
 
+class BrokerDispatcher:
+    """Run-scoped call accounting and replay protection around the existing broker."""
+
+    def __init__(self, runtime: Any, max_tool_calls: int):
+        if max_tool_calls < 0:
+            raise ValueError("max_tool_calls cannot be negative")
+        self.runtime = runtime
+        self.max_tool_calls = max_tool_calls
+        self.calls_seen = 0
+        self.seen_call_ids: set[str] = set()
+
+    def dispatch(self, turn: AdapterTurn) -> list[ToolResult]:
+        validate_turn(turn, max_tool_calls=self.max_tool_calls - self.calls_seen)
+        incoming_ids = [call.call_id for call in turn.tool_calls]
+        replayed = self.seen_call_ids.intersection(incoming_ids)
+        if replayed:
+            raise ValueError("replayed tool call ID")
+        self.seen_call_ids.update(incoming_ids)
+        self.calls_seen += len(incoming_ids)
+
+        results: list[ToolResult] = []
+        for call in turn.tool_calls:
+            try:
+                value = self.runtime.invoke(call.name, dict(call.arguments))
+                if is_dataclass(value):
+                    value = asdict(value)
+                # Provider continuations receive only JSON-compatible broker output.
+                json.dumps(value, sort_keys=True, ensure_ascii=False)
+                results.append(ToolResult(call_id=call.call_id, result=value))
+            except Exception as exc:  # Preserve a bounded error for provider continuation.
+                results.append(ToolResult(call_id=call.call_id, error=type(exc).__name__))
+        return results
+
+
 def dispatch_through_broker(
     turn: AdapterTurn, runtime: Any, max_tool_calls: int
 ) -> list[ToolResult]:
-    """Dispatch normalized requests through the existing runtime broker only."""
-    validate_turn(turn, max_tool_calls)
-    results: list[ToolResult] = []
-    for call in turn.tool_calls:
-        try:
-            value = runtime.invoke(call.name, dict(call.arguments))
-            if is_dataclass(value):
-                value = asdict(value)
-            # Provider continuations receive only JSON-compatible broker output.
-            json.dumps(value, sort_keys=True, ensure_ascii=False)
-            results.append(ToolResult(call_id=call.call_id, result=value))
-        except Exception as exc:  # Preserve a bounded error for provider continuation.
-            results.append(ToolResult(call_id=call.call_id, error=type(exc).__name__))
-    return results
-
+    """Single-turn convenience wrapper; multi-turn loops should retain BrokerDispatcher."""
+    return BrokerDispatcher(runtime, max_tool_calls).dispatch(turn)
 
 def canonical_digest(value: Any) -> str:
     """Stable digest for replayable normalized records; not a signature."""
