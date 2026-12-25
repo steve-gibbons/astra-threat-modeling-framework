@@ -8,6 +8,7 @@ from adapter_contract import (
     AdapterRequest,
     EventEnvelope,
     AdapterTurn,
+    BrokerDispatcher,
     ProviderAdapter,
     ToolCallRequest,
     ToolDefinition,
@@ -114,6 +115,38 @@ class AdapterContractTests(unittest.TestCase):
         ))
         with self.assertRaisesRegex(ValueError, "limit"):
             validate_turn(turn, max_tool_calls=1)
+
+    def test_run_wide_tool_call_limit_is_enforced(self):
+        runtime = InstrumentedRuntime()
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=1)
+        first = AdapterTurn(tool_calls=(
+            ToolCallRequest("first", "read_fixture_source", {"source_id": "S-01"}),
+        ))
+        dispatcher.dispatch(first)
+        second = AdapterTurn(tool_calls=(
+            ToolCallRequest("second", "read_fixture_source", {"source_id": "S-02"}),
+        ))
+        with self.assertRaisesRegex(ValueError, "limit"):
+            dispatcher.dispatch(second)
+        self.assertEqual(dispatcher.calls_seen, 1)
+
+    def test_replayed_call_id_is_rejected_across_turns(self):
+        runtime = InstrumentedRuntime()
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=4)
+        turn = AdapterTurn(tool_calls=(
+            ToolCallRequest("reused", "read_fixture_source", {"source_id": "S-01"}),
+        ))
+        dispatcher.dispatch(turn)
+        with self.assertRaisesRegex(ValueError, "replayed"):
+            dispatcher.dispatch(turn)
+        self.assertEqual(len(runtime.events), 1)
+
+    def test_non_json_tool_arguments_fail_closed(self):
+        turn = AdapterTurn(tool_calls=(
+            ToolCallRequest("bad", "read_fixture_source", {"source_id": object()}),
+        ))
+        with self.assertRaisesRegex(TypeError, "JSON-compatible"):
+            validate_turn(turn, max_tool_calls=6)
 
     def test_event_sequence_must_be_unique_and_increasing(self):
         from adapter_contract import AdapterEvent
