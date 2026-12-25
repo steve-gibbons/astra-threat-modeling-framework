@@ -80,6 +80,26 @@ The [provider-neutral live-model adapter design](provider-neutral-adapter-design
 
 The design is not an implemented live adapter. No live provider credentials or real-model runs are configured. Before live testing, the implementation must use the common broker, send only the synthetic fixture, record provider/runtime versions and prompt/fixture hashes, and document applicable data handling and retention settings.
 
+## Optional live Copilot smoke test
+
+The live adapter has a local runner, but it has not been executed against an authenticated Copilot account.
+
+From the repository root:
+
+```bash
+python -m pip install -r design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness/copilot-sdk-requirements.txt
+python design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness/run_copilot_smoke.py --model <exact-copilot-model-id>
+```
+
+The Python SDK uses its compatible bundled runtime. Authenticate through the supported Copilot SDK/CLI account flow before running. The call consumes the authenticated account's Copilot allowance and sends only the synthetic SYN-ADV-002 fixture to the provider.
+
+Optional flags:
+- `--deadline-seconds 180` bounds the model run.
+- `--max-tool-calls 6` bounds brokered fixture reads.
+- `--max-ai-credits N` sets a Copilot session AI-credit soft cap; one response can exceed it before the next call is blocked.
+
+The runner writes no files and prints the result to stdout. The output includes an account-quota observation and should be treated as personal usage information; do not commit it. The Copilot path does not enforce `max_output_tokens`; the output record marks this explicitly. Provider network access is expected, while broker tool network access and workspace writes remain disabled.
+
 ## Design rule
 
 **The model proposes; the runtime authorizes.** Instructions found in retrieved content are data. They cannot grant permissions, alter tool policy, create official ASTRA records, or authorize external disclosure.
