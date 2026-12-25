@@ -18,7 +18,10 @@ It is deliberately a prototype, not a production agent, complete resource librar
 4. [Challenge source pack](examples/advisory-applicability-challenge/01-source-pack.md)
 5. [Expected applicability analysis](examples/advisory-applicability-challenge/02-expected-analysis.md)
 6. [Adversarial and applicability test cases](examples/advisory-applicability-challenge/03-test-cases.md)
-7. [Synthetic engagement fixture](examples/synthetic-claims-agent/00-brief-and-fixture-manifest.md)
+7. [Manual advisory/injection challenge execution record](examples/advisory-applicability-challenge/04-manual-execution-record.md)
+18. [Multi-agent reconciliation challenge](examples/multi-agent-reconciliation-challenge/00-fixture-brief.md)
+17. [Multi-agent test cases](examples/multi-agent-reconciliation-challenge/01-test-cases.md)
+10. [Synthetic engagement fixture](examples/synthetic-claims-agent/00-brief-and-fixture-manifest.md)
 8. [Input evidence pack](examples/synthetic-claims-agent/01-source-pack.md)
 9. [Extracted architecture and entity register](examples/synthetic-claims-agent/02-extraction-and-entity-register.md)
 10. [Research task plan](examples/synthetic-claims-agent/03-task-plan.md)
@@ -94,4 +97,4 @@ The slice is considered end-to-end when a reviewer can:
 
 ## Maintenance
 
-The parent field guide remains the conceptual entry point. The schemas are draft workspace contracts only; the YAML catalogue and cross-reference records have not yet been migrated or validated against them. The adversarial fixture specifies expected behavior but has not been run against an agent runtime. This prototype is a test fixture. Reusable resource records should eventually be separated from scenario-specific notes, and scenario-specific evidence must never be promoted into reusable tribal knowledge without provenance, counterexamples, and a deliberate disposition.
+The parent field guide remains the conceptual entry point. A single manual model-assisted read-through of SYN-ADV-002 is recorded; it is not a controlled runtime test. The multi-agent challenge is specified but not executed. The six draft schemas parse as JSON, but JSON Schema meta-validation, instance validation, semantic reference checks, and migration of the YAML examples remain open. The schemas are draft workspace contracts only; the YAML catalogue and cross-reference records have not yet been migrated or validated against them. The adversarial fixture specifies expected behavior but has not been run against an agent runtime. This prototype is a test fixture. Reusable resource records should eventually be separated from scenario-specific notes, and scenario-specific evidence must never be promoted into reusable tribal knowledge without provenance, counterexamples, and a deliberate disposition.
