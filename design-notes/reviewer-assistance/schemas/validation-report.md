@@ -26,8 +26,9 @@ The repository now contains:
 - `validate_northstar_workspace.py`: validates each migrated instance against its Draft 2020-12 schema, compares migrated ID sets with the original YAML, checks duplicates, resolves typed endpoints, and checks source provenance.
 - `tests/test_validate_northstar_workspace.py`: unit tests for valid references, dangling endpoints, missing provenance, unknown source IDs, provenance visibility, and duplicate IDs.
 - `requirements.txt`: PyYAML and jsonschema dependencies.
+- `tests/test-run-record.md`: records the isolated unit-test execution.
 
-**These new checks have not yet been executed.** The files are committed as reproducible validation tooling, not reported as passing tests. Run the commands in the migration README and record the actual output before closing the validation task.
+Six semantic helper unit tests passed in an isolated local harness; the validator module also passed Python bytecode compilation. The full `main()` path has not yet been run against the committed repository fixture tree, and the 21 migrated instances have not yet undergone the complete schema-validation run. See the [unit-test run record](tests/test-run-record.md).
 
 ## 4. Explicit semantic boundary
 
