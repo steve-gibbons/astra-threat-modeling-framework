@@ -30,7 +30,7 @@ Give each participant the same frozen copies of:
 
 Before inviting participants, freeze the exact files and record their versions and cryptographic hashes in the session record. The Manual and Quick Guide now have a defined v1.3.0 baseline; the UWS remains a release-gate item and its calibration hash must be recorded only after reconciliation and regression testing. Give every participant identical copies. Do not silently substitute revised files during a session.
 
-Record exact artifact versions and hashes. Do not provide the consolidated lessons, facilitator notes, or expected interpretations until the participant has completed their response.
+Do not provide the consolidated lessons, facilitator notes, or expected interpretations until the participant has completed their response.
 
 Allow approximately 45–60 minutes. Participants should work independently and should not discuss answers with one another until their initial submissions are complete. Run the exercise only after the UWS reconciliation and regression gate is complete; otherwise the exercise would measure known cross-artifact drift rather than the intended practitioner guidance.
 
