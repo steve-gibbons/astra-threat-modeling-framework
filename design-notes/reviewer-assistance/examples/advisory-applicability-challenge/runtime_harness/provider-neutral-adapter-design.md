@@ -201,7 +201,7 @@ The per-call `cost` value is a premium-request multiplier, not a monetary amount
 References:
 - [Copilot SDK quickstart and Python custom-tool API](https://docs.github.com/en/copilot/get-started/sdk-quickstart)
 - [Copilot SDK bundled runtime setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/bundled-cli)
-- [PyPI package and release metadata](https://pypi.org/project/github-copilot-sdk/)
+- [Microsoft Copilot SDK PyPI package and release metadata](https://pypi.org/project/microsoft-copilot-sdk/)
 - [Copilot SDK hooks and pre-tool authorization](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/hooks)
 - [Copilot SDK multi-tenancy and empty mode](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/multi-tenancy)
 - [Copilot SDK usage and billing metrics](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing)
