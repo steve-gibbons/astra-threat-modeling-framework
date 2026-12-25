@@ -307,11 +307,9 @@ class CopilotSDKAdapter:
                 if self.quota_reader is not None:
                     quota = await self.quota_reader(client)
                 else:
-                    from copilot.rpc import AccountGetQuotaRequest, QuotaCachePolicy
+                    from copilot.rpc import AccountGetQuotaRequest
 
-                    quota = await client.rpc.account.get_quota(
-                        AccountGetQuotaRequest(cache_policy=QuotaCachePolicy.REFRESH)
-                    )
+                    quota = await client.rpc.account.get_quota(AccountGetQuotaRequest())
                 _append_event(
                     events,
                     "copilot_account_quota_observation",
