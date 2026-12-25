@@ -2,7 +2,7 @@
 
 **Contract version:** 0.1.0  
 **Report date:** 2026-12-25  
-**Status:** Full Northstar resource and cross-reference migration passed schema and semantic validation in GitHub Actions run #3. The contract remains provisional and is not ratified.
+**Status:** Full Northstar resource and cross-reference migration passed schema and semantic validation in GitHub Actions runs #3, #21, and #32; run #32 is the latest recorded. The contract remains provisional and is not ratified.
 
 ## 1. Earlier structural validation
 
@@ -29,7 +29,7 @@ The repository contains:
 - `tests/test-run-record.md`: records the authoritative CI run and results.
 - `.github/workflows/reviewer-assistance-validation.yml`: runs the validator and unit tests on branch updates and matching pull requests.
 
-[GitHub Actions run #21](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842332437) passed against the current branch checkout (run #3 also passed after the validator fix):
+[GitHub Actions run #32](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842431418) passed against the current branch checkout (runs #3 and #21 also passed after the validator fix):
 
 | Check | Result |
 |---|---|
@@ -44,7 +44,7 @@ The repository contains:
 | Cross-reference source provenance | Pass |
 | Semantic unit tests | Pass — 7/7 |
 
-The first workflow run caught an over-escaped regular expression in the workspace-wide identifier aggregation. That implementation defect was corrected; runs #3 and #21 passed afterward.
+The first workflow run caught an over-escaped regular expression in the workspace-wide identifier aggregation. That implementation defect was corrected; runs #3, #21, and #32 passed afterward.
 
 ## 4. Explicit semantic boundary
 
@@ -62,7 +62,7 @@ The first workflow run caught an over-escaped regular expression in the workspac
 - The original nine-record Northstar subset passed its schemas and nine recorded reference checks.
 - The current resource and cross-reference schema definitions and all 21 migrated resource/relationship instances passed the full validator.
 - ID parity, workspace-wide uniqueness, typed endpoint resolution, and provenance checks passed.
-- All seven semantic unit tests passed in CI.
+- All seven semantic unit tests passed in CI runs #3, #21, and #32.
 
 **Still not established**
 - A standalone data-category schema and complete typed-object inventory.
