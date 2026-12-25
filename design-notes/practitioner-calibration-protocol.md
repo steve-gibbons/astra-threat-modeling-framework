@@ -23,14 +23,16 @@ Do not ask participants to memorize definitions. Ask them to explain their reaso
 Recommended: two or three practitioners who did not author the Manual, Quick Guide, UWS, or lessons-learned notes. At least one should have general security architecture or GRC experience; a mix of experience levels is useful.
 
 Give each participant the same frozen copies of:
-- ASTRA Practitioner’s Manual v1.2.0.
-- Quick Guide.
-- UWS workbook.
+- ASTRA Practitioner’s Manual v1.3.0.
+- Quick Guide aligned to the v1.3.0 Manual.
+- The reconciled canonical UWS workbook (do not use the current pre-reconciliation workbook as the calibration copy).
 - This scenario pack.
 
-Record exact artifact versions and hashes. Do not provide the consolidated lessons, facilitator notes, or expected interpretations until the participant has completed their response.
+Before inviting participants, freeze the exact files and record their versions and cryptographic hashes in the session record. The Manual and Quick Guide now have a defined v1.3.0 baseline; the UWS remains a release-gate item and its calibration hash must be recorded only after reconciliation and regression testing. Give every participant identical copies. Do not silently substitute revised files during a session.
 
-Allow approximately 45–60 minutes. Participants should work independently and should not discuss answers with one another until their initial submissions are complete.
+Do not provide the consolidated lessons, facilitator notes, or expected interpretations until the participant has completed their response.
+
+Allow approximately 45–60 minutes. Participants should work independently and should not discuss answers with one another until their initial submissions are complete. Run the exercise only after the UWS reconciliation and regression gate is complete; otherwise the exercise would measure known cross-artifact drift rather than the intended practitioner guidance.
 
 ## 3. Participant instructions
 
