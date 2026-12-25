@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the complete Northstar resource and cross-reference migration.
-
-Dependencies: PyYAML and jsonschema. Run from any working directory.
-This validates a provisional fixture, not ASTRA methodology or production behavior.
-"""
+"""Validate the complete Northstar resource and cross-reference migration."""
 from __future__ import annotations
 
 import json
@@ -145,8 +141,8 @@ def main() -> int:
     claim_text = (
         FIXTURE_DIR / "07-contradiction-and-evidence-gap-register.md"
     ).read_text(encoding="utf-8")
-    component_ids = set(re.findall(r"\\|\\s*(E-\\d+)\\s*\\|", entity_text))
-    claim_ids = set(re.findall(r"\\|\\s*(C-[A-Z0-9-]+)\\s*\\|", claim_text))
+    component_ids = set(re.findall(r"\|\s*(E-\d+)\s*\|", entity_text))
+    claim_ids = set(re.findall(r"\|\s*(C-[A-Z0-9-]+)\s*\|", claim_text))
 
     allowed_by_type = {
         "source": source_ids,
