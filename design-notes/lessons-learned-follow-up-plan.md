@@ -20,24 +20,24 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 - [x] Prepare an independent-practitioner calibration protocol and six scenario cards.
 - [x] Correct the AI Perspectives note's inaccurate description of the Manual's Closed status.
 - [x] Record the author's precedence decision: the Practitioner’s Manual governs the Quick Guide and UWS.
-- [x] Rewrite the Quick Guide to use Manual v1.2.0 terminology and definitions, disclose known workbook conflicts, and flag the Manual's internal RCID requirement conflict.
-- [x] Run static Quick Guide consistency checks against the Manual: all 13 RCIDs, six statuses, six risk levels/matrix, treatment strategies, six record types, and the RCID conflict flag are present; the stale Closed definition is absent.
+- [x] Update the Manual and Quick Guide to define Review Completion / Information Gap for otherwise uncategorized Critical Action Items.
+- [x] Run static Quick Guide consistency checks against the Manual: RCID taxonomy, six statuses, six risk levels/matrix, treatment strategies, six record types, and the dedicated AI fallback rule are present; the stale Closed definition is absent.
 
 ## P0 — Artifact reconciliation
 
 | Task | Status | Notes |
 |---|---|---|
 | Compare primary worksheet headers to Manual | Complete | The field groupings align; the workbook tab is named Unified Tracking while the Manual calls it Main. |
-| Compare RCID values | Complete | Manual defines 13 categories plus an Unclassified follow-up fallback; UWS retains older labels. |
+| Compare RCID values | Complete | Manual defines 13 impact domains plus Review Completion / Information Gap for otherwise uncategorized AI records; UWS retains older labels and lacks the new category. |
 | Compare status values | Complete | Manual defines six; UWS lookup also contains Not Started and Blocked, which are not Manual statuses. |
 | Compare scoring and remediation fields | Complete | Quick Guide was materially stale; UWS lookup values and date/number validation need reconciliation. |
 | Compare sample record prefixes | Complete | UWS sample includes AR- and I- prefixes not defined by the Manual. |
 | Inspect formulas and data validation | Complete | 132 formulas use RiskTable and ResidualRiskTable. Four validations cover Cost, Timeline, Due Date, Source, and Accountable Owner. |
 | Inspect named ranges and lookup dependencies | Complete | Sources, Assignees, Attendees, Documents, Others and relevant lookup tables identified. |
 | Record artifact authority | Complete | Manual v1.2.0 governs. Conflicting UWS values are defects/legacy data, not alternate ASTRA definitions. |
-| Rewrite Quick Guide to Manual authority | Complete | Updated guide flags workbook conflicts, avoids unsupported categorical scales, and identifies the Manual's internal RCID requirement conflict between Sections 6.2 and 7.1. |
+| Rewrite Quick Guide to Manual authority | Complete | Updated guide reflects the Manual's dedicated Review Completion / Information Gap RCID for otherwise uncategorized Critical Action Items. |
 | Inspect full cell-format semantics and cross-application compatibility | Pending | LET/VSTACK dynamic-array formulas are present; cell-format behavior and compatibility still need testing. |
-| Reconcile UWS to Manual | Pending implementation | Update RCID/status/reference values and dependent formulas while preserving workbook structure; verify Cost and Timeline semantics. Manual's internal RCID rule conflict needs authorial clarification. |
+| Reconcile UWS to Manual | Pending implementation | Add the dedicated AI RCID, align all 14 RCID entries and Unclassified handling, update statuses/reference values, and preserve dependent formulas; verify Cost and Timeline semantics. |
 | Resolve AR-/I- sample prefix semantics | Pending | Preserve as legacy/sample data until source meaning is established; do not create new record types. |
 | Regression check | Not started | Validate formulas, named ranges, validation, conditional formatting, risk matrix, residual-risk mapping, and representative records. |
 
@@ -45,9 +45,9 @@ Detailed findings: [v1.2.0 artifact reconciliation](./v1.2.0-artifact-reconcilia
 
 ### Controlled UWS correction sequence
 
-1. Clarify the Manual's conflicting RCID assignment instructions for Critical Action Items before finalizing RCID enforcement in the UWS.
+1. Add Review Completion / Information Gap to the UWS RCID lookup and ensure Unclassified remains the fallback for non-AI records.
 2. Inspect remaining workbook formatting, formula dependencies, and cross-application behavior.
-3. Align the RCID lookup to the Manual's 13 categories; retain Unclassified only as the Manual's stated fallback and flag it for follow-up.
+3. Align the RCID lookup to the Manual's 14 categories; reserve Review Completion / Information Gap for otherwise uncategorized AI records and retain Unclassified for other records needing follow-up.
 4. Align the Status lookup to the Manual's six statuses; remove Not Started and Blocked as workflow alternatives.
 5. Align residual-risk outputs to the Manual's six risk-rating levels; remove legacy Informational where it conflicts.
 6. Review Difficulty and Mitigation Effectiveness reference values. The Manual does not prescribe categorical choices for these fields; do not present workbook-only scales as Manual requirements.
@@ -99,4 +99,4 @@ These remain supporting practices, not ASTRA core workflow requirements.
 
 ## Current execution state
 
-The authority decision is resolved and the Quick Guide has been rewritten. The Manual itself has an unresolved RCID requirement conflict: Section 6.2 says every record gets an RCID, while Section 7.1 makes RCID optional for Critical Action Items. The UWS correction must not silently settle that Manual-level conflict. The next autonomous work is the controlled UWS reconciliation and its regression checks. The Manual itself remains unchanged. Independent calibration still requires actual independent practitioners; do not fabricate results or substitute this assistant's own review.
+The precedence decision and RCID rule are now aligned: every record receives exactly one RCID, and otherwise uncategorized Critical Action Items use Review Completion / Information Gap. The next autonomous work is to update the UWS lookup and dependent workbook behavior, then run regression checks. Independent calibration still requires actual independent practitioners; do not fabricate results or substitute this assistant's own review.
