@@ -383,6 +383,73 @@ Annual CWE Top 25 rankings are useful signals, but year-over-year rank changes a
 
 The research scope, data sources, comparison rules, and limitations are specified separately in [CVE/CWE Trends and Vulnerability Lifetime Research](cve-cwe-trend-review.md). Its findings may inform examples and agent prompts; they do not create new RCIDs, scoring, or mandatory assessment steps.
 
+
+### 5.6 Activity-optimized input formats and card-based analysis
+
+ASTRA should accept contributions in formats suited to the activity that produced them, rather than requiring every participant to translate their work immediately into conventional questionnaire prose. This is particularly relevant to facilitated threat-modeling games and card-based exercises, including Elevation of Privilege and other tools whose prompts are identified by suit, category, letter, number, or card title.
+
+The design goal is **capture once, interpret with context, and map into ASTRA without losing the original prompt or participant reasoning**. A card selection is an input to analysis, not automatically an ASTRA finding, threat, vulnerability, or risk rating.
+
+#### Input adapter model
+
+Treat each game, deck, workshop, or structured exercise as a versioned input source with a small adapter:
+
+- **Activity identity:** exercise name, deck or prompt-set identifier, edition/version, and date.
+- **Prompt identity:** stable card ID or prompt key. Preserve the printed label and category as displayed; do not assume identifiers are stable across editions.
+- **Participant response:** selected, discussed, rejected, not applicable, or unresolved. A selection alone does not establish agreement or likelihood.
+- **Reasoning:** the scenario, observation, explanation, or disagreement that led to the response.
+- **System context:** relevant component, actor, data, trust boundary, operation, or business process, where known.
+- **Provenance:** participant or role, session/group, source material, and whether the response was independently corroborated.
+- **Follow-up:** unanswered question, evidence request, owner, or specialist referral, if one emerged.
+
+Keep the original card/prompt reference alongside any normalized ASTRA interpretation. This makes the result traceable to the exercise and allows a future adapter to reinterpret the same input if the deck mapping or ASTRA guidance changes.
+
+#### Three practical capture formats
+
+1. **Card-keyed response list:** best for a facilitated session or quick manual capture. Participants identify the deck/version and list card IDs with a short rationale or scenario.
+2. **Structured session log:** best for a scribe or digital facilitator. Each response is a separate record, with prompt ID, response disposition, rationale, system context, provenance, and follow-up.
+3. **Prompt-to-ASTRA mapping sheet:** best for analysis after the exercise. It relates versioned prompts to candidate STRIDE/LINDDUN concerns, complementary methods, architecture questions, and existing ASTRA record types. Mappings are candidate guidance, not equivalence claims.
+
+For example, a compact capture notation could be:
+
+`<deck/version> | <card-id> | <response> | <component or process> | <scenario / rationale> | <open question>`
+
+An illustrative entry (using placeholders, not an actual Elevation of Privilege card mapping):
+
+`EoP/<edition> | <card-id> | discussed | payment API | caller may alter another customer's transaction | Which authorization check binds caller, account, and transaction?`
+
+The short form should be sufficient to capture the session. A facilitator or assistant can then ask for missing context only where it changes the interpretation.
+
+#### Agent-assisted normalization
+
+An assistant processing card-based input should:
+
+1. Resolve the activity and deck edition before interpreting card identifiers. If the edition or prompt text is unavailable, ask for it or preserve the input as unresolved; do not guess the card's meaning from its number or letter.
+2. Retrieve or use the exact prompt wording and preserve its source reference.
+3. Separate the card's prompt from the participant's scenario and rationale. The prompt suggests a line of inquiry; the participant supplies system-specific context.
+4. Identify candidate architecture elements, actors, boundaries, consequences, and threat concerns from the response.
+5. Suggest candidate ASTRA lenses and follow-up questions with evidence and confidence, using the method-selection protocol in section 5.4.
+6. Deduplicate repeated observations while preserving distinct scenarios, contributors, and disagreements.
+7. Map supported conclusions into existing ASTRA record types and RCIDs only after considering business consequences and source evidence.
+8. Retain unclassified, ambiguous, rejected, and unresolved responses where they explain coverage or decisions; do not silently discard them.
+
+#### Mapping and interpretation guardrails
+
+- A game category, suit, color, card number, or prompt is not an ASTRA RCID and must not be converted directly into one.
+- A prompt-to-STRIDE or prompt-to-LINDDUN mapping is a navigation aid, not proof that the corresponding threat exists.
+- A selected card does not establish exploitability, likelihood, impact, or control failure.
+- An unselected card does not prove the associated concern is absent.
+- A card deck is not necessarily exhaustive for the system or current architecture.
+- Preserve the deck edition and prompt text because card numbering, wording, categories, and licensing can vary.
+- Do not reproduce copyrighted card text wholesale in ASTRA materials. Store identifiers and concise references where permitted; use user-provided or appropriately licensed prompt text when an exact prompt is needed.
+- Do not require a specific game or deck. ASTRA should support a generic prompt registry so other card decks, workshop canvases, checklists, and structured exercises can use the same capture model.
+
+#### Validation
+
+Test the adapter with at least one card-based threat-modeling exercise and one non-card structured exercise. Check whether a participant can record responses quickly, whether the assistant can resolve prompt identity without guessing, whether the original reasoning remains traceable, and whether the normalized output improves ASTRA discovery without adding a second data-entry burden.
+
+The success criterion is not that every card becomes an ASTRA finding. It is that useful participant thinking survives the transition from game or workshop activity into the formal review, with context, uncertainty, and provenance intact.
+
 ## 6. Recommended priority
 
 ### 6.1 Prioritize highly automated operational environments, including non-SCADA systems
