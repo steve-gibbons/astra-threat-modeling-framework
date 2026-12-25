@@ -90,7 +90,7 @@ RCID describes the consequence domain; it is not a technical mechanism or a subs
 
 A current status is useful, but it may not explain why a record changed state or what evidence justified the change.
 
-The Manual currently defines Closed as fully resolved and verified. That is a useful standard. Practitioners should be able to identify what was implemented and what established verification, particularly for material risks and actions.
+The Manual currently defines Closed as “Fully resolved. No further action needed.” It does not explicitly state what verification evidence must be recorded. For material risks and actions, practitioners should still be able to explain the basis for closure; a proportionate verification example may clarify this without adding a mandatory field.
 
 Distinguish, in the record's notes or supporting references as appropriate:
 
@@ -165,7 +165,7 @@ Create a new record type only if actual use demonstrates that the existing types
 
 ### 3.5 Clarify verification at closure
 
-The Manual's definition of Closed already says “fully resolved and verified.” A future clarification could give practitioners a few examples of acceptable verification evidence and remind them to reassess residual risk where appropriate.
+The Manual's definition of Closed says “Fully resolved. No further action needed.” A future clarification could give practitioners examples of proportionate evidence supporting closure and remind them to reassess residual risk where appropriate.
 
 Do not turn every administrative item into a formal verification exercise. Apply the rigor proportionately to materiality.
 
@@ -199,7 +199,7 @@ Avoid:
 
 ## 5. Baseline observations and documentation follow-up
 
-The reviewed v1.2.0 Practitioner’s Manual already contains several foundations for these lessons: source and source-detail fields, a Referenced Documents table, group interviews, record types for observations and assumptions, and a Closed status defined as fully resolved and verified.
+The reviewed v1.2.0 Practitioner’s Manual already contains several foundations for these lessons: source and source-detail fields, a Referenced Documents table, group interviews, record types for observations and assumptions, and a Closed status defined as fully resolved, with no further action needed.
 
 The Quick Guide reviewed alongside it appears out of sync with the Manual in at least two material ways:
 
