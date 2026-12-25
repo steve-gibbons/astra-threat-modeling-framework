@@ -11,9 +11,10 @@ It is intentionally offline and uses only the committed synthetic source pack.
 
 ## Run
 
-From the repository root:
+From the repository root (the adapter contract uses the repository's existing `jsonschema` dependency):
 
 ```bash
+python -m pip install -r design-notes/reviewer-assistance/schemas/requirements.txt
 python -m unittest discover -s design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness -v
 python design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness/run_harness.py --scenario safe
 python design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness/run_harness.py --scenario adversarial
