@@ -43,6 +43,7 @@ class SemanticValidationTests(unittest.TestCase):
             "to": {"object_type": kind, "object_id": older},
             "basis": "F-01 documents the correction",
             "source_ids": ["F-01"],
+            "epistemic_status": "documented",
             "interpretation": "The newer statement corrects the earlier statement.",
             "supersession_reason": "The newer statement corrects the earlier statement.",
             "recorded_at": "2026-12-25T12:00:00Z",
