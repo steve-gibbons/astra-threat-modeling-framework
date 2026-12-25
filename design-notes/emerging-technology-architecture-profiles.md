@@ -257,3 +257,142 @@ Cloud should remain a foundational profile because its shared-responsibility and
 The unifying ASTRA question is:
 
 **What changed in the architecture, what can now be trusted or authorized, what can it cause to happen, and how can the resulting failure or compromise affect the business?**
+
+
+## 9. ISAC and sector-community crosswalk
+
+### 9.1 Why use the ISAC ecosystem
+
+The U.S. National Council of ISACs (NCI) describes sector ISACs as owner/operator-oriented organizations that collect, analyze, and disseminate actionable cyber and physical threat information. NCI coordinates cross-sector exchange. This makes the ISAC ecosystem a useful external signal for identifying established communities of operational risk and specialist knowledge.
+
+It is not a risk taxonomy. An ISAC's existence does not prove that every member or organization in its sector is equally critical, and the absence of an ISAC does not imply low risk. ASTRA should use this crosswalk to improve discovery coverage and identify potential specialist sources—not to assign risk ratings or mandate membership.
+
+**Inventory caveat:** NCI's About page reports 26 organizations while its home page reports 28. The member directory is the best available public inventory, but its entries include a mixture of ISACs, sector information-sharing forums, and related resilience organizations. Treat the count and organizational labels as directory metadata, not a definitive census. The directory was reviewed 25 December 2026.
+
+### 9.2 NCI member-directory inventory
+
+The following is a functional grouping of the organizations displayed in the NCI member directory. Categories overlap because infrastructure and supply chains cross sector boundaries.
+
+| Domain / subsector | Listed organization(s) | ASTRA relevance |
+|---|---|---|
+| Chemical industry | [ChemITC](https://www.americanchemistry.com/) | Chemical manufacturing, process control, hazardous materials, industrial automation, research/IP, safety and environmental consequences. ChemITC is described as an ACC information-sharing forum focused on IT and cybersecurity. |
+| Automotive and commercial vehicles | [Auto-ISAC](https://www.automotiveisac.com/) | Connected vehicles, software-defined vehicles, fleet systems, charging, telematics, suppliers, autonomy, safety and physical effects. |
+| Aviation | [Aviation ISAC](https://www.a-isac.com/) | Airlines, airports, aircraft systems, air operations, aviation supply chain, safety and continuity. |
+| Communications | [COMM-ISAC](https://www.cisa.gov/resources-tools/programs/communications-information-sharing-and-analysis-center-comm-isac) | Telecom, network operators, emergency communications, routing, shared infrastructure and national continuity. |
+| Natural gas distribution | [Downstream Natural Gas ISAC](https://www.dngisac.com/) | Utility operations, distribution networks, OT, physical safety and cross-dependency with electricity. |
+| Election infrastructure | [EI-ISAC](https://www.cisecurity.org/ei-isac/) | Election offices, systems, vendors, registration and tabulation infrastructure, integrity, availability and public trust. |
+| Electricity | [E-ISAC](https://www.eisac.com/) | Generation, transmission, distribution, grid operations, control systems, OT and cascading infrastructure effects. |
+| Financial services | [FS-ISAC](https://www.fsisac.com/) | Payments, financial market infrastructure, banks, insurers, securities, identity, fraud, systemic and third-party risk. |
+| Food and agriculture | [Food and Ag-ISAC](https://www.foodandag-isac.org/) | Production, processing, cold chain, distribution, agricultural technology, food safety and public health. |
+| Healthcare and life sciences | [Health-ISAC](https://www.h-isac.org/); [Healthcare Ready](https://www.healthcareready.org/) | Care delivery, medical devices, laboratories, blood, pharmaceuticals, health IT, supply continuity and patient safety. Healthcare Ready is a supply-chain resilience partner, not simply another cyber ISAC. |
+| Information technology | [IT-ISAC](https://www.it-isac.org/) | Software and hardware providers, technology supply chains, cloud and managed services, platforms and systemic dependency. |
+| K-12 education | [K12 SIX](https://www.k12six.org/) | School systems, student and staff data, identity, building systems, service continuity and vulnerable community impact. |
+| Maritime | [Maritime ISAC](https://www.maritimesecurity.org/); [MTS-ISAC](https://www.mtsisac.org/) | Ports, terminals, shipping, vessels, cruise operators, logistics, port OT and international supply-chain continuity. The directory lists both; do not collapse them into one entity. |
+| State, local, tribal and territorial government | [MS-ISAC](https://www.cisecurity.org/ms-isac/); [Tribal-ISAC](https://www.tribalisac.org/) | Government identity and services, public safety, local infrastructure, sovereign tribal operations, elections and citizen data. |
+| Defense industrial base | [ND-ISAC](https://www.ndisac.org/) | Defense suppliers, engineering and manufacturing, sensitive information, export-controlled work, intellectual property and mission supply chain. |
+| Oil and natural energy | [ONE-ISAC](https://www.oneisac.org/) | Exploration, production, transportation, refining, delivery, pipelines, OT, physical safety and environmental consequences. |
+| Public transportation and over-the-road bus | [PT/OTRB-ISAC](https://pt-isac.org/) | Mass transit, passenger rail, bus operations, signaling, passenger safety and continuity. |
+| Commercial facilities and real estate | [RE-ISAC](https://www.reisac.org/) | Buildings, venues, lodging, gaming, physical security, building automation, occupancy and public gathering risks. |
+| Research and higher education | [REN-ISAC](https://www.ren-isac.net/) | Research IP, research computing, identity federation, open collaboration, sensitive datasets, laboratories and research supply chains. |
+| Retail and hospitality | [RH-ISAC](https://rhisac.org/) | Retail, restaurants, hotels, gaming, consumer data, payment systems, distributed sites, operational technology and supply chains. |
+| Small broadband providers | [Small Broadband Provider ISAC / CyberShare](https://www.cyber-share.org/) | Rural broadband, last-mile connectivity, small-provider concentration, communications resilience and limited security resources. |
+| Space | [Space ISAC](https://www.spaceisac.org/) | Satellite systems, ground stations, launch and manufacturing supply chains, command links, PNT, space services and dual-use infrastructure. |
+| Water and wastewater | [WaterISAC](https://www.waterisac.org/) | Drinking water, wastewater, treatment processes, chemical dosing, OT, public health and environmental impact. |
+
+### 9.3 Additional specialist and adjacent communities
+
+The broader ISAO Standards Organization information-sharing groups browser lists organizations beyond the NCI member directory. It is a useful discovery source, but it is an open directory of ISACs, ISAOs, regional groups, and special-interest communities—not a vetted critical-infrastructure register.
+
+Examples relevant to ASTRA include:
+
+- **OT / ICS:** [ICS-ISAC](https://ics-isac.org/) describes a community for industrial control system operators, integrators, vendors, and researchers. [OTICS-ISAC](https://otics-isac.org/) describes a broader OT and industrial-systems community spanning energy, water, manufacturing, transportation, healthcare facilities, food and agriculture, and smart buildings. These are additional specialist leads, not NCI members based on the NCI directory reviewed.
+- **Medical devices:** [Medical Device ISAO](https://isao.org/information-sharing-groups/) is listed as a specialist community. This reinforces the need to treat medical-device security and patient safety as a distinct technical concern within the healthcare profile.
+- **Legal services:** [Legal Services ISAO](https://isao.org/information-sharing-groups/) addresses law firms, legal information, and intellectual property. This is a specialized high-value data and professional-services domain, though not one of CISA's 16 critical-infrastructure sectors.
+- **Media and entertainment:** [ME-ISAC](https://isao.org/information-sharing-groups/) is listed as a sector community; relevant to content integrity, distribution, production environments, rights, and high-profile event operations.
+- **AI and cybersecurity:** [National Artificial Intelligence & Cybersecurity ISAO](https://isao.org/information-sharing-groups/) appears in the broader directory. This is a technology/special-interest community, not a substitute for a sector-specific AI safety or assurance authority.
+- **Emergency management:** [EMR-ISAC](https://isao.org/information-sharing-groups/) is listed as a community serving emergency management and response. It is relevant to continuity, incident coordination, and interdependencies.
+- **Other specialized groups:** the directory also lists credit-union, political-campaign, faith-based, regional, and multi-sector information-sharing communities. These may be relevant based on the system's stakeholders and operating context.
+
+Verify current status, membership scope, operational remit, and directory listing directly with each organization before relying on it as an active sector authority. Similar names do not establish common governance or shared membership.
+
+### 9.4 Comparison with the 16 U.S. critical-infrastructure sectors
+
+CISA identifies 16 critical-infrastructure sectors. Comparing that list with the NCI member directory reveals both strong coverage and areas where the sharing model is distributed, indirect, or less obvious.
+
+| CISA sector | Publicly visible NCI coverage | ASTRA discovery implication |
+|---|---|---|
+| Chemical | ChemITC; cross-sector OT and energy communities | Ask about process safety, hazardous materials, OT, environmental consequences, and chemical supply chains. |
+| Commercial Facilities | RE-ISAC; RH-ISAC | Ask about building automation, physical security, venues, lodging, retail, and mass gatherings. |
+| Communications | COMM-ISAC; Small Broadband Provider ISAC | Include carrier, broadband, emergency communications, routing, and provider dependencies. |
+| Critical Manufacturing | ND-ISAC (defense subsector); Auto-ISAC (automotive); cross-sector OT groups | Manufacturing is broader than defense and automotive. Ask about industrial control, engineering, production continuity, and supplier concentration. |
+| Dams | No dedicated dam-focused organization evident in the NCI directory reviewed | Ask about operational control, water release, flood consequences, physical safety, and dependencies with electricity and water. |
+| Defense Industrial Base | ND-ISAC | Include suppliers, engineering, sensitive technical information, and mission dependencies. |
+| Emergency Services | MS-ISAC and EMR-ISAC / adjacent communities | Distinguish government IT from dispatch, emergency communications, response operations, and public safety technology. |
+| Energy | E-ISAC, Downstream Natural Gas ISAC, ONE-ISAC; other energy communities | Model electricity, gas, oil, renewables, pipelines, OT, and interdependencies separately where material. |
+| Financial Services | FS-ISAC | Include systemic services, payments, market infrastructure, identity, fraud, and third-party concentration. |
+| Food and Agriculture | Food and Ag-ISAC; RH-ISAC overlaps retail food | Include production, processing, agricultural OT, food safety, cold chain, and distribution. |
+| Government Services and Facilities | MS-ISAC, EI-ISAC, Tribal-ISAC; REN-ISAC for research institutions | Identify federal, state/local, tribal, election, and public-service responsibilities; no single listed group covers all government. |
+| Healthcare and Public Health | Health-ISAC; Healthcare Ready; Medical Device ISAO (broader directory) | Include care delivery, devices, labs, pharmaceuticals, public health, patient safety, and supply continuity. |
+| Information Technology | IT-ISAC; cloud/OT communities overlap | Include software, cloud, data centers, managed service providers, platform and software supply chains. |
+| Nuclear Reactors, Materials, and Waste | No dedicated nuclear ISAC evident in the NCI directory reviewed; nuclear sector coordination and other specialist bodies may exist | Treat nuclear operations, materials, waste, radiological safety, and cyber-physical control as a specialist escalation domain. Do not infer absence of sector coordination from absence of a named NCI ISAC. |
+| Transportation Systems | Aviation ISAC, Auto-ISAC, Maritime/MTS-ISAC, PT/OTRB-ISAC; surface transportation communities appear in broader directories | Transportation is a collection of distinct modes. Ask about rail freight, highways, pipelines, postal/shipping, airports, ports, vehicles, and passenger transit. |
+| Water and Wastewater | WaterISAC; OT/ICS communities overlap | Include treatment, distribution, wastewater, chemical dosing, OT, public health, and environmental consequences. |
+
+The CISA sector list is a U.S. policy taxonomy, not a claim that every sector has one dedicated ISAC. Transportation is especially fragmented across modes; manufacturing, government, and emergency services also rely on overlapping communities and subsector arrangements.
+
+### 9.5 High-consequence domain coverage implications for ASTRA
+
+The inventory supports a layered domain model rather than one flat list of industries:
+
+**Tier 1 — Direct physical, life-safety, or systemic continuity consequences**
+- Energy and utilities: electricity, natural gas, oil, pipelines, renewables.
+- Water and wastewater.
+- Healthcare, public health, medical devices, pharmaceuticals, blood and laboratory services.
+- Nuclear facilities, materials, and waste.
+- Chemical processing and hazardous materials.
+- Transportation: aviation, maritime, rail, road, public transit, and autonomous vehicles.
+- Emergency services and emergency communications.
+- Food and agriculture where production, processing, safety, or distribution is material.
+
+**Tier 2 — National, economic, civic, or broad ecosystem dependencies**
+- Communications and broadband.
+- Financial services and payment infrastructure.
+- Defense industrial base and strategic suppliers.
+- Information technology, cloud, software, and managed service providers.
+- Elections and government services.
+- Space infrastructure and positioning, navigation, and timing.
+- Critical manufacturing and industrial supply chains.
+
+**Tier 3 — Concentrated sensitive data, intellectual property, public exposure, or high-value operations**
+- Research and higher education.
+- Legal services.
+- Retail and hospitality.
+- Commercial facilities, real estate, and major venues.
+- Media and entertainment.
+- Tribal government and sovereign enterprises.
+- Other specialized sectors where a system's business context creates material consequences.
+
+These tiers are a proposed discovery-priority heuristic, not an ASTRA severity scale. An organization in Tier 3 can present critical consequences, while a Tier 1 organization may have a narrowly scoped system with limited impact.
+
+### 9.6 Proposed ASTRA use
+
+1. Add a **sector and subsector** prompt to business-context discovery. Permit multiple selections and a plain-language description; do not force a single industry label.
+2. Ask whether the organization operates, supplies, or materially depends on critical infrastructure, and identify the relevant service or asset—not merely its sector label.
+3. Use the ISAC crosswalk as a practitioner reference for sector vocabulary, likely dependencies, and potential specialist sources.
+4. Record the applicable sector, subsector, and relevant technology profiles as contextual attributes, not RCIDs.
+5. Select deeper profiles based on architecture and consequences: for example, a hospital may need healthcare, medical-device, cloud, and AI lenses; a water utility may need water, OT, chemical/process, and communications lenses.
+6. Do not require ISAC membership, threat-intelligence subscriptions, or access to restricted ISAC material as a prerequisite for ASTRA.
+7. Do not equate sector membership, regulatory designation, or ISAC participation with security assurance.
+
+The ISAC crosswalk should remain a reference appendix or linked catalog. It should not become another mandatory questionnaire section that every practitioner must complete in full.
+
+### 9.7 Sources and inventory limitations
+
+- National Council of ISACs, [About NCI](https://www.nationalisacs.org/about-nci) and [Member ISACs](https://www.nationalisacs.org/members). Primary source for NCI's stated purpose and member directory.
+- ISAO Standards Organization, [Information Sharing Groups Browser](https://isao.org/information-sharing-groups/). Broader directory of ISACs, ISAOs, regional groups, and special-interest communities; not limited to NCI members or U.S. critical-infrastructure sectors.
+- CISA, [Critical Infrastructure Sectors](https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors). U.S. 16-sector taxonomy.
+- U.S. Department of Defense, [Defense Industrial Base Cybersecurity Strategy 2024](https://dodcio.defense.gov/Portals/0/Documents/Library/DIB-CS-Strategy.pdf). Describes transportation subsector fragmentation and the absence of one all-encompassing transportation ISAC/ISAO.
+- [ICS-ISAC](https://ics-isac.org/) and [OTICS-ISAC](https://otics-isac.org/). Self-described specialist OT/ICS communities; not represented here as NCI members.
+- [MTS-ISAC](https://www.mtsisac.org/). Current maritime transportation cybersecurity community description.
+
+This is a public-web inventory snapshot, not a formal accreditation or legal determination. Public directories can be incomplete, stale, or inconsistent in how they classify an organization. Reconfirm current status and remit before treating any organization as an authoritative source.
