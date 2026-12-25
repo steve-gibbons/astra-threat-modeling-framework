@@ -173,7 +173,7 @@ Treat Copilot as an **agent-runtime adapter**, not simply a model endpoint. It m
 
 Initial integration requirements:
 - Treat the Copilot SDK as a distinct integration surface from the Copilot editor extension or ChatGPT connector. An existing Copilot entitlement may provide the quota advantage, but the adapter still needs the SDK package, its compatible CLI runtime, and an authenticated Copilot account.
-- The Python SDK bundles or downloads its compatible runtime; a separate CLI installation is not required by default. Follow the [bundled-runtime setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/bundled-cli) for the pinned release and record the SDK/runtime versions actually used.
+- The Microsoft Copilot SDK v2 Python package bundles or downloads its compatible runtime; a separate CLI installation is not required by default. The adapter explicitly selects a spawned stdio runtime rather than the SDK's default in-process runtime. Follow the [bundled-runtime setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/bundled-cli) for the pinned release and record the SDK/runtime versions actually used.
 - The optional dependency is pinned in [copilot-sdk-requirements.txt](copilot-sdk-requirements.txt) to `microsoft-copilot-sdk==2.0.16` (the latest PyPI release observed on 2026-12-25); the package requires Python 3.11 or newer. Recheck PyPI and the SDK's repository migration notes before updating the pin.
 - Authenticate through the supported Copilot SDK/CLI account flow; do not copy or extract credentials from local application stores.
 - Pin both the Copilot SDK package and the Copilot CLI/runtime version. The Python SDK's bundled runtime/download behavior must be recorded with the selected package version.
