@@ -82,12 +82,12 @@ The adapter translates provider-specific protocol objects and never decides whet
 
 ## 4. Common adapter contract
 
-The initial implementation should be Python, matching the current harness. The interface is intentionally small:
+The initial implementation should be Python, matching the current harness. Provider lifecycle methods are asynchronous so the Copilot SDK and async OpenAI/Anthropic clients can be used without nesting event loops or blocking the controller. The interface is intentionally small:
 
-- `start_run(request, tool_executor) -> AdapterTurn`
-- `continue_run(run_state, tool_results, tool_executor) -> AdapterTurn`
-- `close_run(run_state) -> None`
-- `ToolExecutor.execute(tool_call) -> ToolResult` is the only tool-execution capability an adapter may receive.
+- `await start_run(request, tool_executor) -> AdapterTurn`
+- `await continue_run(run_state, tool_results, tool_executor) -> AdapterTurn`
+- `await close_run(run_state) -> None`
+- `ToolExecutor.execute(tool_call) -> ToolResult` is the only tool-execution capability an adapter may receive; the initial fixture broker is synchronous and local.
 
 An `AdapterTurn` contains:
 - zero or more normalized events;
