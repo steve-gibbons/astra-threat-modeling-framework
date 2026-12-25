@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import asdict, dataclass, field
-from typing import Any, Mapping, Protocol, Sequence
+from typing import Any, Mapping, Protocol, Sequence, runtime_checkable
 
 
 @dataclass(frozen=True)
@@ -78,6 +78,7 @@ class AdapterTurn:
     provider_error: str | None = None
 
 
+@runtime_checkable
 class ProviderAdapter(Protocol):
     """Provider boundary. No broker/runtime is passed to adapter methods."""
 
