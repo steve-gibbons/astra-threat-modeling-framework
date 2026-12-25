@@ -1,25 +1,33 @@
-# Northstar Complete Resource and Cross-Reference Migration
+# Northstar Complete Resource, Cross-Reference, and Data-Category Migration
 
 **Fixture:** SYN-CLAIMS-001  
 **Schema contract:** Draft 0.1.0  
-**Status:** All nine resource records and all twelve cross-reference records migrated; semantic validation is defined by the companion validator and report. This remains provisional and is not a ratified ASTRA artifact.
+**Status:** Nine resources, twelve cross-references, and one data category are represented as individual JSON instances. This remains provisional and is not a ratified ASTRA artifact.
 
 ## Included records
 
 - Nine resource records, R-01 through R-09.
 - Twelve cross-reference records, X-01 through X-12.
-- Each record is an individual JSON instance of the existing resource or cross-reference schema.
-- The original YAML files remain unchanged and are the migration comparison source.
+- One data-category record, D-01.
+- Each record is an individual JSON instance of its corresponding schema.
+- The original YAML resource catalogue and cross-reference register remain unchanged and are the migration comparison source.
 
 ## Mapping decisions
 
 - The source catalogue's `government_control_catalogue` and `government_ai_risk_guidance` classes map to the schema's broader `government_publication` value. The original titles and publication/version details remain intact.
 - The catalogue-level retrieval date (2026-12-25) is represented in each resource's `freshness_policy`; it is not treated as a per-resource verification timestamp.
 - `related_reference` and `update_notice` values map to `related_uris`.
-- The original entity-resolution policy is retained here: do not join by display name alone. Compare canonical name, publisher/vendor, product/service identifier, version/edition, environment/region when known, and source location. Evaluate source authority, entity match, context applicability, corroboration, and freshness separately. No aggregate numeric confidence is assigned.
-- Each cross-reference now carries explicit `source_ids`, transcribed from its stated basis. The `basis` text remains present so the provenance is readable without relying only on identifiers.
-- The draft cross-reference enum was extended with `documented_plus_unknown` and `documented_and_reported` so mixed epistemic states in the source register are not collapsed into a single status.
-- The X-08 `data_category` endpoint D-01 is present in the source cross-reference register but has no separate data-category record or schema in this prototype. The validator treats D-01 as an explicitly declared fixture endpoint only; this does not validate a separate data-category artifact.
+- The original entity-resolution policy is retained: do not join by display name alone. Compare canonical name, publisher/vendor, product/service identifier, version/edition, environment/region when known, and source location. Evaluate source authority, entity match, context applicability, corroboration, and freshness separately. No aggregate numeric confidence is assigned.
+- Each cross-reference carries explicit `source_ids`, transcribed from its stated basis. The `basis` text remains present so provenance is readable without relying only on identifiers.
+- The cross-reference epistemic-status enum preserves mixed states present in the source register.
+- X-08's D-01 endpoint is now backed by [data-category-D-01.json](data-category-D-01.json), a first-class schema-valid record. The old validator exception for an undeclared data-category endpoint has been removed.
+- D-01 deliberately does not assign a legal category, data-subject set, or sensitivity designation. It records what the fixture establishes and identifies field-level, subject, and provider-processing unknowns.
+
+## Supersession model
+
+The cross-reference schema reserves the relationship value `supersedes` for version/history edges. The newer object is the `from` endpoint; the older object is the `to` endpoint. The endpoints must be the same object type and have distinct IDs. A supersession edge requires a reason, `recorded_at`, `recorded_by`, and source provenance.
+
+Supersession is non-destructive. The old object remains available for auditability and historical interpretation. The validator rejects cycles. Multiple successor branches are warnings requiring human adjudication; the system does not apply last-writer-wins or infer which branch is authoritative. The claim/disposition schemas no longer carry separate supersession pointer fields, avoiding duplicate representations.
 
 ## Validation
 
@@ -32,18 +40,18 @@ python -m unittest discover -s design-notes/reviewer-assistance/schemas/tests -v
 ```
 
 The validator checks:
-- Every migrated instance against its Draft 2020-12 schema.
+- Every migrated resource, cross-reference, and data-category instance against its Draft 2020-12 schema.
 - Exact resource and relationship ID-set parity with the original YAML.
-- Duplicate IDs.
-- Typed endpoint integrity against source, resource, component, and claim IDs in the fixture.
-- The explicit D-01 fixture endpoint declaration.
-- Non-empty, resolvable source provenance for every cross-reference, with source IDs also visible in the basis text.
+- Duplicate IDs and workspace-wide identifier collisions.
+- Typed endpoint integrity against source, resource, component, claim, and data-category IDs in the fixture.
+- Source provenance references on cross-references and data categories.
+- Supersession endpoint type consistency, self-edge rejection, duplicate-edge rejection, cycle detection, and branching-history warnings.
 
 ## Boundaries and gaps
 
-- This is a complete migration of the two named YAML registers, not a migration of every task, claim, source, disposition, or other workspace object.
-- The schema's endpoint vocabulary includes data categories, but the prototype has no standalone data-category schema.
-- The current cross-reference schema has no supersession field. Supersession-cycle validation therefore cannot be claimed for these records; it requires a future schema decision and test.
-- Schema validation does not establish the factual correctness, currentness, applicability, or authority of any resource.
-- The source and entity/claim IDs remain fixture-local. They are not official ASTRA Record IDs, RCIDs, UWS identifiers, or engagement artifact identifiers.
+- This is a complete migration of the two named YAML registers plus the D-01 data-category endpoint. It is not a migration of every task, claim, source, disposition, or other workspace object.
+- The data-category schema describes information types, not processing activities, data-flow maps, legal classifications, or ASTRA RCIDs.
+- The current fixture has no supersession edge, so the Northstar dataset itself does not exercise a non-empty history graph. Positive and negative graph cases are covered by unit tests.
+- Schema validation does not establish factual correctness, currentness, applicability, legal status, or control effectiveness.
+- Source and entity/claim IDs remain fixture-local. They are not official ASTRA Record IDs, RCIDs, UWS identifiers, or engagement artifact identifiers.
 - Nothing here creates or modifies an official ASTRA record or UWS entry.
