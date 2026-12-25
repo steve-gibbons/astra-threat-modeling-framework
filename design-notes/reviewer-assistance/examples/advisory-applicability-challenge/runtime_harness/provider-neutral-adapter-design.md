@@ -228,7 +228,11 @@ Capture, where available:
 
 Copilot's allowance is useful for experiment scheduling, but quota availability is not a measure of model quality. Do not compare Copilot AI credits or premium interactions directly with OpenAI/Anthropic tokens or API charges.
 
-**Subscription boundary:** Copilot SDK usage is tied to the authenticated Copilot account/runtime. Direct OpenAI and Anthropic API usage must be treated as separate API usage and billing arrangements; a ChatGPT or Claude application subscription must not be assumed to include API credits.
+**Subscription boundary:** Copilot SDK usage is tied to the authenticated Copilot account/runtime. Do not assume a paid chat subscription automatically funds direct API calls:
+- OpenAI ChatGPT and API Platform have separate billing systems. Eligible ChatGPT Pro and Business subscriptions may claim API credits for a linked API organization, but the benefit must be activated and is distinct from ChatGPT/Codex usage. [OpenAI billing separation](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform) · [eligible API-credit benefit](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
+- Anthropic Claude Max, Ultra, and Team plans may claim monthly API credits by linking a Claude Console organization; Claude Pro is not eligible. These credits fund Claude Platform API use, not normal Claude app/Claude Code allowances. [Anthropic API credits for subscribers](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) · [eligible plans and exclusions](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)
+
+Before live OpenAI or Anthropic API runs, confirm the relevant API organization, credentials, eligible credit grant or paid billing source, spend limit, and reset/expiry behavior. The provider-neutral contract records provider-reported usage and cost; it must not assume that a consumer subscription's quota is available to the API.
 
 ## 7. Evaluation protocol
 
