@@ -20,6 +20,7 @@ All files use JSON Schema Draft 2020-12. They are intentionally strict so schema
 ## Examples and validation
 
 - Representative instances are in the [examples directory](examples/).
+- A validated subset migrated from the Northstar walkthrough is indexed in [northstar-subset](examples/northstar-subset/README.md).
 - The [validation report](validation-report.md) records Draft 2020-12 meta-schema checks and example-instance validation using Python jsonschema 4.26.0.
 - The schema $id values currently use the reserved example.invalid namespace and must be replaced with a stable repository namespace before publication or integration.
 
