@@ -96,7 +96,7 @@ The Microsoft Copilot SDK v2 uses its compatible bundled runtime; this adapter s
 Optional flags:
 - `--deadline-seconds 180` bounds the model run.
 - `--max-tool-calls 6` bounds brokered fixture reads.
-- `--max-ai-credits N` sets a Copilot session AI-credit soft cap; one response can exceed it before the next call is blocked.
+- `--max-ai-credits N` sets a Copilot session AI-credit soft cap (minimum 30 credits, and greater than credits already used); one response can exceed it before the next call is blocked.
 
 The runner writes no files and prints the result to stdout. The output includes an account-quota observation and should be treated as personal usage information; do not commit it. The Copilot path does not enforce `max_output_tokens`; the output record marks this explicitly. Provider network access is expected, while broker tool network access and workspace writes remain disabled.
 
