@@ -391,11 +391,14 @@ class CopilotSDKAdapter:
         if continuation_state is None:
             return
         unsubscribe = getattr(continuation_state, "unsubscribe", None)
+        cleanup_errors: list[str] = []
         if callable(unsubscribe):
-            unsubscribe()
+            try:
+                unsubscribe()
+            except Exception as exc:
+                cleanup_errors.append(type(exc).__name__)
         session = getattr(continuation_state, "session", None)
         client = getattr(continuation_state, "client", None)
-        cleanup_errors: list[str] = []
         if session is not None and client is not None:
             try:
                 await client.delete_session(session.session_id)
