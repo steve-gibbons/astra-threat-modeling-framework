@@ -39,13 +39,13 @@ Use only the Manual's defined record types and prefixes:
 | `TD-xxx` | Administrative To-Do |
 | `FU-xxx` | Follow-up Question |
 
-A Risk Finding requires an RCID. An RCID is optional for a Critical Action Item unless it is escalated into a Risk Finding. Unresolved Critical Action Items are escalated to Risk Findings under the Manual's escalation guidance.
+The Manual contains an internal RCID requirement conflict: Section 6.2 says every record must receive exactly one RCID, while Section 7.1 says an RCID is optional for Critical Action Items unless they escalate into Risk Findings. The Manual governs, but these two instructions cannot both be applied to every Critical Action Item. Until the Manual is clarified, apply an RCID to Risk Findings, retain the record's type, and flag any decision about RCID treatment for Critical Action Items rather than silently choosing a new rule. Unresolved Critical Action Items are escalated to Risk Findings under the Manual's escalation guidance.
 
 ## Field definitions
 
 ### Risk Context & Impact Domains (RCIDs)
 
-Assign exactly one best-fit RCID to each record. Choose the category that explains the relevant consequence or context—not the security mechanism. If none clearly applies, use **Unclassified** and flag the item for follow-up.
+Section 6.2 says each record must receive exactly one best-fit RCID. Section 7.1 separately makes RCID optional for Critical Action Items unless they escalate into Risk Findings. This is an internal Manual inconsistency; see the Record types section above. Do not silently resolve it by inventing a rule. Choose the category that explains the relevant consequence or context—not the security mechanism. If no category clearly applies, use **Unclassified** and flag the item for follow-up.
 
 - **Customer Safety / Human Harm** — physical injury, adverse health outcomes, or safety violations.
 - **Privacy / PII / PHI** — loss or misuse of personal or health data, or breach of privacy expectations.
