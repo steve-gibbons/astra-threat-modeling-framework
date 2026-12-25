@@ -39,9 +39,9 @@ The STRATA contribution is available in [PR #1](https://github.com/steve-gibbons
 ### Source documents
 
 - [AI Perspectives lessons learned](./lessons-learned-ai-perspectives.md)
-- [STRATA lessons learned](./lessons-learned-strata.md)
-- [RACP lessons learned](../lessons-learned/RACP-2026-12-25.md)
-- [lore-core verification backlog — separate project](../planned/lore-core-verification-backlog.md)
+- [STRATA lessons learned](https://github.com/steve-gibbons/astra-threat-modeling-framework/blob/docs/strata-lessons-learned/design-notes/lessons-learned-strata.md)
+- [RACP lessons learned](https://github.com/steve-gibbons/astra-threat-modeling-framework/blob/lessons-learned/racp-assessment-2026-12-25/lessons-learned/RACP-2026-12-25.md)
+- [lore-core verification backlog — separate branch, separate project](https://github.com/steve-gibbons/astra-threat-modeling-framework/blob/claude/lore-core-verification-genesis-lcivho/planned/lore-core-verification-backlog.md)
 
 ---
 
