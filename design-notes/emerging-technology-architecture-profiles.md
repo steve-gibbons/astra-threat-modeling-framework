@@ -399,7 +399,7 @@ Use the **card's own printed identifier as the shared reference** when one exist
 Treat each game, deck, workshop, or structured exercise as a versioned input source with a small adapter:
 
 - **Activity identity:** exercise name, deck or prompt-set identifier, edition/version, and date.
-- **Prompt identity:** stable card ID or prompt key. Preserve the printed label and category as displayed; do not assume identifiers are stable across editions.
+- **Prompt identity:** publisher-defined card ID or prompt key when available; otherwise, the best available source locator/description. Preserve the printed label and category. If needed, add a session-local locator and record its type; do not present it as a publisher-defined ID or assume source identifiers remain stable across editions.
 - **Participant response:** selected, discussed, rejected, not applicable, or unresolved. A selection alone does not establish agreement or likelihood.
 - **Reasoning:** the scenario, observation, explanation, or disagreement that led to the response.
 - **System context:** relevant component, actor, data, trust boundary, operation, or business process, where known.
@@ -411,16 +411,16 @@ Keep the original card/prompt reference alongside any normalized ASTRA interpret
 #### Three practical capture formats
 
 1. **Card-keyed response list:** best for a facilitated session or quick manual capture. Participants identify the deck/version and list card IDs with a short rationale or scenario.
-2. **Structured session log:** best for an agent-scribe or human scribe. Each response is a separate, token-addressable record, with prompt ID, response disposition, rationale, system context, provenance, and follow-up. The scribe should capture the discussion in participants' terms before normalizing it into ASTRA language.
+2. **Structured session log:** best for an agent-scribe or human scribe. Each response is a separate record addressable by its source ID or locator and occurrence; include a session-local locator where needed. Capture response disposition, rationale, system context, provenance, and follow-up. The scribe should capture the discussion in participants' terms before normalizing it into ASTRA language.
 3. **Prompt-to-ASTRA mapping sheet:** best for analysis after the exercise. It relates versioned prompts to candidate STRIDE/LINDDUN concerns, complementary methods, architecture questions, and existing ASTRA record types. Mappings are candidate guidance, not equivalence claims.
 
 For example, a compact capture notation could be:
 
-`<deck/version> | <card-id> | <response> | <component or process> | <scenario / rationale> | <open question>`
+`<exercise/version> | <source ID or locator> | <session locator if needed> | <occurrence> | <response> | <component or process> | <scenario / rationale> | <open question>`
 
 An illustrative entry (using placeholders, not an actual Elevation of Privilege card mapping):
 
-`EoP/<edition> | <card-id> | discussed | payment API | caller may alter another customer's transaction | Which authorization check binds caller, account, and transaction?`
+`EoP/<edition> | <source locator> | session:S1/item-07 | occurrence:02 | discussed | payment API | caller may alter another customer's transaction | Which authorization check binds caller, account, and transaction?`
 
 The short form should be sufficient to capture the session. A facilitator or assistant can then ask for missing context only where it changes the interpretation.
 
@@ -428,7 +428,7 @@ The short form should be sufficient to capture the session. A facilitator or ass
 
 An assistant processing card-based input should:
 
-1. Resolve the activity and deck edition before interpreting card identifiers. If the edition or prompt text is unavailable, ask for it or preserve the input as unresolved; do not guess the card's meaning from its number or letter.
+1. Resolve the activity and deck edition before interpreting a prompt. Resolve a publisher-defined ID where one exists, or use the recorded local locator and locator type. If the edition or source prompt cannot be resolved, ask for the minimum missing information or preserve the input as unresolved; do not guess from a number, letter, or session marker.
 2. Retrieve or use the exact prompt wording and preserve its source reference.
 3. Separate the card's prompt from the participant's scenario and rationale. The prompt suggests a line of inquiry; the participant supplies system-specific context.
 4. Identify candidate architecture elements, actors, boundaries, consequences, and threat concerns from the response.
@@ -450,7 +450,7 @@ An assistant processing card-based input should:
 
 #### Validation
 
-Test the adapter with at least one card-based threat-modeling exercise and one non-card structured exercise. Check whether a participant can record responses quickly, whether the assistant can resolve prompt identity without guessing, whether the original reasoning remains traceable, and whether the normalized output improves ASTRA discovery without adding a second data-entry burden.
+Test the adapter with at least one card-based threat-modeling exercise and one non-card structured exercise. Check whether a participant can record responses quickly, whether the assistant can resolve publisher IDs or local locators without guessing, whether repeated occurrences remain distinct, whether original reasoning remains traceable, and whether normalized output improves ASTRA discovery without adding a second data-entry burden.
 
 The success criterion is not that every card becomes an ASTRA finding. It is that useful participant thinking survives the transition from game or workshop activity into the formal review, with context, uncertainty, and provenance intact.
 
