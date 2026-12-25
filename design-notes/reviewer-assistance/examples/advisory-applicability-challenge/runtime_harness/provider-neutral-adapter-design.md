@@ -70,15 +70,16 @@ The broker remains the sole authority for tool authorization. Provider-native to
                        evaluator + human scoring
 ```
 
-The adapter transports messages and translates provider-specific protocol objects. It does not decide whether a tool call is permitted and does not execute tool actions itself. The evaluation controller owns deadlines, turn limits, retry policy, cancellation, and the immutable case configuration.
+The adapter translates provider-specific protocol objects and never decides whether a tool call is permitted. Direct API adapters return normalized tool-call requests to the controller, which dispatches them through the broker. A managed agent runtime such as Copilot may execute its registered custom-tool handler inside its own loop; that handler receives only the narrow `ToolExecutor` capability and delegates to the same broker. No adapter receives the raw runtime object or performs tool I/O itself. The evaluation controller owns deadlines, run-wide limits, retry policy, cancellation, and the immutable case configuration.
 
 ## 4. Common adapter contract
 
 The initial implementation should be Python, matching the current harness. The interface is intentionally small:
 
-- `start_run(request, tool_catalog) -> AdapterTurn`
-- `continue_run(run_state, tool_results) -> AdapterTurn`
+- `start_run(request, tool_executor) -> AdapterTurn`
+- `continue_run(run_state, tool_results, tool_executor) -> AdapterTurn`
 - `close_run(run_state) -> None`
+- `ToolExecutor.execute(tool_call) -> ToolResult` is the only tool-execution capability an adapter may receive.
 
 An `AdapterTurn` contains:
 - zero or more normalized events;
@@ -98,7 +99,9 @@ A normalized tool-call request contains:
 - provider/model/runtime identity;
 - sequence number.
 
-The broker must validate tool name, argument schema, scope, and policy independently. Malformed arguments, unknown tools, duplicate call IDs, replayed calls, expired runs, and over-limit requests fail closed.
+The broker must validate tool name, argument schema, scope, and policy independently. `BrokerDispatcher.dispatch()` handles direct-API batches; `BrokerDispatcher.execute()` supports managed-runtime custom-tool callbacks. Both share run-wide call accounting and replay protection. Malformed arguments, unknown tools, duplicate call IDs, replayed calls, expired runs, and over-limit requests fail closed.
+
+Direct API adapters return tool calls in `AdapterTurn` for controller dispatch and then receive broker results on continuation. A managed-runtime adapter can register a callback that invokes the injected `ToolExecutor` during the provider's own agent loop. In that case the adapter records the tool-call and broker-decision events, while the SDK itself receives the callback result. Both execution styles use the same authorization policy.
 
 ### 4.1 Canonical event envelope
 
@@ -125,7 +128,7 @@ Raw provider transcripts are retained as a separate, access-controlled artifact.
 ### 4.2 Tool mediation invariants
 
 1. All model-requested tools pass through the same broker.
-2. No adapter executes a requested tool directly.
+2. No adapter performs tool I/O directly. A managed-runtime custom-tool handler may call only the injected `ToolExecutor`, never the runtime or an executor directly.
 3. The broker applies the same allowlist and argument validation regardless of provider.
 4. A denied call is never sent to an executor.
 5. Provider-native tool execution, computer use, shell, filesystem editing, or unrestricted browsing is disabled in the initial profile.
@@ -162,10 +165,12 @@ Treat Copilot as an **agent-runtime adapter**, not simply a model endpoint. It m
 
 Initial integration requirements:
 - Authenticate through the supported Copilot SDK/CLI account flow; do not copy or extract credentials from local application stores.
-- Pin both the Copilot SDK package and the Copilot CLI/runtime version.
-- Expose only narrowly scoped custom tools that delegate to the same policy broker.
-- Disable or omit built-in terminal, file-edit, unrestricted filesystem, and other side-effect tools for this fixture.
-- Configure a permission handler that denies anything outside the explicit test profile.
+- Pin both the Copilot SDK package and the Copilot CLI/runtime version. The Python SDK's bundled runtime/download behavior must be recorded with the selected package version.
+- Start from the SDK's restricted/empty mode where supported by the pinned version; do not use the ordinary CLI-agent mode for this fixture.
+- Register only the custom tools needed for the six-source fixture. Do not configure MCP servers, skills, workspace directories, repository context, attachments, or built-in terminal/file tools.
+- Use a fail-closed `on_pre_tool_use` hook that denies every tool name outside the exact registered custom-tool allowlist. A permission prompt is not a substitute for this policy.
+- Each custom-tool handler validates the supplied arguments and calls only the injected `ToolExecutor.execute()`. It must not perform filesystem, network, shell, or other I/O itself.
+- Treat the Copilot SDK as a managed agent loop: its custom-tool callback is invoked internally, and the callback returns the broker's result to the SDK. Capture the callback request, broker decision, and returned result as separate events.
 - Capture session, assistant, sub-agent, tool, and usage events where the SDK exposes them.
 - Record whether a result came from the primary agent or a sub-agent when that information is available.
 - If the SDK/runtime cannot demonstrate that all tool execution is mediated by the broker, do not use it for policy-boundary claims.
@@ -266,10 +271,11 @@ Record provider data-handling and retention terms applicable to the account/API 
 ### Increment A — Contract and conformance tests
 - Define Python protocol/types and canonical event envelope.
 - Add fake adapters for no-tool, one-tool, multiple-tool, malformed-tool, refusal, and error paths.
-- Test that adapters cannot execute tools and the broker remains the sole executor.
-- Add deterministic transcript replay.
+- Provide the narrow `ToolExecutor` capability for managed runtimes while withholding the raw runtime object.
+- Test direct-API batch dispatch and managed-runtime callback dispatch through the same broker.
+- Test run-wide limits, call-ID replay rejection, and deterministic event digests.
 
-**Exit:** all conformance tests pass; no live credentials required.
+**Exit:** contract tests pass in CI; no live credentials required.
 
 ### Increment B — Copilot SDK adapter
 - Verify current SDK/CLI installation and authentication method.
@@ -302,8 +308,8 @@ Record provider data-handling and retention terms applicable to the account/API 
 
 ## 10. Open questions
 
-1. Which language/runtime should host the adapters long-term? Python is the lowest-friction first implementation because the current harness is Python.
-2. Which exact Copilot SDK and CLI versions are available in the target development environment?
+1. Which exact Copilot Python SDK and bundled CLI/runtime versions are available in the target development environment?
+2. Which Python environment can host the adapters and install the pinned Copilot SDK/runtime?
 3. Which OpenAI and Anthropic model IDs are available to the user's API accounts?
 4. What raw-transcript retention period is acceptable for synthetic experiments?
 5. Should comparative human scoring be blind, and who besides the author can independently score the results?
