@@ -2,7 +2,7 @@
 
 ![ASTRA Logo](./assets/Astra_Logo.png)
 
-# ASTRA Practitioner’s Manual (Version 1.2.0)
+# ASTRA Practitioner’s Manual (Version 1.3.0)
 
 ---
 
@@ -363,7 +363,7 @@ This structure supports better communication and helps ensure that risks are und
 
 ### 6.2 RCID Categories
 
-Each record must be assigned **exactly one** RCID. Use the best-fit category—even if multiple areas seem affected. If none clearly apply, use **Unclassified** and flag it for follow-up.
+Each record must be assigned **exactly one** RCID. Use the best-fit category—even if multiple areas seem affected. If no existing impact domain clearly applies to a **Critical Action Item** (`AI-xxx`), assign **Review Completion / Information Gap**. This RCID is reserved for that case only; it is not a general fallback. For any other record type with no applicable category, use **Unclassified** and flag it for follow-up.
 
 | **RCID**                        | **Description** |
 |---------------------------------|-----------------|
@@ -380,6 +380,7 @@ Each record must be assigned **exactly one** RCID. Use the best-fit category—e
 | **Innovation / Product Roadmap** | Delays or disruptions to feature development, R&D, or strategic technology plans. |
 | **Strategic or Mission Disruption** | Impacts to long-term goals, competitiveness, or organizational direction. |
 | **Contextual**                   | Used for environmental notes, assumptions, or architectural details that don’t carry direct impact. |
+| **Review Completion / Information Gap** | Reserved for a Critical Action Item (`AI-xxx`) whose missing information, documentation, or decision prevents completion of the review and does not fit another RCID. Do not use for other record types or when another impact domain applies. |
 
 > **Note:**  
 > *Security* is not its own RCID. Instead, risks should be framed in terms of their **consequences** (e.g., loss of availability, privacy breach, safety concern).
@@ -464,7 +465,7 @@ This structure supports traceability, accountability, and collaboration—withou
   `AI-xxx`
 
 - **RCID Requirement**:  
-  Optional for Action Items unless they escalate into a Risk Finding.
+  Every Critical Action Item must have exactly one RCID. Use the best-fit impact domain when one applies; otherwise assign **Review Completion / Information Gap**, which is reserved for uncategorized Critical Action Items. If the item escalates into a Risk Finding, reassess and assign the best-fit RCID for the resulting risk.
 
 - **Severity Types**:
   - **Critical** — Blocks risk evaluation or report delivery
@@ -1021,4 +1022,4 @@ Teams are encouraged to document **why their diagram is sufficient** using these
 For updates, tools, or additional guidance, visit the ASTRA project homepage:  
 [https://github.com/steve-gibbons/astra-threat-modeling-framework](https://github.com/steve-gibbons/astra-threat-modeling-framework)
 
-# End of ASTRA v1.2.0 Practitioner’s Manual
+# End of ASTRA v1.3.0 Practitioner’s Manual

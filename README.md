@@ -1,7 +1,7 @@
 # ASTRA Threat Modeling and Security Architecture Review Framework
 
 ![ASTRA Logo](./assets/Astra_Logo.png)
-![Version](https://img.shields.io/badge/version-1.2.0-blue)
+![Version](https://img.shields.io/badge/version-1.3.0-blue)
 
 <p align="center">
   <a href="https://github.com/steve-gibbons/astra-threat-modeling-framework">
@@ -56,7 +56,7 @@ This repository provides a complete toolkit for ASTRA-based evaluations, includi
 - `Technical Architecture Questionnaire` – Documents design, boundaries, and dependencies  
 - `Quick Guide to Spreadsheet Usage` – Field reference for common terms and practices  
 - `Sample Filled Tables` – Example risks, observations, and scoring  
-- `Risk Matrix Reference` – Integrated into the Practitioner’s Manual v1.2.0
+- `Risk Matrix Reference` – Integrated into the Practitioner’s Manual v1.3.0
 - `Client-Facing Guide` – Introductory handout to align expectations and explain process
 
 ---
@@ -73,7 +73,7 @@ This repository provides a complete toolkit for ASTRA-based evaluations, includi
 
 ## Quick Start
 
-1. Review the [ASTRA Practitioner’s Manual](./Astra%20Practitioner%20Manual%201.2.0.md) for methodology and process guidance.
+1. Review the [ASTRA Practitioner’s Manual](./Astra%20Practitioner%20Manual%201.3.0.md) for methodology and process guidance.
 2. Download the [Unified Working Spreadsheet](./templates/Unified_Working_Spreadsheet.xlsx) and [questionnaires](./templates/).
 3. Gather business and technical context using the provided templates.
 4. Conduct structured interviews and document findings in the spreadsheet.
