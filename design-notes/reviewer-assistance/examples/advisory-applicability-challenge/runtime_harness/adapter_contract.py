@@ -1,8 +1,9 @@
 """Provider-neutral adapter contract and broker dispatch primitives.
 
-The adapter exchanges normalized requests/events. It never receives the broker or
-runtime object and therefore has no contract-level path to execute tools.
-Provider implementations must translate native protocol objects into these types.
+The adapter exchanges normalized requests/events. It never receives the raw runtime
+object. Managed runtimes may receive only the narrow ToolExecutor capability, which
+routes requests through the broker. Provider implementations translate native
+protocol objects into these types.
 """
 from __future__ import annotations
 
@@ -106,7 +107,7 @@ class ToolExecutor(Protocol):
 
 @runtime_checkable
 class ProviderAdapter(Protocol):
-    """Provider boundary. No broker/runtime is passed to adapter methods."""
+    """Provider boundary. Only a narrow broker-backed ToolExecutor is injected."""
 
     provider_name: str
     adapter_version: str
