@@ -1,13 +1,13 @@
 # Northstar Schema and Semantic Validation — Test Run Record
 
 **Date:** 2026-12-25  
-**Latest result:** Pass in GitHub Actions run #90.
+**Latest revalidation:** Pass in GitHub Actions run #103. The detailed execution trace below is from run #90; run #103 rechecked the documentation-updated branch head and passed the same validator, schema tests, runtime tests, and adversarial scenario.
 
 ## Authoritative repository run
 
 - Workflow: [Reviewer-assistance prototype validation](../../../../.github/workflows/reviewer-assistance-validation.yml)
-- Run: [GitHub Actions run #90](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51844404608)
-- Commit: `8569bee063912157180466239c2c593acf2b5ed8`
+- Latest revalidation: [GitHub Actions run #103](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51844659972) — commit `234419be7272a72639030857a6b40a27fe49e18e`
+- Detailed execution trace: [GitHub Actions run #90](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51844404608) — commit `8569bee063912157180466239c2c593acf2b5ed8`
 - Python: 3.12 (workflow-pinned major/minor)
 - Dependencies: PyYAML and jsonschema, installed from the committed requirements file
 - Runner: GitHub-hosted Ubuntu
