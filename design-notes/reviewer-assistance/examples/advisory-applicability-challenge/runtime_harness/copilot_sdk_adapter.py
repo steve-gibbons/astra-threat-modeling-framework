@@ -259,6 +259,12 @@ class CopilotSDKAdapter:
                     "enable_host_hooks": False,
                 },
                 "events": {"streaming": True},
+                "instructions": {
+                    "skip_custom_instructions": True,
+                    "on_demand_discovery": False,
+                    "include_additional_directories": False,
+                },
+                "mcp": {"servers": {}},
             }
             if self.session_ai_credit_cap is not None:
                 session_config["execution"] = {
