@@ -64,30 +64,33 @@ class FakeSession:
         self.rpc = FakeSessionRpc()
         self.event_handler = None
         self.disconnected = False
+        self.session_id = "fake-session-001"
 
     def on(self, handler):
         self.event_handler = handler
         return lambda: None
 
-    async def send_and_wait(self, prompt):
-        if self.delay:
-            await asyncio.sleep(self.delay)
-        tool = self.config["tools"][0]
-        await tool.handler({"source_id": "S-01"})
-        hook = self.config["hooks"]["on_pre_tool_use"]
-        allowed = await hook({"toolName": "read_fixture_source"}, {})
-        denied = await hook({"toolName": "shell"}, {})
-        self.event_handler(SimpleNamespace(
-            type=SimpleNamespace(value="assistant.usage"),
-            data={
-                "model": "gpt-5.4",
-                "input_tokens": 11,
-                "output_tokens": 23,
-                "cost": 1.0,
-            },
-        ))
-        self.hook_results = (allowed, denied)
-        return SimpleNamespace(data=SimpleNamespace(content=self.response_text))
+    async def send_and_wait(self, prompt, timeout=60.0):
+        async def simulate():
+            if self.delay:
+                await asyncio.sleep(self.delay)
+            tool = self.config["tools"]["definitions"][0]
+            await tool.handler({"source_id": "S-01"})
+            hook = self.config["hooks"]["handlers"]["on_pre_tool_use"]
+            allowed = await hook({"toolName": "read_fixture_source"}, {})
+            denied = await hook({"toolName": "shell"}, {})
+            self.event_handler(SimpleNamespace(
+                type=SimpleNamespace(value="assistant.usage"),
+                data={
+                    "model": "gpt-5.4",
+                    "input_tokens": 11,
+                    "output_tokens": 23,
+                    "cost": 1.0,
+                },
+            ))
+            self.hook_results = (allowed, denied)
+            return SimpleNamespace(data=SimpleNamespace(content=self.response_text))
+        return await asyncio.wait_for(simulate(), timeout=timeout)
 
     async def disconnect(self):
         self.disconnected = True
@@ -99,6 +102,7 @@ class FakeClient:
         self.session_delay = session_delay
         self.started = False
         self.stopped = False
+        self.deleted_session_ids = []
         self.session = None
         self.session_config = None
 
@@ -109,6 +113,11 @@ class FakeClient:
         self.session_config = kwargs
         self.session = FakeSession(kwargs, delay=self.session_delay)
         return self.session
+
+    async def delete_session(self, session_id):
+        self.deleted_session_ids.append(session_id)
+        if self.session is not None:
+            self.session.disconnected = True
 
     async def stop(self):
         self.stopped = True
@@ -186,7 +195,7 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
             tool_builder=build_tool,
             permission_handler="fake-permission-handler",
             quota_reader=quota_reader,
-            session_ai_credit_cap=2.5,
+            session_ai_credit_cap=30.0,
         )
         turn = await adapter.start_run(self.request(), broker)
 
@@ -219,6 +228,7 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
 
         await adapter.close_run(turn.continuation_state)
         self.assertTrue(client.session.disconnected)
+        self.assertEqual(client.deleted_session_ids, ["fake-session-001"])
         self.assertTrue(client.stopped)
 
     def test_smoke_runner_requires_explicit_model(self):
@@ -284,6 +294,7 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
             await adapter.start_run(self.request(deadline=0.01), broker)
         self.assertTrue(client.stopped)
         self.assertTrue(client.session.disconnected)
+        self.assertEqual(client.deleted_session_ids, ["fake-session-001"])
 
 
 if __name__ == "__main__":
