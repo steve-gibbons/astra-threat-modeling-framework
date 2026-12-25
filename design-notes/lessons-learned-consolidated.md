@@ -41,9 +41,10 @@ The STRATA contribution is available in [PR #1](https://github.com/steve-gibbons
 - [AI Perspectives lessons learned](./lessons-learned-ai-perspectives.md)
 - [STRATA lessons learned](https://github.com/steve-gibbons/astra-threat-modeling-framework/blob/docs/strata-lessons-learned/design-notes/lessons-learned-strata.md)
 - [RACP lessons learned](https://github.com/steve-gibbons/astra-threat-modeling-framework/blob/lessons-learned/racp-assessment-2026-12-25/lessons-learned/RACP-2026-12-25.md)
-- [lore-core verification backlog — separate branch, separate project](https://github.com/steve-gibbons/astra-threat-modeling-framework/blob/claude/lore-core-verification-genesis-lcivho/planned/lore-core-verification-backlog.md)\n- [v1.2.0 artifact reconciliation findings](./v1.2.0-artifact-reconciliation.md)\n- [Independent-practitioner calibration protocol](./practitioner-calibration-protocol.md)\n- [Lessons-learned follow-up plan](./lessons-learned-follow-up-plan.md)
-
----
+- [lore-core verification backlog — separate branch, separate project](https://github.com/steve-gibbons/astra-threat-modeling-framework/blob/claude/lore-core-verification-genesis-lcivho/planned/lore-core-verification-backlog.md)
+- [v1.2.0 artifact reconciliation findings](./v1.2.0-artifact-reconciliation.md)
+- [Independent-practitioner calibration protocol](./practitioner-calibration-protocol.md)
+- [Lessons-learned follow-up plan](./lessons-learned-follow-up-plan.md)
 
 ## 3. Consolidated categories
 
@@ -175,20 +176,21 @@ Priority here means **order of ASTRA follow-up**, not a security severity rating
 | **P2 — Improve practitioner consistency** | Conduct independent-reader calibration | Tests whether written guidance is usable without the author's explanation. | Use a small shared scenario set; compare rationale and ambiguous wording. |
 | **P3 — Optional advanced practices** | C7 structured failure registers, automation/polling guidance, and C8 reusable prompt | Useful for complex, automated, or multi-workstream engagements, but not universal. | Keep optional; publish as supporting practice notes only when there is a demonstrated audience need. |
 
-### P0 documentation correction: specific checks
+### P0 artifact reconciliation: current findings and next steps
 
-Before editing the Quick Guide or UWS:
+Baseline inspection has confirmed that the Quick Guide, Manual, and actual UWS are materially out of sync. The UWS Main worksheet headers match the Manual, but the UWS reference tables retain older RCID labels and include additional status values; its sample rows also contain record prefixes not explained by the Manual. The Quick Guide has stale field labels and option descriptions.
 
-1. Treat the v1.2.0 Practitioner’s Manual as the baseline for intended terminology and semantics.
-2. Inspect the actual UWS workbook, including headers, formulas, validation lists, and tab structure.
-3. Compare the Quick Guide against both artifacts.
-4. Correct BIA/RCID references and any inaccurate field/layout descriptions.
-5. Avoid unrelated methodology changes in the same edit.
-6. Verify the revised guide against the workbook and Manual.
+The visible UWS XML values, representative rows, Main worksheet formulas, and Main worksheet data-validation rules have been inspected. Cost is whole-number validated; Timeline and Due Date are date-validated; Source and Accountable Owner use named lists; Inherent Risk and Residual Risk are formula-derived from lookup tables. Other risk fields have reference values but no Main-sheet list validation. Named-range definitions, complete cell-format semantics, and cross-application compatibility still require a deeper pass.
 
-The UWS has not been inspected as part of this synthesis. Therefore, no claim is made here about its current columns, formulas, or validation lists.
+The repository does not state which artifact governs conflicts. Therefore, do not edit the canonical UWS or Manual until the intended precedence and the meaning of extra status values and sample prefixes are resolved. Detailed evidence is in [the artifact reconciliation note](./v1.2.0-artifact-reconciliation.md).
 
----
+After those decisions:
+1. Reconcile the UWS and Manual first, preserving formulas, named ranges, and existing workbook behavior.
+2. Derive the Quick Guide from the agreed operational workbook and methodology.
+3. Run workbook regression checks for dropdowns, formulas, conditional formatting, the risk matrix, residual-risk mapping, and representative records.
+4. Re-run the independent-practitioner calibration against the reconciled artifacts.
+
+No canonical artifact has been changed by this synthesis.
 
 ## 5. What should not change on this evidence
 
