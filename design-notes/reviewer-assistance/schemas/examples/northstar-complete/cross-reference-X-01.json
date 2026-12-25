@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-01",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-04",
+    "label": "API Gateway"
+  },
+  "relationship": "supports_reference_pattern",
+  "to": {
+    "object_type": "resource",
+    "object_id": "R-01"
+  },
+  "basis": "F-01 §2-4; AWS serverless reference architecture. Component pattern is consistent with AWS guidance; configuration is not established.",
+  "source_ids": [
+    "F-01"
+  ],
+  "epistemic_status": "documented_pattern_match",
+  "interpretation": "Component pattern is consistent with AWS guidance; configuration is not established.",
+  "reviewer_action": "Confirm API type, route inventory, authorizers, validation, and logging."
+}
