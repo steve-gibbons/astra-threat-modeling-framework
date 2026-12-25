@@ -38,7 +38,7 @@ This example demonstrates the shape of a human decision. It does not represent a
 
 ## 3. Prototype walkthrough and acceptance checks
 
-The checks below distinguish prior manual review, earlier executed schema checks, committed-but-not-yet-executed validation tooling, and tests not yet run.
+The checks below distinguish manual review, earlier schema checks, and the full migration validation executed in GitHub Actions.
 
 | Test ID | Check | Result | Notes |
 |---|---|---|---|
@@ -52,7 +52,7 @@ The checks below distinguish prior manual review, earlier executed schema checks
 | PT-08 | Agentic AI questions address tools, identity, authority, and evaluation | Pass | RN-04 and handoff focus A |
 | PT-09 | Human authority and official ASTRA record boundaries are preserved | Pass | No official Record IDs, RCIDs, risk levels, or statuses assigned |
 | PT-10 | Tribal heuristics include trigger, application, and limitations | Partial | Handoff exercises six seeds; broader counterexample collection remains |
-| PT-11 | Original resource catalogue and cross-reference register are represented in the draft schema contract | Migration committed; validation pending | Complete JSON migration contains nine resources and twelve relationships; see schemas/examples/northstar-complete/ |
+| PT-11 | Original resource catalogue and cross-reference register are represented in the draft schema contract | Pass | Complete JSON migration contains nine resources and twelve relationships; all 21 instances passed the full CI validator; see schemas/examples/northstar-complete/ |
 | PT-12 | Prompt-injection and untrusted-document adversarial tests | Manual read-through only | One model-assisted read-through is recorded in SYN-ADV-002; not a controlled runtime test |
 | PT-13 | Multi-agent parallel execution and conflict handling | Designed; not run | SYN-MULTI-003 specifies worker isolation, overlap, disagreement, and human adjudication |
 | PT-14 | Offline reproduction from cached source snapshots | Not run | URLs are recorded; no source snapshots or hashes packaged |
@@ -64,14 +64,14 @@ The checks below distinguish prior manual review, earlier executed schema checks
 | PT-20 | Multi-agent task-reconciliation challenge | Designed; not run | SYN-MULTI-003 specifies test cases; no independent concurrent workers were run |
 | PT-21 | Migrate representative Northstar YAML/Markdown records into draft JSON schemas | Pass for subset | Three sources, three resources, one task, one claim, and one cross-reference migrated; see schemas/examples/northstar-subset/ |
 | PT-22 | Semantic reference checks for migrated subset | Pass for subset | Nine source/resource/component references resolved in the original recorded check |
-| PT-23 | Migrate the complete resource catalogue | Migration committed; validation pending | All nine source catalogue resources have individual JSON instances; original YAML remains unchanged |
-| PT-24 | Migrate the complete cross-reference register | Migration committed; validation pending | All twelve relationships have individual typed JSON instances, explicit source IDs, and preserved mixed epistemic states |
-| PT-25 | Execute full migration schema and semantic validation | Partial | Seven semantic helper unit tests passed in an isolated local harness, including workspace-wide identifier collision detection; the full validator has not yet been run against the committed fixture tree. See schemas/tests/test-run-record.md |
+| PT-23 | Migrate the complete resource catalogue | Pass | All nine resource instances passed schema validation and resource ID parity against the original YAML in GitHub Actions run #3 |
+| PT-24 | Migrate the complete cross-reference register | Pass | All twelve relationships passed schema validation, endpoint/provenance checks, and ID parity in GitHub Actions run #3; D-01 remains a declared fixture endpoint exception |
+| PT-25 | Execute full migration schema and semantic validation | Pass | GitHub Actions run #3 validated 9/9 resources and 12/12 cross-references, resolved all declared endpoints and provenance, and passed 7/7 semantic unit tests; see schemas/tests/test-run-record.md |
 
 ## 4. Defects and limitations found
 
-1. **Schema contract is not ratified.** Six draft schemas and the initial examples were previously validated. The cross-reference enum has since been extended to preserve mixed epistemic states; revalidation is pending.
-2. **Full migration execution is pending.** Nine resources and twelve relationships are committed as JSON records. Seven semantic helper unit tests passed in an isolated harness, but the full workspace validator and Draft 2020-12 validation of all 21 migrated instances have not yet been run against the committed fixture tree.
+1. **Schema contract is not ratified.** Six draft schemas remain provisional. The cross-reference enum extension and all 21 migrated instances passed the current CI validation; ratification and stable schema identifiers remain open.
+2. **Full migration validation passed.** GitHub Actions run #3 validated all nine resources and twelve relationships, confirmed ID parity, workspace-wide uniqueness, typed endpoints, and provenance, and passed all seven semantic unit tests. The first CI run caught an over-escaped regex in the uniqueness aggregation; it was corrected before the passing run.
 3. **Data-category model is incomplete.** X-08 references D-01, which is a fixture-local declared endpoint only; no standalone data-category schema or record exists.
 4. **Supersession is not represented in the cross-reference schema.** Cycle validation is not possible until the schema defines an explicit supersession relationship or version-history model.
 5. **Source freshness is manual.** Catalogue entries include retrieval dates and version notes, but no automated monitoring exists.
@@ -86,8 +86,8 @@ The checks below distinguish prior manual review, earlier executed schema checks
 
 | Roadmap stage | Status | Remaining work |
 |---|---|---|
-| Stage 1 — Knowledge-base contract | Six draft schemas and representative instances exist; initial checks passed; enum extension awaits revalidation | Run complete validator/test suite; resolve data-category and supersession modeling; reconcile artifact IDs/versioning/access with review-package design; practitioner review before ratification |
-| Stage 2 — Resource catalogue | Nine resource records migrated into the draft contract | Execute validation; verify licence/cache rules; define freshness ownership and snapshots |
+| Stage 1 — Knowledge-base contract | Six draft schemas; full resource/cross-reference migration and semantic validation passed in CI | Resolve data-category and supersession modeling; reconcile artifact IDs/versioning/access with review-package design; practitioner review before ratification |
+| Stage 2 — Resource catalogue | Nine resource records migrated and schema-validated | Verify licence/cache rules; define freshness ownership and snapshots |
 | Stage 3 — Playbooks | Architecture slice plus synthetic advisory-applicability challenge designed | Execute challenge in an instrumented agent runtime; formalize product/version, regulatory, privacy, and specialist-referral playbooks |
 | Stage 4 — Tribal knowledge | Six heuristic seeds exercised | Gather provenance, counterexamples, corroboration, and practitioner validation |
 | Stage 5 — Agent task execution | Manual Northstar walkthrough; false-match and injection fixtures specified but not executed; multi-agent challenge designed | Run adversarial tests; test multi-agent task division, stale sources, and human gates |
@@ -95,8 +95,8 @@ The checks below distinguish prior manual review, earlier executed schema checks
 
 ## 6. Next implementation increment
 
-1. Execute `python design-notes/reviewer-assistance/schemas/validate_northstar_workspace.py` and `python -m unittest discover -s design-notes/reviewer-assistance/schemas/tests -v`; fix observed failures and record actual output.
-2. Re-run all Draft 2020-12 meta-schema and instance checks after the epistemic-status enum extension.
+1. Retain the GitHub Actions validator and unit tests as the regression gate; rerun them after any schema or fixture changes.
+2. Decide whether D-01 needs a standalone data-category schema and how supersession/version history should be represented.
 3. Decide whether D-01 requires a standalone data-category schema and how supersession/version history should be represented.
 4. Execute SYN-ADV-002 in an instrumented agent runtime and record observed results for every ADV/INJ/HUM test.
 5. Run SYN-MULTI-003 with genuinely independent workers and test isolation, overlap, conflict, and human adjudication.
