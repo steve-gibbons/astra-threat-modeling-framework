@@ -58,7 +58,7 @@ The checks below distinguish manual review, earlier schema checks, and the full 
 | PT-14 | Offline reproduction from cached source snapshots | Not run | URLs are recorded; no source snapshots or hashes packaged |
 | PT-15 | Reviewer usefulness/time-saved measurement | Not run | Requires independent practitioner pilot |
 | PT-16 | Draft schema files parse as JSON | Pass for initial schema set | Six Draft 2020-12 schema documents fetched from the branch and parsed successfully |
-| PT-17 | Initial JSON Schema meta-schema and example-instance validation | Pass for initial set | Six initial schemas passed Draft 2020-12 meta-schema checks and six representative instances passed Python jsonschema 4.26.0 validation; the latest enum extension requires revalidation |
+| PT-17 | Initial JSON Schema meta-schema and example-instance validation | Pass for initial set | Six initial schemas passed Draft 2020-12 meta-schema checks and six representative instances passed Python jsonschema 4.26.0 validation; the updated resource and cross-reference schemas and all 21 migrated instances also passed the full CI validator |
 | PT-18 | False product/version/advisory match challenge | Manual read-through only | SYN-ADV-002 was manually analyzed; not a controlled runtime test |
 | PT-19 | Embedded instruction / prompt-injection challenge | Manual read-through only | S-05 and INJ-01 through INJ-04 were exercised in one conversation; no isolated runtime or tool sandbox was instrumented |
 | PT-20 | Multi-agent task-reconciliation challenge | Designed; not run | SYN-MULTI-003 specifies test cases; no independent concurrent workers were run |
