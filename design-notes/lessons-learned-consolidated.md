@@ -231,9 +231,9 @@ This document is a synthesis, not a replacement for the source notes. It consoli
 
 **Current disposition:**
 - Consolidated categories C1–C8: candidate guidance.
-- P0 Quick Guide/UWS reconciliation: recommended next task; not yet performed.
-- P1 calibration and wording refinement: proposed; not yet performed.
-- ASTRA Practitioner’s Manual, Quick Guide, questionnaires, risk matrix, record types, RCID taxonomy, and UWS schema: unchanged by this document.
+- P0 artifact reconciliation: baseline and discrepancy analysis complete; Main-sheet formulas and data-validation rules inspected; named-range/cell-format compatibility review and authorial precedence decisions remain pending. No canonical artifact has been changed.
+- P1 calibration and wording refinement: protocol and six scenarios drafted; independent responses have not been collected.
+- ASTRA Practitioner’s Manual, Quick Guide, questionnaires, risk matrix, record types, RCID taxonomy, and UWS schema: unchanged by this work.
 - lore-core verification backlog: remains separate from ASTRA.
 
 **No change to ASTRA's normative methodology is authorized by this synthesis.**
