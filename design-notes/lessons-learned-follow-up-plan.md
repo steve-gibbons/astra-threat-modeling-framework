@@ -28,7 +28,7 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 | Compare status values | Complete | Manual and Quick Guide list six; UWS reference table lists eight, adding Not Started and Blocked. |
 | Compare scoring and remediation fields | Complete | Quick Guide is materially stale for risk scale, Difficulty, Mitigation Effectiveness, Treatment, and Residual Risk. |
 | Compare sample record prefixes | Complete | UWS visible sample includes AR- and I- prefixes not explained by the Manual's record-type list. |
-| Inspect formulas, data validation, named ranges, and cell formats | Pending | Visible reference-table values and sample rows inspected; workbook mechanics not yet exhaustively examined. |
+| Inspect Main worksheet formulas and data validation | Complete | Four validations cover Cost, Timeline/Due Date, Source, and Accountable Owner. Inherent Risk and Residual Risk formulas depend on RiskTable and ResidualRiskTable. |\n| Inspect named ranges, full cell-format semantics, and cross-application compatibility | Pending | Main worksheet formulas and validation rules inspected; remaining workbook mechanics need a deeper pass. |
 | Resolve artifact precedence and extra-state semantics | Pending authorial decision | Repository guidance does not say which artifact governs conflicts. Determine whether the Manual's current definitions govern UWS options and whether Not Started/Blocked and AR-/I- are intentional. |
 | Reconcile UWS and Manual | Blocked pending decision and mechanics review | Do not alter canonical options or sample data until semantics are settled. |
 | Rewrite Quick Guide | Blocked pending UWS/Manual reconciliation | Derive from the agreed operational workbook and methodology, not from the stale guide. |
