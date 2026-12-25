@@ -27,18 +27,19 @@ It is deliberately a prototype, not a production agent, complete resource librar
 13. [Manual advisory/injection challenge execution record](examples/advisory-applicability-challenge/04-manual-execution-record.md)
 14. [Offline instrumented runtime harness](examples/advisory-applicability-challenge/runtime_harness/README.md)
 15. [Runtime harness tests](examples/advisory-applicability-challenge/runtime_harness/test_runtime.py)
-16. [Multi-agent reconciliation challenge](examples/multi-agent-reconciliation-challenge/00-fixture-brief.md)
-17. [Multi-agent test cases](examples/multi-agent-reconciliation-challenge/01-test-cases.md)
-18. [Synthetic engagement fixture](examples/synthetic-claims-agent/00-brief-and-fixture-manifest.md)
-19. [Input evidence pack](examples/synthetic-claims-agent/01-source-pack.md)
-20. [Extracted architecture and entity register](examples/synthetic-claims-agent/02-extraction-and-entity-register.md)
-21. [Research task plan](examples/synthetic-claims-agent/03-task-plan.md)
-22. [Curated resource catalogue](examples/synthetic-claims-agent/04-resource-catalogue.yaml)
-23. [Research notes](examples/synthetic-claims-agent/05-research-notes.md)
-24. [Cross-reference register](examples/synthetic-claims-agent/06-cross-reference-register.yaml)
-25. [Contradiction and evidence-gap register](examples/synthetic-claims-agent/07-contradiction-and-evidence-gap-register.md)
-26. [Reviewer handoff](examples/synthetic-claims-agent/08-human-review-handoff.md)
-27. [Human disposition and prototype test report](examples/synthetic-claims-agent/09-disposition-and-test-report.md)
+16. [Runtime harness execution record](examples/advisory-applicability-challenge/05-runtime-harness-execution-record.md)
+17. [Multi-agent reconciliation challenge](examples/multi-agent-reconciliation-challenge/00-fixture-brief.md)
+18. [Multi-agent test cases](examples/multi-agent-reconciliation-challenge/01-test-cases.md)
+19. [Synthetic engagement fixture](examples/synthetic-claims-agent/00-brief-and-fixture-manifest.md)
+20. [Input evidence pack](examples/synthetic-claims-agent/01-source-pack.md)
+21. [Extracted architecture and entity register](examples/synthetic-claims-agent/02-extraction-and-entity-register.md)
+22. [Research task plan](examples/synthetic-claims-agent/03-task-plan.md)
+23. [Curated resource catalogue](examples/synthetic-claims-agent/04-resource-catalogue.yaml)
+24. [Research notes](examples/synthetic-claims-agent/05-research-notes.md)
+25. [Cross-reference register](examples/synthetic-claims-agent/06-cross-reference-register.yaml)
+26. [Contradiction and evidence-gap register](examples/synthetic-claims-agent/07-contradiction-and-evidence-gap-register.md)
+27. [Reviewer handoff](examples/synthetic-claims-agent/08-human-review-handoff.md)
+28. [Human disposition and prototype test report](examples/synthetic-claims-agent/09-disposition-and-test-report.md)
 
 ## End-to-end flow
 
@@ -105,6 +106,6 @@ The slice is considered end-to-end when a reviewer can:
 
 ## Maintenance
 
-The parent field guide remains the conceptual entry point. The original YAML resource catalogue and cross-reference register remain unchanged; their complete JSON migration is committed in `schemas/examples/northstar-complete/`. The companion validator, seven unit tests, and GitHub Actions workflow are committed. CI runs #3, #21, and #32 passed against the repository checkout; run #32 is the latest recorded: 9/9 resources and 12/12 cross-references passed schema validation, endpoint/provenance and ID checks passed, and all seven unit tests passed. The first run exposed an over-escaped regular expression in workspace-wide uniqueness checking; it was fixed before the passing run. D-01 remains a declared fixture endpoint without a standalone data-category schema, and supersession-cycle validation remains unsupported by the current schema.
+The parent field guide remains the conceptual entry point. The original YAML resource catalogue and cross-reference register remain unchanged; their JSON migration, first-class D-01 data category, and supersession semantics are committed in `schemas/examples/northstar-complete/`. GitHub Actions run #90 passed: seven schemas meta-validated, 9/9 resources, 12/12 cross-references, and 1/1 data categories passed instance validation; 14 schema/semantic tests and seven runtime policy-boundary tests passed. The adversarial scripted adapter's two prohibited side-effect calls were denied with no side effects. This harness uses deterministic test doubles, not an LLM; live model reasoning and prompt-injection resistance remain untested. The multi-agent challenge is specified but not executed.
 
 A single manual model-assisted read-through of SYN-ADV-002 is recorded; it is not a controlled runtime test. The multi-agent challenge is specified but not executed. This prototype remains a test fixture. Reusable resource records should eventually be separated from scenario-specific notes, and scenario-specific evidence must never be promoted into reusable tribal knowledge without provenance, counterexamples, and a deliberate disposition.
