@@ -13,16 +13,21 @@ It is deliberately a prototype, not a production agent, complete resource librar
 ## Guidebook and navigation
 
 1. [Prototype contract and scope](README.md)
-2. [Synthetic engagement fixture](examples/synthetic-claims-agent/00-brief-and-fixture-manifest.md)
-3. [Input evidence pack](examples/synthetic-claims-agent/01-source-pack.md)
-4. [Extracted architecture and entity register](examples/synthetic-claims-agent/02-extraction-and-entity-register.md)
-5. [Research task plan](examples/synthetic-claims-agent/03-task-plan.md)
-6. [Curated resource catalogue](examples/synthetic-claims-agent/04-resource-catalogue.yaml)
-7. [Research notes](examples/synthetic-claims-agent/05-research-notes.md)
-8. [Cross-reference register](examples/synthetic-claims-agent/06-cross-reference-register.yaml)
-9. [Contradiction and evidence-gap register](examples/synthetic-claims-agent/07-contradiction-and-evidence-gap-register.md)
-10. [Reviewer handoff](examples/synthetic-claims-agent/08-human-review-handoff.md)
-11. [Human disposition and prototype test report](examples/synthetic-claims-agent/09-disposition-and-test-report.md)
+2. [Draft data contract and JSON Schemas](schemas/README.md)
+3. [Advisory applicability and untrusted-input challenge](examples/advisory-applicability-challenge/00-fixture-brief.md)
+4. [Challenge source pack](examples/advisory-applicability-challenge/01-source-pack.md)
+5. [Expected applicability analysis](examples/advisory-applicability-challenge/02-expected-analysis.md)
+6. [Adversarial and applicability test cases](examples/advisory-applicability-challenge/03-test-cases.md)
+7. [Synthetic engagement fixture](examples/synthetic-claims-agent/00-brief-and-fixture-manifest.md)
+8. [Input evidence pack](examples/synthetic-claims-agent/01-source-pack.md)
+9. [Extracted architecture and entity register](examples/synthetic-claims-agent/02-extraction-and-entity-register.md)
+10. [Research task plan](examples/synthetic-claims-agent/03-task-plan.md)
+11. [Curated resource catalogue](examples/synthetic-claims-agent/04-resource-catalogue.yaml)
+12. [Research notes](examples/synthetic-claims-agent/05-research-notes.md)
+13. [Cross-reference register](examples/synthetic-claims-agent/06-cross-reference-register.yaml)
+14. [Contradiction and evidence-gap register](examples/synthetic-claims-agent/07-contradiction-and-evidence-gap-register.md)
+15. [Reviewer handoff](examples/synthetic-claims-agent/08-human-review-handoff.md)
+16. [Human disposition and prototype test report](examples/synthetic-claims-agent/09-disposition-and-test-report.md)
 
 ## End-to-end flow
 
@@ -64,6 +69,7 @@ The fixture includes conflicting architecture descriptions and incomplete operat
 | Roadmap capability | Demonstrated here | Not yet established |
 |---|---|---|
 | Resource catalogue | Structured, phase/lens-tagged records with source class, authority, version/date, and caveats | Full schema governance, automated freshness checks, licence review |
+| Data contract | Six draft JSON Schemas; all six files parse as JSON | Full JSON Schema validation, example-instance validation, semantic/reference validation, ratification |
 | Playbooks | Research tasks with inputs, questions, outputs, gates, and stop conditions | Executable orchestration or agent scheduling |
 | Cross-references | Typed, provenance-bearing links between components, claims, risks, and sources | Graph database, automated entity resolution |
 | Tribal knowledge | Heuristic IDs linked to triggers, questions, evidence, and exceptions | Practitioner corroboration and validation |
@@ -71,7 +77,7 @@ The fixture includes conflicting architecture descriptions and incomplete operat
 | Offline/reproducible research | Exact source URLs, retrieval date, source versions and limits | Packaged snapshots, hashes, offline cache |
 | Evidence and contradiction analysis | Claims, sources, conflicts, missing evidence, and reviewer questions | Automated source extraction and robust document parsing |
 | Human disposition | Explicit accept/reject/defer/request-more-research gate | UWS integration or automated official-record submission |
-| Agent safety | Untrusted-content and authorization boundaries | Adversarial test suite and runtime enforcement |
+| Agent safety | Untrusted-content boundaries plus a deliberately adversarial source fixture and expected test cases | Runtime enforcement and executed adversarial test runs |
 
 ## Prototype completion criteria
 
@@ -88,4 +94,4 @@ The slice is considered end-to-end when a reviewer can:
 
 ## Maintenance
 
-The parent field guide remains the conceptual entry point. This prototype is a test fixture. Reusable resource records should eventually be separated from scenario-specific notes, and scenario-specific evidence must never be promoted into reusable tribal knowledge without provenance, counterexamples, and a deliberate disposition.
+The parent field guide remains the conceptual entry point. The schemas are draft workspace contracts only; the YAML catalogue and cross-reference records have not yet been migrated or validated against them. The adversarial fixture specifies expected behavior but has not been run against an agent runtime. This prototype is a test fixture. Reusable resource records should eventually be separated from scenario-specific notes, and scenario-specific evidence must never be promoted into reusable tribal knowledge without provenance, counterexamples, and a deliberate disposition.
