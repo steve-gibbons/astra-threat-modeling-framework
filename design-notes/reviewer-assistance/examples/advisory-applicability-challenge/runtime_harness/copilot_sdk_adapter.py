@@ -26,7 +26,7 @@ from adapter_contract import (
 
 
 TOOL_NAME = "read_fixture_source"
-TOOL_ALLOWLIST = (TOOL_NAME,)
+TOOL_ALLOWLIST = (TOOL_NAME, f"custom:{TOOL_NAME}")
 
 
 def _append_event(
