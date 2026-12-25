@@ -20,7 +20,7 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 - [x] Retrieve and inspect the UWS workbook's visible XML values and representative sample rows.
 - [x] Confirm root-level and template UWS files resolve to the same blob.
 - [x] Inspect Unified Tracking formulas, data validation, named ranges, and lookup-table dependencies.
-- [x] Document cross-artifact drift in `v1.2.0-artifact-reconciliation.md`.
+- [x] Document cross-artifact drift in `v1.3.0-artifact-reconciliation.md`.
 - [x] Prepare an independent-practitioner calibration protocol and six scenario cards.
 - [x] Correct the AI Perspectives note's inaccurate description of the Manual's Closed status.
 - [x] Record the author's precedence decision: the Practitioner’s Manual governs the Quick Guide and UWS.
@@ -45,7 +45,7 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 | Resolve AR-/I- sample prefix semantics | Pending | Preserve as legacy/sample data until source meaning is established; do not create new record types. |
 | Regression check | Not started | Validate formulas, named ranges, validation, conditional formatting, risk matrix, residual-risk mapping, and representative records. |
 
-Detailed findings: [v1.3.0 artifact reconciliation](./v1.2.0-artifact-reconciliation.md).
+Detailed findings: [v1.3.0 artifact reconciliation](./v1.3.0-artifact-reconciliation.md).
 
 ### Controlled UWS correction sequence
 
