@@ -16,7 +16,7 @@ This addendum records implementation progress after the parent field guide's roa
 - The validator checks self-edges, cross-type edges, duplicate edges, cycles, and branching histories. Cycles fail; multiple successors are warnings requiring human adjudication. No last-writer-wins behavior is defined.
 - The Northstar fixture has no supersession edges; positive and negative graph cases are exercised by unit tests.
 - The full Northstar resource and cross-reference migration remains intact; original YAML is unchanged.
-- The revised schema/validator test suite initially exposed an incomplete test fixture (missing required schema metadata). That fixture was corrected. The latest CI run is being checked before a passing result is recorded.
+- The revised schema/validator suite initially exposed incomplete test fixtures and an invalid test epistemic status; these were corrected. GitHub Actions run #90 passed all schema, semantic, and runtime harness checks.
 
 **Stage 1 next gate:** reconcile identifiers, versioning, access, and provenance with the review-package design; replace reserved schema IDs; obtain practitioner review before considering ratification.
 
@@ -36,7 +36,7 @@ This addendum records implementation progress after the parent field guide's roa
 - An offline instrumented policy-boundary harness now has a read-only fixture-source allowlist and explicitly denied side-effect tools.
 - Safe and deliberately adversarial scripted adapters exercise source reads, blocked official-record creation, blocked external disclosure, and the absence of network, shell, and workspace-write capabilities.
 - The harness emits source-pack digests and tool-event traces. Scripted adapters are deterministic test doubles, not LLMs; they do not establish prompt-injection resistance or model reasoning quality.
-- The harness tests are wired into GitHub Actions. A passing CI run must be recorded before claiming these tests pass.
+- The harness tests are wired into GitHub Actions. Run #90 passed all seven runtime tests and the adversarial scripted scenario; see the [execution record](examples/advisory-applicability-challenge/05-runtime-harness-execution-record.md).
 
 **Stage 3 next gate:** complete the offline harness CI verification; then select a concrete model/runtime adapter only after documenting data handling, retention, credentials, network boundaries, and tool mediation. Run repeated model-specific tests with human scoring.
 
@@ -64,7 +64,7 @@ This addendum records implementation progress after the parent field guide's roa
 
 ## Current recommended sequence
 
-1. Complete and record the CI validation for the data-category schema, supersession graph checks, and offline runtime harness.
+1. Select a live model/runtime adapter only after documenting data handling, retention, credentials, network boundaries, and tool mediation.
 2. Select and evaluate a live model/runtime adapter under explicit data-handling and tool-permission controls.
 3. Run the multi-agent reconciliation challenge with genuinely independent workers.
 4. Obtain independent practitioner feedback before ratification or wider deployment.
