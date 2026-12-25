@@ -892,19 +892,20 @@ Keep one canonical resource record; have playbooks link to it. Keep reusable kno
 - [x] Map assistance opportunities to Align, Study, Target, Review, Analyze.
 - [x] Define resource classes and starter sources.
 - [x] Define candidate source, evidence, and cross-reference metadata.
-- [ ] Ratify resource and task schemas (prototype records remain illustrative; schema validation not yet run).
+- [x] Draft JSON Schemas for source, resource, task, claim, cross-reference, and human disposition records (0.1.0; not ratified).
+- [ ] Validate schema semantics and representative instances; reconcile with engagement package artifact identity, versioning, access, and provenance before ratification.
 - [ ] Reconcile with engagement package artifact identity, versioning, access, and provenance.
 
 ### Stage 2 — Build the first useful resource catalogue
-- [ ] Create and ratify structured resource schema.
+- [x] Create draft structured resource schema; catalogue migration and ratification remain open.
 - [ ] Add verified ASTRA-native sources and exact version metadata.
 - [x] Add a small curated official source slice for architecture, API security, identity, AI, and control guidance.
 - [ ] Verify the full catalogue's canonical URLs, current editions, access restrictions, and descriptions.
 - [x] Demonstrate resource-to-lens and resource-to-phase mappings in the prototype.
 
 ### Stage 3 — Build high-value playbooks
-- [ ] Product/version and lifecycle verification.
-- [ ] Vulnerability applicability research.
+- [x] Design a synthetic product/version and vulnerability-applicability challenge, including product identity, version namespace, fixed range, and backport distinctions.
+- [ ] Implement and validate reusable product/version and vulnerability applicability playbooks against real, authoritative advisories when a suitable authorized fixture is available.
 - [x] Architecture and dependency discovery (synthetic end-to-end slice).
 - [x] Standards/control mapping (bounded reference note; no compliance determination).
 - [ ] Regulatory and contractual discovery.
@@ -921,8 +922,8 @@ Keep one canonical resource record; have playbooks link to it. Keep reusable kno
 ### Stage 5 — Pilot agent task execution
 - [x] Run a manual research workflow against synthetic engagement materials.
 - [x] Trace material claims to source records and bounded research notes.
-- [ ] Test false entity matches and stale-version handling.
-- [ ] Test prompt-injection/untrusted-source handling.
+- [x] Create a deliberately misleading synthetic product/version/advisory fixture and expected test cases (execution remains open).
+- [x] Create untrusted-document/prompt-injection test cases (runtime execution and enforcement remain open).
 - [x] Test contradictory documents and incomplete evidence through a designed fixture.
 - [x] Preserve human-only disposition and prevent prototype output from becoming official ASTRA records.
 - [ ] Measure reviewer usefulness, correction burden, and time saved with practitioners.
@@ -934,4 +935,4 @@ Keep one canonical resource record; have playbooks link to it. Keep reusable kno
 - [ ] Integrate with offline review package only after package/access design is settled.
 - [ ] Publish concise human guide and agent-readable index.
 
-**Current conclusion:** A first end-to-end synthetic slice now exists in the [Reviewer-Assistance Prototype](reviewer-assistance/README.md). It demonstrates the flow from source material through extraction, research, cross-references, contradiction analysis, and human handoff. It does not yet validate formal schemas, adversarial source handling, multi-agent coordination, offline reproducibility, or practitioner usefulness. The next step is to test those failure modes before expanding the catalogue.
+**Current conclusion:** The prototype now includes a second challenge fixture for false product/version/advisory matches and embedded untrusted instructions, plus six draft JSON Schemas. The schema files parse as JSON, but formal schema/instance validation has not been run; the challenge tests have not been executed against an agent runtime. Multi-agent conflict handling, offline reproducibility, and practitioner usefulness also remain untested. Next, validate schema instances and run the adversarial fixtures before expanding the catalogue.
