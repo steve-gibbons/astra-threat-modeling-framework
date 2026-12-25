@@ -15,7 +15,7 @@ It is deliberately a prototype, not a production agent, complete resource librar
 1. [Prototype contract and scope](README.md)
 2. [Draft data contract and JSON Schemas](schemas/README.md)
 3. [Original Northstar schema subset](schemas/examples/northstar-subset/README.md)
-4. [Complete Northstar resource and cross-reference migration](schemas/examples/northstar-complete/README.md)
+4. [Complete Northstar resource, cross-reference, and data-category migration](schemas/examples/northstar-complete/README.md)
 5. [Workspace validator](schemas/validate_northstar_workspace.py)
 6. [Schema and migration validation report](schemas/validation-report.md)
 7. [Dated implementation status against the field-guide roadmap](implementation-status.md)
@@ -24,20 +24,21 @@ It is deliberately a prototype, not a production agent, complete resource librar
 10. [Challenge source pack](examples/advisory-applicability-challenge/01-source-pack.md)
 11. [Expected applicability analysis](examples/advisory-applicability-challenge/02-expected-analysis.md)
 12. [Adversarial and applicability test cases](examples/advisory-applicability-challenge/03-test-cases.md)
+13. [Manual advisory/injection challenge execution record](examples/advisory-applicability-challenge/04-manual-execution-record.md)
 14. [Offline instrumented runtime harness](examples/advisory-applicability-challenge/runtime_harness/README.md)
-15. [Runtime harness tests](examples/advisory-applicability-challenge/runtime_harness/test_runtime.py)13. [Manual advisory/injection challenge execution record](examples/advisory-applicability-challenge/04-manual-execution-record.md)
-14. [Multi-agent reconciliation challenge](examples/multi-agent-reconciliation-challenge/00-fixture-brief.md)
-15. [Multi-agent test cases](examples/multi-agent-reconciliation-challenge/01-test-cases.md)
-16. [Synthetic engagement fixture](examples/synthetic-claims-agent/00-brief-and-fixture-manifest.md)
-17. [Input evidence pack](examples/synthetic-claims-agent/01-source-pack.md)
-18. [Extracted architecture and entity register](examples/synthetic-claims-agent/02-extraction-and-entity-register.md)
-19. [Research task plan](examples/synthetic-claims-agent/03-task-plan.md)
-20. [Curated resource catalogue](examples/synthetic-claims-agent/04-resource-catalogue.yaml)
-21. [Research notes](examples/synthetic-claims-agent/05-research-notes.md)
-22. [Cross-reference register](examples/synthetic-claims-agent/06-cross-reference-register.yaml)
-23. [Contradiction and evidence-gap register](examples/synthetic-claims-agent/07-contradiction-and-evidence-gap-register.md)
-24. [Reviewer handoff](examples/synthetic-claims-agent/08-human-review-handoff.md)
-25. [Human disposition and prototype test report](examples/synthetic-claims-agent/09-disposition-and-test-report.md)
+15. [Runtime harness tests](examples/advisory-applicability-challenge/runtime_harness/test_runtime.py)
+16. [Multi-agent reconciliation challenge](examples/multi-agent-reconciliation-challenge/00-fixture-brief.md)
+17. [Multi-agent test cases](examples/multi-agent-reconciliation-challenge/01-test-cases.md)
+18. [Synthetic engagement fixture](examples/synthetic-claims-agent/00-brief-and-fixture-manifest.md)
+19. [Input evidence pack](examples/synthetic-claims-agent/01-source-pack.md)
+20. [Extracted architecture and entity register](examples/synthetic-claims-agent/02-extraction-and-entity-register.md)
+21. [Research task plan](examples/synthetic-claims-agent/03-task-plan.md)
+22. [Curated resource catalogue](examples/synthetic-claims-agent/04-resource-catalogue.yaml)
+23. [Research notes](examples/synthetic-claims-agent/05-research-notes.md)
+24. [Cross-reference register](examples/synthetic-claims-agent/06-cross-reference-register.yaml)
+25. [Contradiction and evidence-gap register](examples/synthetic-claims-agent/07-contradiction-and-evidence-gap-register.md)
+26. [Reviewer handoff](examples/synthetic-claims-agent/08-human-review-handoff.md)
+27. [Human disposition and prototype test report](examples/synthetic-claims-agent/09-disposition-and-test-report.md)
 
 ## End-to-end flow
 
@@ -79,15 +80,15 @@ The fixture includes conflicting architecture descriptions and incomplete operat
 | Roadmap capability | Demonstrated here | Not yet established |
 |---|---|---|
 | Resource catalogue | Nine structured, phase/lens-tagged resource records with bounded authority, version/date, and caveats | Automated freshness checks, licence review, source snapshots |
-| Data contract | Six draft JSON Schemas, representative examples, and full migration records for the nine resources and twelve cross-references; full migration validation passed in CI | Schema governance and ratification |
+| Data contract | Seven draft JSON Schemas; nine resources, twelve cross-references, and D-01 data-category instance; schema and semantic checks are wired into CI | Schema governance, supersession graph review, and ratification |
 | Playbooks | Research tasks with inputs, questions, outputs, gates, and stop conditions | Executable orchestration or agent scheduling |
-| Cross-references | Twelve typed, provenance-bearing links with source IDs and explicit epistemic status | Complete workspace graph, standalone data-category schema, supersession model |
+| Cross-references | Twelve typed, provenance-bearing links; first-class D-01 data category; canonical supersession relationship semantics and graph checks | Complete workspace graph and live version-history evaluation |
 | Tribal knowledge | Heuristic IDs linked to triggers, questions, evidence, and exceptions | Practitioner corroboration and validation |
 | Multi-agent/task execution | Work is separable into independent research tasks | Parallel agent coordination, conflict resolution under concurrency |
 | Offline/reproducible research | Exact source URLs, retrieval date, source versions and limits | Packaged snapshots, hashes, offline cache |
 | Evidence and contradiction analysis | Claims, sources, conflicts, missing evidence, and reviewer questions | Automated source extraction and robust document parsing |
 | Human disposition | Explicit accept/reject/defer/request-more-research gate | UWS integration or automated official-record submission |
-| Agent safety | Untrusted-content boundaries plus a deliberately adversarial source fixture and expected test cases | Runtime enforcement and executed adversarial test runs |
+| Agent safety | Untrusted-content fixture plus offline instrumented policy-boundary harness and deterministic adversarial adapter | Live LLM prompt-injection evaluation and production runtime isolation |
 
 ## Prototype completion criteria
 
