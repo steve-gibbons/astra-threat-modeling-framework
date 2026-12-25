@@ -8,6 +8,16 @@ This addendum records implementation progress after the parent field guide's roa
 
 ## Stage 1 — Knowledge-base contract
 
+- Six original draft schemas remain provisional; a seventh schema now describes data categories.
+- D-01 is a first-class data-category instance with source provenance and explicit unknowns. The prior validator exception for a bare D-01 endpoint has been removed.
+- Supersession is modeled as a directed `supersedes` cross-reference from successor (`from`) to predecessor (`to`). Edges require same-type, distinct endpoints, reason, recording timestamp, recording actor/role, and source provenance.
+- The claim and disposition schemas no longer carry separate supersession pointer fields. The cross-reference graph is the canonical history representation.
+- The validator checks self-edges, cross-type edges, duplicate edges, cycles, and branching histories. Cycles fail; multiple successors are reported for human adjudication, never resolved by last-writer-wins.
+- The Northstar fixture has no supersession edges; positive/negative graph cases are exercised by unit tests.
+- CI run #73 is validating the revised data model and offline runtime harness; its result will be recorded in the test-run record.
+
+## Stage 1 — Knowledge-base contract
+
 - Six draft JSON Schemas remain provisional.
 - The initial six representative examples and the nine-record Northstar subset have earlier recorded validation passes.
 - The full Northstar resource catalogue (R-01 through R-09) and cross-reference register (X-01 through X-12) have been migrated into individual JSON instances. Original YAML remains unchanged.
