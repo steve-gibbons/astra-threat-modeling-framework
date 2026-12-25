@@ -60,7 +60,7 @@ This repository provides a complete toolkit for ASTRA-based evaluations, includi
 - `Client-Facing Guide` – Introductory handout to align expectations and explain process  
 - [Emerging technology architecture profiles](./design-notes/emerging-technology-architecture-profiles.md) – Optional cross-technology discovery guidance  
 - [AI architecture domain assessment](./design-notes/ai-architecture-domain-assessment.md) – Research assessment, not ratified methodology  
-- [CVE/CWE trends and vulnerability lifetime research](./design-notes/cve-cwe-trend-review.md) – Research plan, not a completed empirical study
+- [CVE/CWE trends and vulnerability lifetime research](./design-notes/cve-cwe-trend-review.md) – Research plan, not a completed empirical study  \n- [Reviewer competency and analytical lens matrix](./design-notes/reviewer-competency-and-analytical-lens-matrix.md) – Provisional reviewer capability and lens guidance  \n- [Reviewer-assistance field guide](./design-notes/agent-assisted-reviewer-field-guide.md) – Provisional human-led, agent-assisted research playbook  \n- [Reviewer-assistance end-to-end prototype](./design-notes/reviewer-assistance/README.md) – Synthetic example from source evidence through research and human handoff
 
 ---
 
