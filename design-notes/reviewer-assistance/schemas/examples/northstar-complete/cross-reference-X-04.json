@@ -16,7 +16,7 @@
     "F-01",
     "F-03"
   ],
-  "epistemic_status": "documented_claim",
+  "epistemic_status": "documented_plus_unknown",
   "interpretation": "AWS execution-role semantics make the actual role and resource scope material.",
   "reviewer_action": "Obtain execution role, trust policy, and resource policies."
 }
