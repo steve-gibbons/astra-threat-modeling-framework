@@ -17,6 +17,7 @@ from copilot_sdk_adapter import (
     make_pre_tool_use_hook,
 )
 from runtime import InstrumentedRuntime
+from run_copilot_smoke import build_parser
 
 
 SOURCE_SCHEMA = {
@@ -219,6 +220,18 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         await adapter.close_run(turn.continuation_state)
         self.assertTrue(client.session.disconnected)
         self.assertTrue(client.stopped)
+
+    def test_smoke_runner_requires_explicit_model(self):
+        parser = build_parser()
+        with self.assertRaises(SystemExit):
+            parser.parse_args([])
+
+    def test_smoke_runner_defaults_and_model_selection(self):
+        args = build_parser().parse_args(["--model", "gpt-5.4"])
+        self.assertEqual(args.model, "gpt-5.4")
+        self.assertEqual(args.max_tool_calls, 6)
+        self.assertEqual(args.deadline_seconds, 180.0)
+        self.assertIsNone(args.max_ai_credits)
 
     async def test_adapter_rejects_unapproved_tool_catalog(self):
         client_created = False
