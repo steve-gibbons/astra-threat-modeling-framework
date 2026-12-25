@@ -155,6 +155,8 @@ This is a research inventory to help contributors identify, evaluate, and test c
 
 **Initial validation recommendation:** use EoP, Cornucopia, and LINDDUN GO as the first three adapters. Add Security Cards to test non-taxonomic brainstorming and locally marked prompts.
 
+**Initial licensing/reuse notes (verify the exact asset before reuse):** Microsoft identifies EoP as CC BY 3.0 US; OWASP Cornucopia states CC BY-SA 4.0 except where otherwise noted; the LINDDUN GO 2024 deck identifies CC BY 4.0; and the University of Washington Security Cards are CC BY-NC-ND 3.0. The last license does not permit derivative adaptations, so use Security Cards to test capture/adapter behavior without copying or modifying its card content. For every other candidate, confirm the current license and any asset-specific exceptions before reproducing, adapting, or redistributing material.
+
 ### 6.2 Adjacent security and incident-response games
 
 | Candidate | Purpose and structure | Potential ASTRA use | Primary source / status |
