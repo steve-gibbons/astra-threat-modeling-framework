@@ -64,14 +64,14 @@ The checks below distinguish manual review, earlier schema checks, and the full 
 | PT-20 | Multi-agent task-reconciliation challenge | Designed; not run | SYN-MULTI-003 specifies test cases; no independent concurrent workers were run |
 | PT-21 | Migrate representative Northstar YAML/Markdown records into draft JSON schemas | Pass for subset | Three sources, three resources, one task, one claim, and one cross-reference migrated; see schemas/examples/northstar-subset/ |
 | PT-22 | Semantic reference checks for migrated subset | Pass for subset | Nine source/resource/component references resolved in the original recorded check |
-| PT-23 | Migrate the complete resource catalogue | Pass | All nine resource instances passed schema validation and resource ID parity against the original YAML in GitHub Actions run #3 |
-| PT-24 | Migrate the complete cross-reference register | Pass | All twelve relationships passed schema validation, endpoint/provenance checks, and ID parity in GitHub Actions run #3; D-01 remains a declared fixture endpoint exception |
-| PT-25 | Execute full migration schema and semantic validation | Pass | GitHub Actions run #3 validated 9/9 resources and 12/12 cross-references, resolved all declared endpoints and provenance, and passed 7/7 semantic unit tests; see schemas/tests/test-run-record.md |
+| PT-23 | Migrate the complete resource catalogue | Pass | All nine resource instances passed schema validation and resource ID parity against the original YAML in GitHub Actions run #21 (latest; run #3 also passed) |
+| PT-24 | Migrate the complete cross-reference register | Pass | All twelve relationships passed schema validation, endpoint/provenance checks, and ID parity in GitHub Actions run #21 (latest; run #3 also passed); D-01 remains a declared fixture endpoint exception |
+| PT-25 | Execute full migration schema and semantic validation | Pass | GitHub Actions run #21 (latest; run #3 also passed) validated 9/9 resources and 12/12 cross-references, resolved all declared endpoints and provenance, and passed 7/7 semantic unit tests; see schemas/tests/test-run-record.md |
 
 ## 4. Defects and limitations found
 
 1. **Schema contract is not ratified.** Six draft schemas remain provisional. The cross-reference enum extension and all 21 migrated instances passed the current CI validation; ratification and stable schema identifiers remain open.
-2. **Full migration validation passed.** GitHub Actions run #3 validated all nine resources and twelve relationships, confirmed ID parity, workspace-wide uniqueness, typed endpoints, and provenance, and passed all seven semantic unit tests. The first CI run caught an over-escaped regex in the uniqueness aggregation; it was corrected before the passing run.
+2. **Full migration validation passed.** GitHub Actions run #21 (latest; run #3 also passed) validated all nine resources and twelve relationships, confirmed ID parity, workspace-wide uniqueness, typed endpoints, and provenance, and passed all seven semantic unit tests. The first CI run caught an over-escaped regex in the uniqueness aggregation; it was corrected before the passing run.
 3. **Data-category model is incomplete.** X-08 references D-01, which is a fixture-local declared endpoint only; no standalone data-category schema or record exists.
 4. **Supersession is not represented in the cross-reference schema.** Cycle validation is not possible until the schema defines an explicit supersession relationship or version-history model.
 5. **Source freshness is manual.** Catalogue entries include retrieval dates and version notes, but no automated monitoring exists.
