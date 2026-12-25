@@ -165,7 +165,7 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_pre_tool_hook_allows_only_explicit_custom_tool(self):
         events = []
-        hook = make_pre_tool_use_hook(events, ("read_fixture_source",))
+        hook = make_pre_tool_use_hook(events, ("read_fixture_source", "custom:read_fixture_source"))
         allowed = await hook({"toolName": "read_fixture_source"}, {})
         allowed_prefixed = await hook({"toolName": "custom:read_fixture_source"}, {})
         denied = await hook({"toolName": "shell"}, {})
