@@ -1022,4 +1022,4 @@ Teams are encouraged to document **why their diagram is sufficient** using these
 For updates, tools, or additional guidance, visit the ASTRA project homepage:  
 [https://github.com/steve-gibbons/astra-threat-modeling-framework](https://github.com/steve-gibbons/astra-threat-modeling-framework)
 
-# End of ASTRA v1.2.0 Practitioner’s Manual
+# End of ASTRA v1.3.0 Practitioner’s Manual
