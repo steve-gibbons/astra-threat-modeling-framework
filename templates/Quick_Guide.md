@@ -39,13 +39,13 @@ Use only the Manual's defined record types and prefixes:
 | `TD-xxx` | Administrative To-Do |
 | `FU-xxx` | Follow-up Question |
 
-The Manual contains an internal RCID requirement conflict: Section 6.2 says every record must receive exactly one RCID, while Section 7.1 says an RCID is optional for Critical Action Items unless they escalate into Risk Findings. The Manual governs, but these two instructions cannot both be applied to every Critical Action Item. Until the Manual is clarified, apply an RCID to Risk Findings, retain the record's type, and flag any decision about RCID treatment for Critical Action Items rather than silently choosing a new rule. Unresolved Critical Action Items are escalated to Risk Findings under the Manual's escalation guidance.
+Every record must receive exactly one RCID. Critical Action Items use the best-fit impact domain when one applies; otherwise, use the dedicated **Review Completion / Information Gap** RCID. If an Action Item escalates into a Risk Finding, reassess it and assign the best-fit RCID for the resulting risk.
 
 ## Field definitions
 
 ### Risk Context & Impact Domains (RCIDs)
 
-Section 6.2 says each record must receive exactly one best-fit RCID. Section 7.1 separately makes RCID optional for Critical Action Items unless they escalate into Risk Findings. This is an internal Manual inconsistency; see the Record types section above. Do not silently resolve it by inventing a rule. Choose the category that explains the relevant consequence or context—not the security mechanism. If no category clearly applies, use **Unclassified** and flag the item for follow-up.
+Assign exactly one best-fit RCID to every record. Choose the category that explains the relevant consequence or context—not the security mechanism. If no existing impact domain clearly applies to a Critical Action Item (`AI-xxx`), use **Review Completion / Information Gap**. This category is reserved for otherwise uncategorized Critical Action Items only. For other record types with no applicable category, use **Unclassified** and flag the item for follow-up.
 
 - **Customer Safety / Human Harm** — physical injury, adverse health outcomes, or safety violations.
 - **Privacy / PII / PHI** — loss or misuse of personal or health data, or breach of privacy expectations.
@@ -60,6 +60,7 @@ Section 6.2 says each record must receive exactly one best-fit RCID. Section 7.1
 - **Innovation / Product Roadmap** — delays or disruption to feature development, R&D, or strategic technology plans.
 - **Strategic or Mission Disruption** — impacts to long-term goals, competitiveness, or organizational direction.
 - **Contextual** — environmental notes, assumptions, or architectural details without direct impact.
+- **Review Completion / Information Gap** — reserved for a Critical Action Item whose missing information, documentation, or decision prevents completion of the review and does not fit another RCID. Do not use for other record types or when another impact domain applies.
 
 Security/InfoSec is not a separate RCID. Describe the consequence in the relevant business or mission context.
 
@@ -132,7 +133,7 @@ The workbook's legacy **Not Started** and **Blocked** values are not Manual-defi
 1. Capture material observations, assumptions, risks, action items, follow-up questions, and administrative to-dos in Unified Tracking.
 2. Give each record the appropriate Manual-defined ID prefix and a concise, understandable summary.
 3. Record the source and useful page, section, participant, or document detail where available.
-4. Assign exactly one best-fit RCID where required by the Manual.
+4. Assign exactly one best-fit RCID to every record, using Review Completion / Information Gap only for otherwise uncategorized Critical Action Items.
 5. Score Risk Findings using the Manual's Severity, Likelihood, and risk matrix. Do not force a score where the available information does not support one.
 6. Record the intended treatment and realistic remediation estimates when known. Distinguish proposed treatment from completed work.
 7. Assign an accountable owner and due date when applicable; maintain the Manual-defined status.
