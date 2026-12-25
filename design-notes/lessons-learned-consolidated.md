@@ -17,9 +17,9 @@ The exercises also converge on three supporting themes:
 2. **Risk reasoning:** move from a condition or threat through a plausible causal path to a business consequence; do not jump from a technical gap directly to a severity or RCID.
 3. **Proportionate validation and governance:** test the whole procedure when the claim depends on a procedure; consider state, recovery, and validation-tool limitations; preserve decisions and workstream boundaries without importing heavyweight engineering process into ASTRA.
 
-The immediate actionable documentation issue is narrower: the current Quick Guide still uses Business Impact Area (BIA), while the v1.2.0 Practitioner’s Manual uses Risk Context & Impact Domain (RCID). The guide's field descriptions and layout also appear not to match the Manual. This should be reconciled against the actual Unified Working Spreadsheet (UWS) before any workbook changes are proposed.
+The immediate actionable issue is confirmed cross-artifact drift: the Quick Guide and UWS do not consistently reflect the v1.2.0 Practitioner’s Manual. The author has resolved precedence: **the Practitioner’s Manual governs**. The Quick Guide has been rewritten to conform to it; the UWS now requires a controlled correction to match the Manual.
 
-**Recommendation:** address the confirmed documentation drift first; then validate a small set of evidence and decision-recording clarifications with independent practitioners. Do not change the risk matrix, RCID taxonomy, core workflow, record types, or UWS schema based only on these exercises.
+**Recommendation:** complete the controlled UWS reconciliation against the Manual, regression-test workbook behavior, then validate a small set of evidence and decision-recording clarifications with independent practitioners. Do not change the Manual's risk matrix, RCID taxonomy, core workflow, or record types based only on these exercises.
 
 ASTRA remains lightweight, collaborative, business-driven, and **not an audit**. Candidate lessons should improve the quality of reasoning without turning ordinary reviews into formal assurance programs.
 
@@ -103,7 +103,7 @@ The STRATA contribution is available in [PR #1](https://github.com/steve-gibbons
 **ASTRA application:**
 - Use existing record types and notes to retain the basis for material status changes.
 - Do not imply that implementation alone proves effectiveness.
-- Apply the Manual's "Closed" meaning — fully resolved and verified — proportionately, with evidence appropriate to the materiality of the item.
+- Apply the Manual's exact "Closed" meaning — fully resolved, with no further action needed. The Manual does not prescribe a specific verification artifact or evidence threshold; proportionate supporting evidence remains candidate guidance, not a current mandatory requirement.
 - Keep proposed, in-progress, verified, deferred, and accepted states distinct in the narrative.
 - Make handoffs sufficient for another practitioner to understand what happened and what remains open.
 
@@ -169,7 +169,7 @@ Priority here means **order of ASTRA follow-up**, not a security severity rating
 
 | Priority | Work item | Why now | Proposed disposition |
 |---|---|---|---|
-| **P0 — Correct confirmed drift** | Reconcile the Quick Guide with the v1.2.0 Manual and current UWS | The current Quick Guide uses BIA where the Manual uses RCID and its field/layout descriptions appear out of sync. This can cause inconsistent use of the existing method. | Inspect the actual UWS first; then make a coordinated, minimal documentation correction. Do not infer workbook structure from prose. |
+| **P0 — Correct confirmed drift** | Reconcile the UWS to the v1.2.0 Practitioner’s Manual | The author has confirmed that the Manual governs. The Quick Guide has been rewritten; legacy workbook lookup values, status options, and Timeline semantics remain inconsistent. | Correct the UWS to the Manual, preserving formulas and behavior; then run workbook regression checks. |
 | **P1 — Validate core evidence guidance** | Test C1, C2, and C4 with independent practitioners | These themes affect whether findings are understandable, supportable, and actionable across all assessment types. | Run a small calibration exercise; identify whether concise examples or wording changes are enough. |
 | **P1 — Clarify assurance boundaries** | Add examples distinguishing planned, documented, observed, tested, and operationally validated states | Repeated across all three assessment exercises; prevents overclaiming and false closure. | Prefer examples and short guidance over a mandatory evidence taxonomy or new fields. |
 | **P2 — Add targeted validation prompts** | Apply C3 and C6 to relevant scenarios | Stateful behavior, complete procedures, recovery, and degraded operation matter for some architectures but not every review. | Add concise optional prompts/examples only if calibration shows they are useful. |
@@ -182,15 +182,15 @@ Baseline inspection has confirmed that the Quick Guide, Manual, and actual UWS a
 
 The visible UWS XML values, representative rows, Main worksheet formulas, and Main worksheet data-validation rules have been inspected. Cost is whole-number validated; Timeline and Due Date are date-validated; Source and Accountable Owner use named lists; Inherent Risk and Residual Risk are formula-derived from lookup tables. Other risk fields have reference values but no Main-sheet list validation. Named-range definitions, complete cell-format semantics, and cross-application compatibility still require a deeper pass.
 
-The repository does not state which artifact governs conflicts. Therefore, do not edit the canonical UWS or Manual until the intended precedence and the meaning of extra status values and sample prefixes are resolved. Detailed evidence is in [the artifact reconciliation note](./v1.2.0-artifact-reconciliation.md).
+The author has confirmed that the Practitioner’s Manual governs. The Quick Guide has been rewritten accordingly. The remaining P0 work is to reconcile the UWS to the Manual; preserve AR- and I- sample prefixes as legacy/sample data until their meaning is established. Detailed evidence and the correction sequence are in [the artifact reconciliation note](./v1.2.0-artifact-reconciliation.md).
 
-After those decisions:
-1. Reconcile the UWS and Manual first, preserving formulas, named ranges, and existing workbook behavior.
-2. Derive the Quick Guide from the agreed operational workbook and methodology.
-3. Run workbook regression checks for dropdowns, formulas, conditional formatting, the risk matrix, residual-risk mapping, and representative records.
+Next steps:
+1. Reconcile the UWS to the Manual, preserving formulas, named ranges, and existing workbook behavior where possible.
+2. Inspect and correct the Timeline date-validation/duration mismatch and verify Cost semantics.
+3. Run workbook regression checks for lookup values, formulas, conditional formatting, the risk matrix, residual-risk mapping, and representative records.
 4. Re-run the independent-practitioner calibration against the reconciled artifacts.
 
-No canonical artifact has been changed by this synthesis.
+The Quick Guide has been updated on this branch. The Practitioner’s Manual and canonical UWS remain unchanged.
 
 ## 5. What should not change on this evidence
 
@@ -217,7 +217,7 @@ A follow-up refinement should proceed only if it can demonstrate all of the foll
 1. A practitioner unfamiliar with the author can distinguish assertion, documentation, observation, test execution, inference, and unknown from the guidance.
 2. A practitioner can trace a material risk from condition through plausible consequence to its best-fit RCID without confusing threat category, evidence strength, likelihood, or severity.
 3. A practitioner can describe what "verified" means for a material closure without assuming that a proposed or implemented treatment is necessarily effective.
-4. The Quick Guide agrees with the Manual and the actual UWS.
+4. The Quick Guide agrees with the Manual, and the UWS's terminology, lookup values, and field behavior conform to the Manual.
 5. Any new field, vocabulary, or work product materially improves interpretation enough to justify its added burden.
 6. The normal ASTRA engagement remains lightweight and compatible with its practical 2–4 hour review objective.
 
@@ -231,9 +231,9 @@ This document is a synthesis, not a replacement for the source notes. It consoli
 
 **Current disposition:**
 - Consolidated categories C1–C8: candidate guidance.
-- P0 artifact reconciliation: baseline and discrepancy analysis complete; Main-sheet formulas and data-validation rules inspected; named-range/cell-format compatibility review and authorial precedence decisions remain pending. No canonical artifact has been changed.
+- P0 artifact reconciliation: Manual precedence confirmed; Quick Guide rewritten; workbook formulas, data validation, named ranges, and lookup dependencies inspected. UWS correction, full cell-format/cross-application review, and regression checks remain pending.
 - P1 calibration and wording refinement: protocol and six scenarios drafted; independent responses have not been collected.
-- ASTRA Practitioner’s Manual, Quick Guide, questionnaires, risk matrix, record types, RCID taxonomy, and UWS schema: unchanged by this work.
+- ASTRA Practitioner’s Manual, questionnaires, risk matrix, record types, RCID taxonomy, and UWS schema: unchanged by this work. The Quick Guide has been updated on this branch.
 - lore-core verification backlog: remains separate from ASTRA.
 
 **No change to ASTRA's normative methodology is authorized by this synthesis.**
