@@ -238,6 +238,24 @@ Accordingly, profile and sector-catalog inclusion means **recognized and conside
 
 ## 6. Recommended priority
 
+### 6.1 Prioritize highly automated operational environments, including non-SCADA systems
+
+Prioritize architectures in which software-mediated control, sensing, coordination, or execution materially affects physical operations—even when the environment does not use conventional SCADA. SCADA is one supervisory-control pattern; its absence is not evidence that an environment is non-industrial, low-automation, or low-consequence.
+
+Relevant environments include:
+
+- **Advanced and discrete manufacturing:** robotics, CNC and other machine tools, automated assembly, machine vision, semiconductor fabrication, production-line orchestration, and manufacturing execution systems.
+- **Warehousing and logistics:** automated storage and retrieval, autonomous mobile robots, sortation, conveyor systems, fleet orchestration, and warehouse execution systems.
+- **Food, beverage, and pharmaceutical production:** process and packaging automation, environmental controls, cold-chain systems, laboratory and quality-control equipment.
+- **Data centers and telecommunications facilities:** automated power distribution and backup, cooling, environmental monitoring, facility controls, and operational orchestration.
+- **Laboratories and life-sciences facilities:** robotic workflows, analytical instruments, laboratory information and execution systems, automated research, and controlled environments.
+- **Commercial buildings and campuses:** building-management and automation systems, access control, elevators, energy management, and integrated facilities operations.
+- **Agriculture and controlled-environment production:** precision agriculture, autonomous equipment, greenhouse automation, irrigation, and environmental control.
+
+For these environments, discover the actual control and execution architecture: PLCs, robot and machine controllers, motion controllers, embedded systems, sensors and actuators, machine-vision systems, MES/WES, building-management systems, laboratory platforms, orchestration software, remote maintenance, and their IT/cloud dependencies. Do not assume that all are present, or label them SCADA without evidence.
+
+Prioritize based on the degree of automation, the authority software has over operations, the ability of faults or compromise to propagate, recovery constraints, and business or physical consequences—not on sector labels or the presence of a particular control-system product. This is a discovery priority, not a claim that ASTRA replaces OT engineering, functional-safety, process-safety, clinical, or other specialist assessment.
+
 | Priority | Profile | Reason |
 |---|---|---|
 | Foundational | Cloud and cloud-native | Broadly embedded dependency and control-plane model; revisit continuously. |
