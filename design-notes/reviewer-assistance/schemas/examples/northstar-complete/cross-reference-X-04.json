@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-04",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-11",
+    "label": "AI orchestration Lambda"
+  },
+  "relationship": "governed_by_execution_identity",
+  "to": {
+    "object_type": "resource",
+    "object_id": "R-03"
+  },
+  "basis": "F-01 §7; F-03 ENG-01 says actual policies are held by platform team.",
+  "source_ids": [
+    "F-01",
+    "F-03"
+  ],
+  "epistemic_status": "documented_claim",
+  "interpretation": "AWS execution-role semantics make the actual role and resource scope material.",
+  "reviewer_action": "Obtain execution role, trust policy, and resource policies."
+}
