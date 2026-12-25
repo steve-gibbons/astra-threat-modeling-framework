@@ -15,13 +15,15 @@ These schemas describe assistant research-workspace artifacts only. They do not 
 | [cross-reference.schema.json](cross-reference.schema.json) | Typed relationship between identified objects |
 | [disposition.schema.json](disposition.schema.json) | Append-only human decision about an assistant output |
 
-All files use JSON Schema Draft 2020-12. They are intentionally strict so schema evolution is explicit. Unknown fields should fail validation rather than silently disappear.
+All files use JSON Schema Draft 2020-12. They are intentionally strict so schema evolution is explicit. Unknown fields should fail validation rather than silently disappear. The cross-reference epistemic-status enum includes mixed states where the source material explicitly combines documented and reported/unknown evidence.
 
 ## Examples and validation
 
 - Representative instances are in the [examples directory](examples/).
-- A validated subset migrated from the Northstar walkthrough is indexed in [northstar-subset](examples/northstar-subset/README.md).
-- The [validation report](validation-report.md) records Draft 2020-12 meta-schema checks and example-instance validation using Python jsonschema 4.26.0.
+- The original nine-record subset is indexed in [northstar-subset](examples/northstar-subset/README.md).
+- The complete resource and cross-reference migration (9 resources, 12 relationships) is indexed in [northstar-complete](examples/northstar-complete/README.md).
+- The [workspace validator](validate_northstar_workspace.py), [unit tests](tests/test_validate_northstar_workspace.py), and [dependency list](requirements.txt) are committed; their execution is pending.
+- The [validation report](validation-report.md) distinguishes earlier executed checks from the new migration checks that still need execution.
 - The schema $id values currently use the reserved example.invalid namespace and must be replaced with a stable repository namespace before publication or integration.
 
 ## Shared conventions
@@ -40,7 +42,7 @@ All files use JSON Schema Draft 2020-12. They are intentionally strict so schema
 
 A structurally valid JSON document does not prove that an identifier exists, a URL is authentic/current/authoritative, a product/version match is correct, a claim is supported, a reviewer is qualified for a specialist conclusion, or an ASTRA record should be created.
 
-The prototype needs semantic validators for reference integrity, duplicate IDs, source-to-claim traceability, version applicability, and disposition history before operational use.
+The workspace validator checks the migrated resource and relationship subset against known fixture identifiers. It explicitly treats D-01 as a declared fixture endpoint because there is no standalone data-category record/schema. The current cross-reference schema has no supersession field, so supersession-cycle validation is not implemented.
 
 ## Deliberate omissions
 
