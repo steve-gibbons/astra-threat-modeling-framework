@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-09",
+  "title": "Security best practices in AWS CloudTrail",
+  "publisher": "Amazon Web Services",
+  "source_class": "vendor_product_documentation",
+  "canonical_uri": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html",
+  "publication_or_version": "Current online documentation; retrieved 2026-12-25",
+  "phases": [
+    "Study",
+    "Review",
+    "Analyze"
+  ],
+  "lenses": [
+    "observability",
+    "auditability",
+    "cloud_architecture",
+    "incident_response"
+  ],
+  "useful_for": [
+    "Framing log archive access, least privilege, and integrity questions."
+  ],
+  "authority_for": [
+    "AWS CloudTrail behavior and AWS recommendations."
+  ],
+  "not_authority_for": [
+    "Completeness, integrity, or retention of Northstar's application and AI activity logs."
+  ],
+  "caveats": [
+    "CloudTrail and application-level model/tool logs answer different questions."
+  ],
+  "freshness_policy": "Catalogue retrieval date: 2026-12-25; re-check current documentation at use.",
+  "licence_or_access_note": "Source pointer only; check licence/access before caching or redistribution."
+}
