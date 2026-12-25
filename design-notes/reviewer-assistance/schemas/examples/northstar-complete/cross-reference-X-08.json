@@ -18,7 +18,7 @@
     "F-02",
     "F-03"
   ],
-  "epistemic_status": "documented_claim",
+  "epistemic_status": "documented_and_reported",
   "interpretation": "Document content is sent to an unspecified provider; exact fields, region, retention, and use are unknown.",
   "reviewer_action": "Request provider identity, contract schedule, configuration, and data-flow detail."
 }
