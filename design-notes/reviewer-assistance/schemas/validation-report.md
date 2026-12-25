@@ -1,58 +1,66 @@
-# Draft Schema Validation Report
+# Draft Schema and Northstar Migration Validation Report
 
 **Contract version:** 0.1.0  
-**Execution date:** 2026-12-25  
-**Validator:** Python jsonschema 4.26.0, Draft 2020-12 validator  
-**Scope:** Six draft schemas and six representative example instances  
-**Status:** Structural validation passed; semantic/reference validation and ratification remain open.
+**Report date:** 2026-12-25  
+**Status:** Initial schema/example checks passed before the latest enum extension. Complete resource and relationship migration is committed; its new validator and unit tests have not yet been executed. No ratification claim is made.
 
-## Results
+## 1. Earlier structural validation
 
-| Schema | Meta-schema check | Representative instance | Result |
-|---|---|---|---|
-| source.schema.json | Pass | source.example.json | Pass |
-| resource.schema.json | Pass | resource.example.json | Pass |
-| task.schema.json | Pass | task.example.json | Pass |
-| claim.schema.json | Pass | claim.example.json | Pass |
-| cross-reference.schema.json | Pass | cross-reference.example.json | Pass |
-| disposition.schema.json | Pass | disposition.example.json | Pass |
+The initial six schema definitions passed JSON Schema Draft 2020-12 meta-schema validation. Six representative instances passed validation using Python jsonschema 4.26.0. A nine-record Northstar subset also passed its corresponding schemas, with nine source/resource/component reference checks resolving.
 
-All six schema definitions passed Draft 2020-12 meta-schema validation. All six example instances passed validation against their corresponding draft schema.
+Those results predate the later extension of the cross-reference epistemic-status enum. Re-run the schema meta-validation and all instance checks after that change before treating them as current.
 
-## Northstar migration slice
+## 2. Complete Northstar migration committed
 
-A small subset from the existing Northstar YAML/Markdown walkthrough was migrated into the draft contract and validated:
+The complete contents of the two named YAML registers have been represented as individual JSON instances:
 
-- Sources F-01, F-02, and F-03.
-- Resources R-03, R-06, and R-07.
-- Research task T-STUDY-03.
-- Evidence claim C-AI-02.
-- Cross-reference X-07.
+- Resources: R-01 through R-09 (9 records).
+- Cross-references: X-01 through X-12 (12 records).
 
-All nine instances passed their corresponding schemas. A semantic reference check confirmed all nine source/resource/component references in this subset resolve to the included source/resource records or the existing E-11 component in the synthetic entity register. See the [migration slice index](examples/northstar-subset/README.md).
+The original YAML artifacts remain unchanged. The [migration index](examples/northstar-complete/README.md) documents mapping decisions, provenance normalization, and known exceptions.
 
-This does not validate the full YAML catalogue or the full cross-reference register.
+## 3. Validation tooling added; execution pending
 
-## What this proves
+The repository now contains:
 
-- The draft schema documents are structurally valid JSON Schema Draft 2020-12 documents.
-- The representative examples satisfy their corresponding draft schemas.
-- Required fields, declared enums, basic types, nested endpoint definitions, and the disposition prohibition on assistant-created official ASTRA records are exercised by the examples.
+- `validate_northstar_workspace.py`: validates each migrated instance against its Draft 2020-12 schema, compares migrated ID sets with the original YAML, checks duplicates, resolves typed endpoints, and checks source provenance.
+- `tests/test_validate_northstar_workspace.py`: unit tests for valid references, dangling endpoints, missing provenance, unknown source IDs, provenance visibility, and duplicate IDs.
+- `requirements.txt`: PyYAML and jsonschema dependencies.
 
-## What this does not prove
+**These new checks have not yet been executed.** The files are committed as reproducible validation tooling, not reported as passing tests. Run the commands in the migration README and record the actual output before closing the validation task.
 
-- That the current YAML resource catalogue or cross-reference register conforms; neither has been migrated.
-- That references resolve to existing source/task/entity IDs.
-- That IDs are unique across a workspace or that version history is append-only.
-- That URLs, source authority, product identity, or vulnerability applicability are correct.
-- That a production implementation enforces human gates, access controls, untrusted-input handling, or append-only history.
-- That the schema is suitable for ratification or long-term compatibility.
+## 4. Explicit semantic boundary
 
-## Follow-up validation
+- X-08 references data-category endpoint D-01. It is declared in the validator as a fixture-local endpoint because the current fixture has no standalone data-category record or schema. This is an explicit exception, not proof of a separate data-category artifact.
+- The schema supports typed data-category endpoints but has no data-category record schema.
+- The cross-reference schema has no supersession property. Supersession-cycle validation is therefore not implemented or claimed for this dataset.
+- Source, resource, component, claim, and endpoint identifiers remain fixture-local.
+- Schema and reference validation cannot establish resource authenticity, currentness, applicability, factual correctness, or production control effectiveness.
 
-1. Validate migrated YAML examples and representative invalid instances.
-2. Add semantic checks for reference integrity, uniqueness, supersession cycles, and source provenance.
-3. Test schema evolution and compatibility against the engagement review-package artifact/version model.
-4. Review with practitioners and revise before assigning a ratified contract version.
+## 5. What is established and what is not
 
-The schema identifiers currently use the reserved example.invalid namespace as placeholders. Replace them with the repository's chosen stable identifier namespace before publishing or integrating the contract.
+**Established by earlier recorded execution**
+- Six initial schema documents passed Draft 2020-12 meta-schema validation.
+- Six initial representative instances passed their corresponding schemas.
+- The original nine-record Northstar subset passed its schemas and nine recorded reference checks.
+
+**Committed but not yet executed**
+- Nine additional/full-set resource records and twelve full-set relationship records.
+- Updated cross-reference enum values preserving mixed epistemic states.
+- Full migration validator and six semantic unit tests.
+
+**Still not established**
+- Successful execution of the new validator and unit tests.
+- A standalone data-category schema and complete typed-object inventory.
+- Supersession/version-history validation.
+- Automated freshness checks, source snapshots/hashes, offline reproduction, or production enforcement.
+- Schema suitability for ratification or long-term compatibility.
+
+## 6. Required next steps
+
+1. Run the migration validator and unit tests in a Python environment with the declared dependencies; fix any observed failures.
+2. Re-run Draft 2020-12 meta-schema validation and all existing plus migrated instances after the enum change.
+3. Decide whether data categories need their own schema and how the fixture's D-01 is represented.
+4. Decide how supersession/version history is modeled before implementing cycle checks.
+5. Replace the reserved `example.invalid` schema identifiers with the repository's chosen stable namespace before publication or integration.
+6. Review the contract with practitioners before assigning any ratified version.
