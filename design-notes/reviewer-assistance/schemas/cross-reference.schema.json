@@ -14,7 +14,7 @@
     "to": { "$ref": "#/$defs/endpoint" },
     "basis": { "type": "string", "minLength": 1, "maxLength": 2000 },
     "source_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "epistemic_status": { "enum": ["documented_pattern_match", "documented_claim", "reported", "observed", "inferred", "assumed", "disputed", "unknown", "research_prompt", "contextual_reference"] },
+    "epistemic_status": { "enum": ["documented_pattern_match", "documented_claim", "documented_plus_unknown", "documented_and_reported", "reported", "observed", "inferred", "assumed", "disputed", "unknown", "research_prompt", "contextual_reference"] },
     "interpretation": { "type": "string", "minLength": 1, "maxLength": 2000 },
     "reviewer_action": { "type": "string", "maxLength": 2000 },
     "match_dimensions": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "uniqueItems": true },
