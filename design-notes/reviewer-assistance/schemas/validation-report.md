@@ -24,11 +24,11 @@ The original YAML artifacts remain unchanged. The [migration index](examples/nor
 The repository now contains:
 
 - `validate_northstar_workspace.py`: validates each migrated instance against its Draft 2020-12 schema, compares migrated ID sets with the original YAML, checks duplicates, resolves typed endpoints, and checks source provenance.
-- `tests/test_validate_northstar_workspace.py`: unit tests for valid references, dangling endpoints, missing provenance, unknown source IDs, provenance visibility, and duplicate IDs.
+- `tests/test_validate_northstar_workspace.py`: unit tests for valid references, dangling endpoints, missing provenance, unknown source IDs, provenance visibility, duplicate IDs, and cross-type identifier collisions.
 - `requirements.txt`: PyYAML and jsonschema dependencies.
 - `tests/test-run-record.md`: records the isolated unit-test execution.
 
-Six semantic helper unit tests passed in an isolated local harness; the validator module also passed Python bytecode compilation. The full `main()` path has not yet been run against the committed repository fixture tree, and the 21 migrated instances have not yet undergone the complete schema-validation run. See the [unit-test run record](tests/test-run-record.md).
+Seven semantic helper unit tests passed in an isolated local harness; the validator module also passed Python bytecode compilation. The suite includes a workspace-wide identifier-collision case. The full `main()` path has not yet been run against the committed repository fixture tree, and the 21 migrated instances have not yet undergone the complete schema-validation run. See the [unit-test run record](tests/test-run-record.md).
 
 ## 4. Explicit semantic boundary
 
@@ -45,10 +45,10 @@ Six semantic helper unit tests passed in an isolated local harness; the validato
 - Six initial representative instances passed their corresponding schemas.
 - The original nine-record Northstar subset passed its schemas and nine recorded reference checks.
 
-**Committed but not yet executed**
+**Committed, with unit-level helper tests executed but full validation not yet executed**
 - Nine additional/full-set resource records and twelve full-set relationship records.
 - Updated cross-reference enum values preserving mixed epistemic states.
-- Full migration validator and six semantic unit tests.
+- Full migration validator and seven semantic unit tests.
 
 **Still not established**
 - Successful execution of the new validator and unit tests.
