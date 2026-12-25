@@ -52,6 +52,10 @@ class SemanticValidationTests(unittest.TestCase):
     def test_duplicate_ids_are_detected(self):
         self.assertEqual(duplicate_values(["X-01", "X-02", "X-01"]), {"X-01"})
 
+    def test_cross_type_identifier_collision_is_detected(self):
+        ids_across_types = ["F-01", "R-01", "E-01", "F-01"]
+        self.assertEqual(duplicate_values(ids_across_types), {"F-01"})
+
 
 if __name__ == "__main__":
     unittest.main()
