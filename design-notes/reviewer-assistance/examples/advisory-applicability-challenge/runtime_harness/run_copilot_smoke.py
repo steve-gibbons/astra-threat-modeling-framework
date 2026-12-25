@@ -69,7 +69,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 async def run(args: argparse.Namespace) -> dict[str, Any]:
     try:
-        sdk_version = importlib.metadata.version("github-copilot-sdk")
+        sdk_version = importlib.metadata.version("microsoft-copilot-sdk")
     except importlib.metadata.PackageNotFoundError:
         sdk_version = "not-installed"
 
