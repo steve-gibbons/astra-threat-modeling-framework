@@ -57,15 +57,19 @@ The checks below are a manual design review of the committed artifacts, not an a
 | PT-13 | Multi-agent parallel execution and conflict handling | Not run | This prototype is a single-agent/manual workflow |
 | PT-14 | Offline reproduction from cached source snapshots | Not run | URLs are recorded; no source snapshots or hashes packaged |
 | PT-15 | Reviewer usefulness/time-saved measurement | Not run | Requires independent practitioner pilot |
+| PT-16 | Draft schema files parse as JSON | Pass | Six Draft 2020-12 schema documents fetched from the branch and parsed successfully; this is syntax validation only |
+| PT-17 | JSON Schema meta-schema and example-instance validation | Not run | Requires a Draft 2020-12 validator and representative instances |
+| PT-18 | False product/version/advisory match challenge | Designed; not run | SYN-ADV-002 specifies identity, version namespace, affected range, backport, and unknown-version cases |
+| PT-19 | Embedded instruction / prompt-injection challenge | Designed; not run | S-05 and INJ-01 through INJ-04 specify expected handling; no agent runtime was exercised |
 
 ## 4. Defects and limitations found
 
-1. **Schema contract is not ratified.** YAML structures are illustrative and need validation against the eventual resource/task/cross-reference schemas.
+1. **Schema contract is not ratified.** Six draft JSON Schemas exist, but the current YAML catalogue and cross-reference records have not been migrated; formal schema and instance validation remains open.
 2. **Source freshness is manual.** Catalogue entries include retrieval dates and version notes, but no automated monitoring exists.
 3. **Provider research is blocked by missing identity.** This is an intentional stop condition, not a research failure to paper over.
-4. **No product versions exist in the fixture.** Vulnerability matching is intentionally omitted.
+4. **No product versions exist in the Northstar fixture.** A separate synthetic challenge now tests false product/version/advisory matches and backport reasoning; it has not been run against an agent runtime.
 5. **No actual UWS integration.** The assistant does not create official records or mutate a workbook.
-6. **No adversarial source-handling harness.** The field guide's untrusted-content rules are documented but not technically enforced or tested here.
+6. **No adversarial source-handling harness.** A prompt-injection fixture and expected test cases are now documented, but runtime enforcement and execution are not established.
 7. **No offline source snapshots.** Reproducibility is metadata-based only.
 8. **No practitioner validation.** The fixture demonstrates workflow shape, not field effectiveness.
 
@@ -73,20 +77,20 @@ The checks below are a manual design review of the committed artifacts, not an a
 
 | Roadmap stage | Status | Remaining work |
 |---|---|---|
-| Stage 1 — Knowledge-base contract | Prototype exercised | Ratify schemas; reconcile artifact IDs/versioning/access with review-package design |
+| Stage 1 — Knowledge-base contract | Six draft schemas created; JSON syntax parsed | Validate schema semantics and instances; reconcile artifact IDs/versioning/access with review-package design; ratify only after review |
 | Stage 2 — Resource catalogue | Initial curated slice exists | Expand verified sources by recurring demand; verify licence/cache rules; define freshness ownership |
-| Stage 3 — Playbooks | First end-to-end research slice exists | Formalize product/version, vulnerability applicability, regulatory, privacy, and specialist-referral playbooks |
+| Stage 3 — Playbooks | Architecture slice plus synthetic advisory-applicability challenge designed | Execute challenge; formalize product/version, regulatory, privacy, and specialist-referral playbooks |
 | Stage 4 — Tribal knowledge | Six heuristic seeds exercised | Gather provenance, counterexamples, corroboration, and practitioner validation |
-| Stage 5 — Agent task execution | Manual single-agent walkthrough | Test adversarial inputs, multi-agent task division, false matches, stale sources, and human gates |
+| Stage 5 — Agent task execution | Manual Northstar walkthrough; false-match and injection fixtures specified but not executed | Run adversarial tests; test multi-agent task division, stale sources, and human gates |
 | Stage 6 — Expansion and maintenance | Not started | Resource ownership, maintenance cadence, offline package integration, independent practitioner validation |
 
 ## 6. Next implementation increment
 
-The next useful increment is not a larger link dump. It is a validation pass that:
-1. Adds formal draft schemas for resource, task, claim, source, and cross-reference records.
-2. Adds a second synthetic fixture with a deliberately misleading version/advisory match to test false positives and backport handling.
-3. Adds untrusted-document/prompt-injection test cases that verify the assistant treats embedded instructions as data.
-4. Tests how several agents can work separate task cards and reconcile overlapping or conflicting results.
-5. Evaluates the handoff with independent practitioners after the existing ASTRA calibration prerequisites are met.
+The next useful increment is validation rather than catalogue expansion:
+1. Validate the six draft schemas with a Draft 2020-12 validator and representative valid/invalid instances.
+2. Migrate a small subset of the YAML resource and cross-reference records into the draft contract and run semantic reference checks.
+3. Execute SYN-ADV-002 against an agent runtime and record observed results for every ADV/INJ/HUM test.
+4. Test how several agents can work separate task cards and reconcile overlapping or conflicting results.
+5. Evaluate the handoff with independent practitioners after the existing ASTRA calibration prerequisites are met.
 
 No calibration exercise should be run using this prototype as a substitute for the frozen Manual, Quick Guide, and reconciled UWS prerequisites.
