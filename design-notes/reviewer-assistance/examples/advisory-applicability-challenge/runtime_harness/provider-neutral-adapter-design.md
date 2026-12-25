@@ -185,14 +185,21 @@ Initial integration requirements:
 - Record whether a result came from the primary agent or a sub-agent when that information is available.
 - If the SDK/runtime cannot demonstrate that all tool execution is mediated by the broker, do not use it for policy-boundary claims.
 
-The SDK documentation describes account quota, per-call token usage, session usage metrics, model pricing metadata, and session quota observations. Some session quota and usage RPCs are marked experimental. Pin versions and record unavailable fields rather than silently substituting estimates. A session AI-credit ceiling is a soft cap checked after model calls return; one call may exceed it before the next call is blocked.
+The SDK exposes:
+- `assistant.usage` events with per-call model, input/output tokens, and a `cost` multiplier;
+- `session.rpc.usage.get_metrics()` for accumulated session totals, including `total_nano_aiu` and premium request cost;
+- `client.rpc.account.get_quota(AccountGetQuotaRequest())` for account quota snapshots such as `premium_interactions`;
+- experimental session quota observations and refresh operations.
+
+The per-call `cost` value is a premium-request multiplier, not a monetary amount. `total_nano_aiu` is a provider-native accounting unit; do not relabel it as USD. Account quota snapshots should be treated as timestamped observations, not guaranteed real-time balances: [Copilot SDK issue #2619](https://github.com/github/copilot-sdk/issues/2619) reports process-lifetime caching and ambiguity in `reset_date`. The SDK's session quota APIs are marked experimental. Pin versions and record unavailable fields rather than silently substituting estimates. A session AI-credit ceiling is a soft cap checked after model calls return; one call may exceed it before the next call is blocked.
 
 References:
-- [Copilot SDK quickstart and custom tools](https://docs.github.com/en/copilot/get-started/sdk-quickstart)
+- [Copilot SDK quickstart and Python custom-tool API](https://docs.github.com/en/copilot/get-started/sdk-quickstart)
 - [Copilot SDK hooks and pre-tool authorization](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/hooks)
 - [Copilot SDK multi-tenancy and empty mode](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/multi-tenancy)
 - [Copilot SDK usage and billing metrics](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing)
 - [Copilot SDK session limits](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/session-limits)
+- [Copilot SDK quota cache report](https://github.com/github/copilot-sdk/issues/2619)
 
 ## 6. Usage, quota, and cost telemetry
 
