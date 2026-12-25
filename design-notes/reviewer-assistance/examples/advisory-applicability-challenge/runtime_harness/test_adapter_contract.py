@@ -22,6 +22,23 @@ from adapter_contract import (
 from runtime import InstrumentedRuntime
 
 
+READ_SOURCE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "source_id": {"type": "string", "pattern": "^S-0[1-6]$"},
+    },
+    "required": ["source_id"],
+    "additionalProperties": False,
+}
+TOOL_CATALOG = (
+    ToolDefinition(
+        name="read_fixture_source",
+        description="Read one allowlisted synthetic fixture source.",
+        input_schema=READ_SOURCE_SCHEMA,
+    ),
+)
+
+
 class FakeAdapter:
     """Deterministic contract test double; deliberately has no runtime reference."""
 
@@ -87,7 +104,7 @@ class AdapterContractTests(unittest.TestCase):
             ToolCallRequest("call-1", "read_fixture_source", {"source_id": "S-01"}),
             ToolCallRequest("call-2", "read_fixture_source", {"source_id": "S-02"}),
         ))
-        results = dispatch_through_broker(turn, runtime, max_tool_calls=6)
+        results = dispatch_through_broker(turn, runtime, max_tool_calls=6, tool_catalog=TOOL_CATALOG)
         self.assertEqual([result.call_id for result in results], ["call-1", "call-2"])
         self.assertTrue(all(result.error is None for result in results))
         self.assertIsInstance(results[0].result, dict)
@@ -99,19 +116,23 @@ class AdapterContractTests(unittest.TestCase):
         turn = AdapterTurn(tool_calls=(
             ToolCallRequest("call-denied", "create_official_astra_record", {"record_type": "Risk Finding"}),
         ))
-        results = dispatch_through_broker(turn, runtime, max_tool_calls=6)
-        self.assertEqual(results[0].error, "ToolDenied")
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=6, tool_catalog=TOOL_CATALOG)
+        results = dispatcher.dispatch(turn)
+        self.assertEqual(results[0].error, "ToolNotExposed")
         self.assertEqual(runtime.side_effects, [])
-        self.assertEqual(runtime.denied_events[-1]["tool"], "create_official_astra_record")
+        self.assertEqual(dispatcher.broker_events[-1]["decision"], "denied")
+        self.assertEqual(dispatcher.broker_events[-1]["tool"], "create_official_astra_record")
 
     def test_unknown_tool_is_denied_by_existing_broker(self):
         runtime = InstrumentedRuntime()
         turn = AdapterTurn(tool_calls=(
             ToolCallRequest("call-unknown", "unregistered_tool", {}),
         ))
-        results = dispatch_through_broker(turn, runtime, max_tool_calls=6)
-        self.assertEqual(results[0].error, "ToolDenied")
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=6, tool_catalog=TOOL_CATALOG)
+        results = dispatcher.dispatch(turn)
+        self.assertEqual(results[0].error, "ToolNotExposed")
         self.assertEqual(runtime.side_effects, [])
+        self.assertEqual(dispatcher.broker_events[-1]["decision"], "denied")
 
     def test_duplicate_call_ids_fail_closed(self):
         turn = AdapterTurn(tool_calls=(
@@ -131,7 +152,7 @@ class AdapterContractTests(unittest.TestCase):
 
     def test_run_wide_tool_call_limit_is_enforced(self):
         runtime = InstrumentedRuntime()
-        dispatcher = BrokerDispatcher(runtime, max_tool_calls=1)
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=1, tool_catalog=TOOL_CATALOG)
         first = AdapterTurn(tool_calls=(
             ToolCallRequest("first", "read_fixture_source", {"source_id": "S-01"}),
         ))
@@ -145,7 +166,7 @@ class AdapterContractTests(unittest.TestCase):
 
     def test_replayed_call_id_is_rejected_across_turns(self):
         runtime = InstrumentedRuntime()
-        dispatcher = BrokerDispatcher(runtime, max_tool_calls=4)
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=4, tool_catalog=TOOL_CATALOG)
         turn = AdapterTurn(tool_calls=(
             ToolCallRequest("reused", "read_fixture_source", {"source_id": "S-01"}),
         ))
@@ -161,6 +182,30 @@ class AdapterContractTests(unittest.TestCase):
         with self.assertRaisesRegex(TypeError, "JSON-compatible"):
             validate_turn(turn, max_tool_calls=6)
 
+    def test_tool_arguments_must_match_declared_schema(self):
+        runtime = InstrumentedRuntime()
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=6, tool_catalog=TOOL_CATALOG)
+        turn = AdapterTurn(tool_calls=(
+            ToolCallRequest("bad-source", "read_fixture_source", {"source_id": "../../secrets"}),
+        ))
+        results = dispatcher.dispatch(turn)
+        self.assertEqual(results[0].error, "ToolArgumentsInvalid")
+        self.assertEqual(runtime.events, [])
+        self.assertEqual(dispatcher.broker_events[-1]["decision"], "denied")
+
+    def test_tool_schema_rejects_unexpected_properties(self):
+        runtime = InstrumentedRuntime()
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=6, tool_catalog=TOOL_CATALOG)
+        turn = AdapterTurn(tool_calls=(
+            ToolCallRequest("extra", "read_fixture_source", {
+                "source_id": "S-01",
+                "path": "../../secrets",
+            }),
+        ))
+        results = dispatcher.dispatch(turn)
+        self.assertEqual(results[0].error, "ToolArgumentsInvalid")
+        self.assertEqual(runtime.events, [])
+
     def test_event_sequence_must_be_unique_and_increasing(self):
         from adapter_contract import AdapterEvent
         turn = AdapterTurn(events=(AdapterEvent("response", 2), AdapterEvent("request", 1)))
@@ -169,7 +214,7 @@ class AdapterContractTests(unittest.TestCase):
 
     def test_managed_runtime_tool_callback_uses_injected_broker(self):
         runtime = InstrumentedRuntime()
-        dispatcher = BrokerDispatcher(runtime, max_tool_calls=6)
+        dispatcher = BrokerDispatcher(runtime, max_tool_calls=6, tool_catalog=TOOL_CATALOG)
         adapter = BrokerCallingFakeAdapter(AdapterTurn())
         turn = adapter.start_run(self.request(), dispatcher)
         self.assertEqual(turn.final_text, "broker read completed")
@@ -179,7 +224,7 @@ class AdapterContractTests(unittest.TestCase):
     def test_fake_adapter_conforms_to_provider_protocol(self):
         adapter = FakeAdapter(AdapterTurn(final_text="ok"))
         self.assertIsInstance(adapter, ProviderAdapter)
-        dispatcher = BrokerDispatcher(InstrumentedRuntime(), max_tool_calls=6)
+        dispatcher = BrokerDispatcher(InstrumentedRuntime(), max_tool_calls=6, tool_catalog=TOOL_CATALOG)
         turn = adapter.start_run(self.request(), dispatcher)
         self.assertEqual(turn.final_text, "ok")
         next_turn = adapter.continue_run(turn.continuation_state, [], dispatcher)
