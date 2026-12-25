@@ -1,0 +1,182 @@
+catalogue:
+  id: ASTRA-RA-RESOURCE-PROTOTYPE-001
+  status: provisional
+  retrieved_on: "2026-12-25"
+  note: >
+    Starter records for one synthetic architecture. Source authority is claim-specific.
+    These records are not a universal source ranking or an endorsement of every source
+    for every question.
+
+resources:
+  - id: R-01
+    title: "Serverless Applications Lens"
+    publisher: "Amazon Web Services"
+    source_class: vendor_architecture_guidance
+    url: "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+    related_reference: "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/serverless-applications-lens/wellarchitected-serverless-applications-lens.pdf#page=15"
+    publication_or_version: "AWS Well-Architected Framework lens; version/date must be checked at use"
+    phases: [Study, Target, Analyze]
+    lenses: [cloud_architecture, serverless, api_security, resilience]
+    useful_for:
+      - "Understanding AWS's documented serverless reference patterns."
+      - "Generating architecture questions about API Gateway, Lambda, and DynamoDB."
+    authority_for:
+      - "AWS service capabilities and AWS's recommended architecture patterns."
+    not_authority_for:
+      - "The fictional customer's actual configuration, control effectiveness, or compliance."
+    caveats:
+      - "Vendor guidance; architecture examples are not independent assurance."
+      - "Confirm current page/version and service behavior when used."
+
+  - id: R-02
+    title: "Prioritize API security — Serverless Multi-Tier Architectures with API Gateway and Lambda"
+    publisher: "Amazon Web Services"
+    source_class: vendor_security_guidance
+    url: "https://docs.aws.amazon.com/whitepapers/latest/serverless-multi-tier-architectures-api-gateway-lambda/prioritize-api-security.html"
+    publication_or_version: "Current online whitepaper; retrieved 2026-12-25"
+    phases: [Study, Target, Review]
+    lenses: [api_security, identity, cloud_architecture]
+    useful_for:
+      - "Reviewing supported API authorization patterns and throttling options."
+      - "Distinguishing API authentication from resource-level authorization questions."
+    authority_for:
+      - "AWS API Gateway features and AWS-recommended patterns."
+    not_authority_for:
+      - "Whether Northstar has configured or correctly implemented any of those features."
+    caveats:
+      - "A capability being available does not prove it is enabled or correctly scoped."
+
+  - id: R-03
+    title: "How Lambda works — execution roles and permissions"
+    publisher: "Amazon Web Services"
+    source_class: vendor_product_documentation
+    url: "https://docs.aws.amazon.com/lambda/latest/dg/concepts-basics.html"
+    related_reference: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+    publication_or_version: "Current online developer documentation; retrieved 2026-12-25"
+    phases: [Study, Review, Analyze]
+    lenses: [identity, cloud_architecture, least_privilege]
+    useful_for:
+      - "Understanding Lambda execution roles and permissions to access other AWS resources."
+      - "Framing evidence requests for actual role policies and resource scope."
+    authority_for:
+      - "AWS Lambda execution-role behavior and AWS guidance."
+    not_authority_for:
+      - "The permissions assigned to Northstar's functions."
+    caveats:
+      - "Actual IAM policies, trust policies, resource policies, and access activity are required."
+
+  - id: R-04
+    title: "OWASP Top 10 API Security Risks — 2023"
+    publisher: "OWASP API Security Project"
+    source_class: community_security_reference
+    url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    related_reference: "https://api-security.owasp.org/editions/2023/en/0x11-t10/"
+    publication_or_version: "2023 edition"
+    phases: [Study, Target, Review, Analyze]
+    lenses: [api_security, application_security, identity, resilience]
+    useful_for:
+      - "Selecting questions about object-level, property-level, and function-level authorization."
+      - "Considering resource consumption, sensitive business flows, SSRF, inventory, and unsafe API consumption."
+    authority_for:
+      - "OWASP's API risk taxonomy and associated explanatory guidance."
+    not_authority_for:
+      - "Whether any listed risk exists in the fictional system."
+    caveats:
+      - "A risk category is a prompt, not a vulnerability finding or exhaustive threat model."
+
+  - id: R-05
+    title: "NIST SP 800-53 Release 5.2.0"
+    publisher: "National Institute of Standards and Technology"
+    source_class: government_control_catalogue
+    url: "https://csrc.nist.gov/Pubs/sp/800/53/r5/upd1/Final"
+    update_notice: "https://csrc.nist.gov/news/2025/nist-releases-revision-to-sp-800-53-controls"
+    publication_or_version: "Release 5.2.0 issued 2025-08-27"
+    phases: [Target, Review, Analyze]
+    lenses: [security_governance, access_control, auditability, contingency_planning, supply_chain]
+    useful_for:
+      - "Locating candidate control objectives after the architecture questions are understood."
+      - "Checking control discussions and supplemental material for current release changes."
+    authority_for:
+      - "The NIST publication and its stated control content."
+    not_authority_for:
+      - "A determination that Northstar is subject to a particular baseline or implements a control."
+    caveats:
+      - "Determine applicability and tailoring; do not keyword-map or claim compliance."
+      - "Check the current release and supplemental material at time of use."
+
+  - id: R-06
+    title: "NIST AI RMF Generative Artificial Intelligence Profile (NIST AI 600-1)"
+    publisher: "National Institute of Standards and Technology"
+    source_class: government_ai_risk_guidance
+    url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+    publication_or_version: "Published 2024-07-26; NIST page updated 2026-04-08"
+    phases: [Study, Target, Review, Analyze]
+    lenses: [ai_architecture, privacy, data_governance, model_lifecycle, human_factors]
+    useful_for:
+      - "Structuring generative-AI lifecycle, data, evaluation, and governance questions."
+      - "Understanding that GAI risks vary by lifecycle stage and deployment context."
+    authority_for:
+      - "NIST's voluntary AI risk-management guidance."
+    not_authority_for:
+      - "A legal obligation, model certification, or proof of Northstar provider behavior."
+    caveats:
+      - "Profile guidance is not a substitute for use-case-specific evidence or specialist review."
+
+  - id: R-07
+    title: "OWASP Top 10 for Agentic Applications 2026"
+    publisher: "OWASP GenAI Security Project"
+    source_class: community_security_reference
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+    related_reference: "https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf"
+    publication_or_version: "2026 edition; PDF retrieved 2026-12-25"
+    phases: [Study, Target, Review, Analyze]
+    lenses: [agentic_ai, identity, delegated_authority, tool_security, runtime_isolation]
+    useful_for:
+      - "Generating questions about agent tool misuse, identity, permissions, and unexpected execution."
+      - "Checking whether AI evaluation covers agent-specific failure modes."
+    authority_for:
+      - "OWASP's published agentic-application risk taxonomy."
+    not_authority_for:
+      - "Proof of a vulnerability or exploitability in Northstar."
+    caveats:
+      - "Use selectively as a reference; it is not an ASTRA checklist or scoring model."
+
+  - id: R-08
+    title: "Data protection in Amazon Cognito"
+    publisher: "Amazon Web Services"
+    source_class: vendor_product_documentation
+    url: "https://docs.aws.amazon.com/cognito/latest/developerguide/data-protection.html"
+    publication_or_version: "Current online documentation; retrieved 2026-12-25"
+    phases: [Study, Review]
+    lenses: [identity, privacy, cloud_architecture]
+    useful_for:
+      - "Understanding AWS's shared-responsibility statements and documented transport/security guidance for Cognito."
+    authority_for:
+      - "AWS Cognito service behavior and AWS recommendations."
+    not_authority_for:
+      - "Northstar's token configuration, data handling, or compliance."
+    caveats:
+      - "Shared responsibility does not eliminate customer configuration and application responsibilities."
+
+  - id: R-09
+    title: "Security best practices in AWS CloudTrail"
+    publisher: "Amazon Web Services"
+    source_class: vendor_product_documentation
+    url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html"
+    publication_or_version: "Current online documentation; retrieved 2026-12-25"
+    phases: [Study, Review, Analyze]
+    lenses: [observability, auditability, cloud_architecture, incident_response]
+    useful_for:
+      - "Framing log archive access, least privilege, and integrity questions."
+    authority_for:
+      - "AWS CloudTrail behavior and AWS recommendations."
+    not_authority_for:
+      - "Completeness, integrity, or retention of Northstar's application and AI activity logs."
+    caveats:
+      - "CloudTrail and application-level model/tool logs answer different questions."
+
+notes:
+  - "Catalogue entries are source pointers, not copied standards or a redistribution cache."
+  - "Check exact versions, current URLs, licensing, and source freshness at the time of a real engagement."
+  - "Authority is claim-specific; vendor documentation is authoritative about its own service, not the customer's deployment."
+  - "Do not infer product vulnerability applicability because a product family appears in a reference."
