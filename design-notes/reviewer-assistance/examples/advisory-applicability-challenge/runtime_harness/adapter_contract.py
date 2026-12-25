@@ -31,7 +31,7 @@ class AdapterRequest:
     tools: Sequence[ToolDefinition]
     max_output_tokens: int
     max_tool_calls: int
-    deadline_seconds: int
+    deadline_seconds: float
 
 
 @dataclass(frozen=True)
