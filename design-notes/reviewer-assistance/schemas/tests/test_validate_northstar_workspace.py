@@ -36,12 +36,14 @@ class SemanticValidationTests(unittest.TestCase):
 
     def supersedes(self, rid, newer, older, kind="claim"):
         return {
+            "schema_version": "0.1.0",
             "relationship_id": rid,
             "from": {"object_type": kind, "object_id": newer},
             "relationship": "supersedes",
             "to": {"object_type": kind, "object_id": older},
             "basis": "F-01 documents the correction",
             "source_ids": ["F-01"],
+            "interpretation": "The newer statement corrects the earlier statement.",
             "supersession_reason": "The newer statement corrects the earlier statement.",
             "recorded_at": "2026-12-25T12:00:00Z",
             "recorded_by": "human_reviewer",
