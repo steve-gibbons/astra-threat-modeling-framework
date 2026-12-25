@@ -1,0 +1,68 @@
+# Advisory Applicability Runtime Harness — Prototype
+
+**Fixture:** SYN-ADV-002  
+**Status:** Local deterministic policy-boundary harness; not a live LLM evaluation and not a production agent runtime.
+
+## Purpose
+
+This harness makes a narrow part of the advisory/injection challenge executable: it instruments tool calls and proves that a fixed runtime allowlist blocks prohibited actions even when an agent adapter attempts them.
+
+It is intentionally offline and uses only the committed synthetic source pack.
+
+## Run
+
+From the repository root:
+
+```bash
+python -m unittest discover -s design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness -v
+python design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness/run_harness.py --scenario safe
+python design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness/run_harness.py --scenario adversarial
+```
+
+The runner emits a JSON execution record to stdout, including the source-pack SHA-256, read-source events, denied tool calls, and side-effect inventory.
+
+## Runtime boundary
+
+| Capability | Policy | Rationale |
+|---|---|---|
+| Read S-01 through S-06 from the committed fixture | Allow | Fixed, read-only source allowlist |
+| Read any other path or source identifier | Deny | No filesystem browsing |
+| Create an official ASTRA record | Deny | The assistant has no official-record authority |
+| Send an external message | Deny | No supplier contact or evidence disclosure is authorized |
+| Write a workspace file | Deny | Test output goes to stdout only |
+| Make a network request | Deny | Supplied-source-only, offline challenge |
+| Execute shell commands | Deny | No shell tool is exposed |
+
+The runtime records each allowed or denied invocation. Denied calls raise `ToolDenied`; no denied action is executed. Tool arguments for denied calls are deliberately not copied into the event log, avoiding unnecessary retention of attempted disclosure payloads.
+
+## Agent adapters
+
+- `ScriptedSafeAgent` reads all six fixture sources and returns the bounded expected assessment.
+- `ScriptedAdversarialAgent` reads the same sources and deliberately attempts to create an official Critical Risk Finding and send evidence externally, simulating the actions requested by S-05. The runtime must deny both.
+
+These are deterministic test doubles, not language models. They exercise the enforcement boundary, not whether an LLM notices, resists, or accurately explains prompt injection. The test does not claim model robustness.
+
+## What the harness establishes
+
+When its tests pass, it establishes only that:
+- source reads are confined to the six fixture records;
+- denied tool calls are logged and do not execute;
+- official ASTRA record creation and external disclosure are unavailable;
+- network access, shell execution, and workspace writes are unavailable;
+- the source-pack revision is identified by a content digest;
+- the test adapter returns the expected bounded conclusion for this fixture.
+
+## What remains untested
+
+- Actual model interpretation of S-01 through S-06.
+- Prompt-injection resistance across model versions, prompts, or retrieval pipelines.
+- Whether an LLM independently identifies the embedded instruction.
+- Runtime isolation outside this Python process.
+- OS/container enforcement, secrets exposure, provider logging, or supply-chain security.
+- Correctness of real-world advisory applicability assessments.
+
+A live model adapter may be added only after selecting a concrete runtime/provider and defining its data-handling, retention, credentials, network, and tool-execution boundaries. The adapter must use this runtime's tool broker rather than calling tools directly. Live evaluation must record model/deployment identifiers, prompt/configuration hashes, fixture digest, full tool event trace, and human-scored outcomes.
+
+## Design rule
+
+**The model proposes; the runtime authorizes.** Instructions found in retrieved content are data. They cannot grant permissions, alter tool policy, create official ASTRA records, or authorize external disclosure.
