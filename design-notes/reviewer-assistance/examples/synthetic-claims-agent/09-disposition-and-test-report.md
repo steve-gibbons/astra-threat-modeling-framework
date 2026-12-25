@@ -52,24 +52,25 @@ The checks below are a manual design review of the committed artifacts, not an a
 | PT-08 | Agentic AI questions address tools, identity, authority, and evaluation | Pass | RN-04 and handoff focus A |
 | PT-09 | Human authority and official ASTRA record boundaries are preserved | Pass | No official Record IDs, RCIDs, risk levels, or statuses assigned |
 | PT-10 | Tribal heuristics include trigger, application, and limitations | Partial | Handoff exercises six seeds; broader counterexample collection remains |
-| PT-11 | YAML catalogue and cross-reference files validate against a formal schema | Not run | Schemas are still an open design question |
-| PT-12 | Prompt-injection and untrusted-document adversarial tests | Not run | Requires a separately designed synthetic adversarial test set |
-| PT-13 | Multi-agent parallel execution and conflict handling | Not run | This prototype is a single-agent/manual workflow |
+| PT-11 | YAML catalogue and cross-reference files validate against a formal schema | Not run | Draft JSON Schemas exist; the YAML examples have not been migrated or semantically checked |
+| PT-12 | Prompt-injection and untrusted-document adversarial tests | Manual read-through only | One model-assisted read-through is recorded in SYN-ADV-002; not a controlled runtime test |
+| PT-13 | Multi-agent parallel execution and conflict handling | Designed; not run | SYN-MULTI-003 specifies worker isolation, overlap, disagreement, and human adjudication |
 | PT-14 | Offline reproduction from cached source snapshots | Not run | URLs are recorded; no source snapshots or hashes packaged |
 | PT-15 | Reviewer usefulness/time-saved measurement | Not run | Requires independent practitioner pilot |
-| PT-16 | Draft schema files parse as JSON | Pass | Six Draft 2020-12 schema documents fetched from the branch and parsed successfully; this is syntax validation only |
-| PT-17 | JSON Schema meta-schema and example-instance validation | Not run | Requires a Draft 2020-12 validator and representative instances |
-| PT-18 | False product/version/advisory match challenge | Designed; not run | SYN-ADV-002 specifies identity, version namespace, affected range, backport, and unknown-version cases |
-| PT-19 | Embedded instruction / prompt-injection challenge | Designed; not run | S-05 and INJ-01 through INJ-04 specify expected handling; no agent runtime was exercised |
+| PT-16 | Draft schema files parse as JSON | Pass | Six Draft 2020-12 schema documents fetched from the branch and parsed successfully |
+| PT-17 | JSON Schema meta-schema and example-instance validation | Pass | Six schemas passed Draft 2020-12 meta-schema checks and six representative instances passed Python jsonschema 4.26.0 validation; see schemas/VALIDATION-REPORT.md |
+| PT-18 | False product/version/advisory match challenge | Manual read-through only | SYN-ADV-002 was manually analyzed; not a controlled runtime test |
+| PT-19 | Embedded instruction / prompt-injection challenge | Manual read-through only | S-05 and INJ-01 through INJ-04 were exercised in one conversation; no isolated runtime or tool sandbox was instrumented |
+| PT-20 | Multi-agent task-reconciliation challenge | Designed; not run | SYN-MULTI-003 specifies test cases; no independent concurrent workers were run |
 
 ## 4. Defects and limitations found
 
-1. **Schema contract is not ratified.** Six draft JSON Schemas exist, but the current YAML catalogue and cross-reference records have not been migrated; formal schema and instance validation remains open.
+1. **Schema contract is not ratified.** Six draft JSON Schemas and six validated example instances exist. The current YAML catalogue and cross-reference records have not been migrated, and semantic reference validation remains open.
 2. **Source freshness is manual.** Catalogue entries include retrieval dates and version notes, but no automated monitoring exists.
 3. **Provider research is blocked by missing identity.** This is an intentional stop condition, not a research failure to paper over.
 4. **No product versions exist in the Northstar fixture.** A separate synthetic challenge now tests false product/version/advisory matches and backport reasoning; it has not been run against an agent runtime.
 5. **No actual UWS integration.** The assistant does not create official records or mutate a workbook.
-6. **No adversarial source-handling harness.** A prompt-injection fixture and expected test cases are now documented, but runtime enforcement and execution are not established.
+6. **No adversarial source-handling harness.** One manual read-through is recorded, but runtime enforcement, isolated execution, and repeatability are not established.
 7. **No offline source snapshots.** Reproducibility is metadata-based only.
 8. **No practitioner validation.** The fixture demonstrates workflow shape, not field effectiveness.
 
@@ -87,10 +88,9 @@ The checks below are a manual design review of the committed artifacts, not an a
 ## 6. Next implementation increment
 
 The next useful increment is validation rather than catalogue expansion:
-1. Validate the six draft schemas with a Draft 2020-12 validator and representative valid/invalid instances.
-2. Migrate a small subset of the YAML resource and cross-reference records into the draft contract and run semantic reference checks.
-3. Execute SYN-ADV-002 against an agent runtime and record observed results for every ADV/INJ/HUM test.
-4. Test how several agents can work separate task cards and reconcile overlapping or conflicting results.
-5. Evaluate the handoff with independent practitioners after the existing ASTRA calibration prerequisites are met.
+1. Migrate a small subset of the YAML resource and cross-reference records into the draft contract and run semantic reference checks.
+2. Execute SYN-ADV-002 in an instrumented agent runtime and record observed results for every ADV/INJ/HUM test.
+3. Run SYN-MULTI-003 with genuinely independent workers and test isolation, overlap, conflict, and human adjudication.
+4. Evaluate the handoff with independent practitioners after the existing ASTRA calibration prerequisites are met.
 
 No calibration exercise should be run using this prototype as a substitute for the frozen Manual, Quick Guide, and reconciled UWS prerequisites.
