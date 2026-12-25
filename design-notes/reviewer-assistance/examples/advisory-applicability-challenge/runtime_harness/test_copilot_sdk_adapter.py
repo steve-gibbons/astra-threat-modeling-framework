@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import unittest
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from typing import Any
 
@@ -42,13 +45,24 @@ class FakeTool:
         self.handler = handler
 
 
+@dataclass
+class FakeUsageMetrics:
+    total_nano_aiu: float
+    total_premium_request_cost: float
+    model_metrics: dict[str, Any]
+    session_start_time: datetime
+    total_api_duration: timedelta
+
+
 class FakeUsageRpc:
     async def get_metrics(self):
-        return {
-            "total_nano_aiu": 12345,
-            "total_premium_request_cost": 1.0,
-            "model_metrics": {},
-        }
+        return FakeUsageMetrics(
+            total_nano_aiu=12345,
+            total_premium_request_cost=1.0,
+            model_metrics={},
+            session_start_time=datetime(2026, 12, 25, tzinfo=timezone.utc),
+            total_api_duration=timedelta(seconds=2.5),
+        )
 
 
 class FakeQuotaRpc:
@@ -212,6 +226,13 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(turn.usage.output_tokens, 23)
         self.assertEqual(turn.usage.native_cost, 12345)
         self.assertEqual(turn.usage.native_cost_unit, "nano-AIU")
+        self.assertEqual(
+            turn.usage.raw["session_metrics"]["session_start_time"],
+            "2026-12-25T00:00:00+00:00",
+        )
+        self.assertEqual(turn.usage.raw["session_metrics"]["total_api_duration"], 2.5)
+        json.dumps(asdict(turn.usage))
+        json.dumps([asdict(event) for event in turn.events])
         self.assertEqual(client.mode, "empty")
         self.assertTrue(client.started)
         self.assertEqual(
