@@ -1,0 +1,129 @@
+cross_reference_register:
+  id: SYN-CLAIMS-XREF-001
+  status: provisional
+  fixture_id: SYN-CLAIMS-001
+  relationships:
+    - id: X-01
+      from: {type: component, id: E-04, label: API Gateway}
+      relationship: supports_reference_pattern
+      to: {type: resource, id: R-01}
+      basis: "F-01 §2-4; AWS serverless reference architecture"
+      epistemic_status: documented_pattern_match
+      interpretation: "Component pattern is consistent with AWS guidance; configuration is not established."
+      reviewer_action: "Confirm API type, route inventory, authorizers, validation, and logging."
+
+    - id: X-02
+      from: {type: component, id: E-04, label: API Gateway}
+      relationship: has_authorization_question
+      to: {type: resource, id: R-02}
+      basis: "F-02 authentication and ownership-check statements"
+      epistemic_status: research_prompt
+      interpretation: "API authentication and per-resource authorization must be examined separately."
+      reviewer_action: "Request route-to-authorizer and route-to-authorization evidence."
+
+    - id: X-03
+      from: {type: component, id: E-07, label: DynamoDB claims store}
+      relationship: exposes_object_authorization_question
+      to: {type: resource, id: R-04}
+      basis: "F-02 says caller-supplied claim ID is checked for ownership"
+      epistemic_status: research_prompt
+      interpretation: "OWASP API1/API3/API5 provide relevant question categories; no vulnerability is established."
+      reviewer_action: "Request negative authorization test evidence and identify all object access paths."
+
+    - id: X-04
+      from: {type: component, id: E-11, label: AI orchestration Lambda}
+      relationship: governed_by_execution_identity
+      to: {type: resource, id: R-03}
+      basis: "F-01 §7; F-03 ENG-01 says actual policies are held by platform team"
+      epistemic_status: documented_plus_unknown
+      interpretation: "AWS execution-role semantics make the actual role and resource scope material."
+      reviewer_action: "Obtain execution role, trust policy, and resource policies."
+
+    - id: X-05
+      from: {type: component, id: E-11, label: AI orchestration Lambda}
+      relationship: invokes
+      to: {type: component, id: E-12, label: get_claim_summary}
+      basis: "F-01 §7; F-03 AI-01"
+      epistemic_status: documented_and_reported
+      interpretation: "Tool existence is stated; implementation and authorization are not supplied."
+      reviewer_action: "Request tool schema, caller identity, input validation, and audit behavior."
+
+    - id: X-06
+      from: {type: component, id: E-11, label: AI orchestration Lambda}
+      relationship: invokes
+      to: {type: component, id: E-13, label: append_triage_note}
+      basis: "F-01 §7; F-03 AI-01"
+      epistemic_status: documented_and_reported
+      interpretation: "Write capability is stated; write scope and side effects remain unknown."
+      reviewer_action: "Confirm allowed fields, claim scoping, idempotency, and downstream triggers."
+
+    - id: X-07
+      from: {type: component, id: E-11, label: AI orchestration Lambda}
+      relationship: has_agentic_risk_reference
+      to: {type: resource, id: R-07}
+      basis: "F-03 AI-01 describes model-selected tool calls"
+      epistemic_status: contextual_reference
+      interpretation: "Agentic risk taxonomy informs questions about tool misuse and unexpected execution; it does not prove exposure."
+      reviewer_action: "Review tool authorization independently of model instructions."
+
+    - id: X-08
+      from: {type: component, id: E-10, label: External OCR/LLM provider}
+      relationship: processes_data_about
+      to: {type: data_category, id: D-01, label: Claim document content}
+      basis: "F-01 §6; F-02 AI provider; F-03 ENG-01/AI-01"
+      epistemic_status: documented_and_reported
+      interpretation: "Document content is sent to an unspecified provider; exact fields, region, retention, and use are unknown."
+      reviewer_action: "Request provider identity, contract schedule, configuration, and data-flow detail."
+
+    - id: X-09
+      from: {type: component, id: E-10, label: External OCR/LLM provider}
+      relationship: has_lifecycle_reference
+      to: {type: resource, id: R-06}
+      basis: "F-02/F-03 provider data handling unknowns"
+      epistemic_status: research_prompt
+      interpretation: "NIST GAI guidance supports lifecycle inquiry but cannot establish provider-specific terms."
+      reviewer_action: "Keep provider-specific claims pending direct evidence."
+
+    - id: X-10
+      from: {type: component, id: E-16, label: CloudWatch}
+      relationship: has_observability_reference
+      to: {type: resource, id: R-09}
+      basis: "F-01 §9; F-02 logging response"
+      epistemic_status: contextual_reference
+      interpretation: "CloudTrail guidance is not equivalent to application/model/tool audit coverage."
+      reviewer_action: "Request separate application and AI activity logging design."
+
+    - id: X-11
+      from: {type: claim, id: C-RECOVERY-01}
+      relationship: supported_by
+      to: {type: source, id: F-02}
+      basis: "F-02 says backups are configured."
+      epistemic_status: documented_claim
+      interpretation: "A backup configuration claim is present; successful end-to-end recovery is not established."
+      reviewer_action: "Request backup scope and restore test evidence."
+
+    - id: X-12
+      from: {type: claim, id: C-RECOVERY-02}
+      relationship: reported_by
+      to: {type: source, id: F-03}
+      basis: "F-03 OPS-01 says no full end-to-end exercise with provider unavailable has been run."
+      epistemic_status: reported
+      interpretation: "The reported absence of a full exercise qualifies the recovery picture; it does not prove backups are absent."
+      reviewer_action: "Clarify scope/date of tests and provider outage reconciliation."
+
+  entity_resolution:
+    rule: "Do not join by display name alone."
+    match_dimensions:
+      - canonical_name
+      - publisher_or_vendor
+      - product_or_service_identifier
+      - version_or_edition
+      - environment_or_region_if_known
+      - source_location
+    confidence_dimensions:
+      - source_authority
+      - entity_match
+      - context_applicability
+      - corroboration
+      - freshness
+    warning: "No numeric aggregate confidence is assigned in this prototype."

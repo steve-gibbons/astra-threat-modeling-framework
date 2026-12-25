@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/astra/reviewer-assistance/0.1.0/claim.schema.json",
+  "title": "Reviewer-assistance evidence claim",
+  "description": "An atomic statement and its source links, limitations, and epistemic character. Not an ASTRA record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "claim_id", "statement", "epistemic_status", "source_ids", "limitations"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "claim_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$" },
+    "statement": { "type": "string", "minLength": 1, "maxLength": 3000 },
+    "epistemic_status": { "enum": ["documented", "reported", "observed", "inferred", "assumed", "disputed", "unknown"] },
+    "source_ids": { "type": "array", "minItems": 1, "items": { "type": "string" }, "uniqueItems": true },
+    "supporting_source_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "challenging_source_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "entity_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "applicability": { "type": "string", "maxLength": 2000 },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "maxLength": 1000 } },
+    "reviewer_question": { "type": "string", "maxLength": 2000 },
+    "supersedes_claim_id": { "type": "string" }
+  }
+}

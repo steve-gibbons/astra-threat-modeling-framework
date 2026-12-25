@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-07",
+  "from": {"object_type": "component", "object_id": "E-11", "label": "AI orchestration Lambda"},
+  "relationship": "has_agentic_risk_reference",
+  "to": {"object_type": "resource", "object_id": "R-07", "label": "OWASP Top 10 for Agentic Applications 2026"},
+  "basis": "F-03 AI-01 describes model-selected tool calls; resource R-07 supplies an agentic risk taxonomy.",
+  "source_ids": ["F-03"],
+  "epistemic_status": "contextual_reference",
+  "interpretation": "The taxonomy informs questions about tool misuse and delegated identity; it does not prove exposure or vulnerability.",
+  "reviewer_action": "Review tool authorization independently of model instructions.",
+  "match_dimensions": ["component function", "agent/tool architecture", "research question"],
+  "match_limitations": ["This is a contextual research link, not an entity identity match or finding."]
+}

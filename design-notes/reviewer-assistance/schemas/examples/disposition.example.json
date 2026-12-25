@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "disposition_id": "DISP-EXAMPLE-001",
+  "item_id": "CLAIM-EXAMPLE-001",
+  "reviewer_role": "Human ASTRA reviewer",
+  "decision": "request_more_evidence",
+  "rationale": "The supplied design statement does not establish deployed configuration.",
+  "accepted_source_ids": ["SRC-EXAMPLE-001"],
+  "follow_up": ["Request route-to-authorizer configuration."],
+  "decided_at": "2026-12-25T13:00:00Z",
+  "official_astra_record_created": false
+}
