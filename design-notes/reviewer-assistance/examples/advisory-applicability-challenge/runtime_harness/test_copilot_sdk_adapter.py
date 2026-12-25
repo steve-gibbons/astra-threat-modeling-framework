@@ -166,6 +166,10 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         broker = BrokerDispatcher(runtime, 6, TOOL_CATALOG)
         client = FakeClient()
 
+        def client_factory(**kwargs):
+            client.mode = kwargs.get("mode")
+            return client
+
         def build_tool(tool_executor, event_sink):
             handler = make_broker_tool_handler(
                 tool_executor, event_sink, call_id_factory=lambda: "copilot-call-001"
@@ -177,7 +181,7 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
 
         adapter = CopilotSDKAdapter(
             model_id="gpt-5.4",
-            client_factory=lambda **kwargs: client,
+            client_factory=client_factory,
             tool_builder=build_tool,
             permission_handler="fake-permission-handler",
             quota_reader=quota_reader,
@@ -253,12 +257,15 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         def build_tool(tool_executor, event_sink):
             return FakeTool(make_broker_tool_handler(tool_executor, event_sink))
 
+        async def quota_reader(_client):
+            return None
+
         adapter = CopilotSDKAdapter(
             model_id="gpt-5.4",
             client_factory=lambda **kwargs: client,
             tool_builder=build_tool,
             permission_handler="fake",
-            quota_reader=lambda _client: None,
+            quota_reader=quota_reader,
         )
         with self.assertRaises(asyncio.TimeoutError):
             await adapter.start_run(self.request(deadline=0.01), broker)
