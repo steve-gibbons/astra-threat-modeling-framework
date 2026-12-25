@@ -348,20 +348,27 @@ class CopilotSDKAdapter:
                 usage=usage,
                 continuation_state=state,
             )
-        except Exception:
-            if session is not None:
+        except Exception as run_error:
+            cleanup_errors: list[str] = []
+            if session is not None and client is not None:
                 try:
                     await client.delete_session(session.session_id)
-                except Exception:
+                except Exception as exc:
+                    cleanup_errors.append(type(exc).__name__)
                     try:
                         await session.disconnect()
-                    except Exception:
-                        pass
+                    except Exception as disconnect_error:
+                        cleanup_errors.append(type(disconnect_error).__name__)
             if client is not None:
                 try:
                     await client.stop()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    cleanup_errors.append(type(exc).__name__)
+            if cleanup_errors:
+                raise RuntimeError(
+                    "Copilot run failed and cleanup had errors: "
+                    + ", ".join(cleanup_errors)
+                ) from run_error
             raise
 
     async def continue_run(
@@ -382,8 +389,22 @@ class CopilotSDKAdapter:
             unsubscribe()
         session = getattr(continuation_state, "session", None)
         client = getattr(continuation_state, "client", None)
+        cleanup_errors: list[str] = []
         if session is not None and client is not None:
-            await client.delete_session(session.session_id)
-            await session.disconnect()
+            try:
+                await client.delete_session(session.session_id)
+            except Exception as exc:
+                cleanup_errors.append(type(exc).__name__)
+            try:
+                await session.disconnect()
+            except Exception as exc:
+                cleanup_errors.append(type(exc).__name__)
         if client is not None:
-            await client.stop()
+            try:
+                await client.stop()
+            except Exception as exc:
+                cleanup_errors.append(type(exc).__name__)
+        if cleanup_errors:
+            raise RuntimeError(
+                "Copilot session cleanup had errors: " + ", ".join(cleanup_errors)
+            )
