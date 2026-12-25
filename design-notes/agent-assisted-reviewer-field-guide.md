@@ -6,6 +6,8 @@
 
 > The agent assists the reviewer; it does not become the reviewer. It may research, retrieve, compare, organize, map, validate consistency, and propose questions. The human reviewer retains authority over scope, interpretation, official ASTRA records, RCIDs, risk ratings, recommendations, and acceptance decisions.
 
+**Working prototype:** The [Reviewer-Assistance Prototype](reviewer-assistance/README.md) now contains a synthetic end-to-end example, source pack, extracted architecture, phase-linked research tasks, curated resource catalogue, source-backed research notes, cross-reference register, contradiction/evidence-gap register, human handoff, and disposition/test report. It exercises the roadmap without ratifying schemas or changing ASTRA methodology.
+
 ## Contents
 
 1. Purpose and design principles
@@ -890,39 +892,40 @@ Keep one canonical resource record; have playbooks link to it. Keep reusable kno
 - [x] Map assistance opportunities to Align, Study, Target, Review, Analyze.
 - [x] Define resource classes and starter sources.
 - [x] Define candidate source, evidence, and cross-reference metadata.
-- [ ] Ratify resource and task schemas.
+- [ ] Ratify resource and task schemas (prototype records remain illustrative; schema validation not yet run).
 - [ ] Reconcile with engagement package artifact identity, versioning, access, and provenance.
 
 ### Stage 2 — Build the first useful resource catalogue
-- [ ] Create structured resource schema.
+- [ ] Create and ratify structured resource schema.
 - [ ] Add verified ASTRA-native sources and exact version metadata.
-- [ ] Add curated official sources for vulnerability, architecture, privacy, AI, cloud, and resilience.
-- [ ] Verify canonical URLs, current editions, access restrictions, and descriptions.
-- [ ] Add resource-to-lens and resource-to-phase mappings.
+- [x] Add a small curated official source slice for architecture, API security, identity, AI, and control guidance.
+- [ ] Verify the full catalogue's canonical URLs, current editions, access restrictions, and descriptions.
+- [x] Demonstrate resource-to-lens and resource-to-phase mappings in the prototype.
 
 ### Stage 3 — Build high-value playbooks
 - [ ] Product/version and lifecycle verification.
 - [ ] Vulnerability applicability research.
-- [ ] Architecture and dependency discovery.
-- [ ] Standards/control mapping.
+- [x] Architecture and dependency discovery (synthetic end-to-end slice).
+- [x] Standards/control mapping (bounded reference note; no compliance determination).
 - [ ] Regulatory and contractual discovery.
-- [ ] Contradiction and evidence-gap analysis.
-- [ ] Specialist referral.
+- [x] Contradiction and evidence-gap analysis (synthetic conflicting inputs).
+- [x] Specialist referral prompts (candidate triggers only).
 
 ### Stage 4 — Seed tribal knowledge
 - [ ] Collect candidate heuristics from practitioner experience.
 - [ ] Label anecdotal, corroborated, researched, validated, or retired.
 - [ ] Add counterexamples and exceptions.
-- [ ] Link each item to questions and evidence that can test it.
+- [x] Link initial heuristic seeds to questions and evidence in a synthetic example.
+- [ ] Corroborate seeds, add counterexamples, and obtain practitioner validation.
 
 ### Stage 5 — Pilot agent task execution
-- [ ] Run tasks against synthetic engagement materials.
-- [ ] Verify claim traceability to accessible sources.
+- [x] Run a manual research workflow against synthetic engagement materials.
+- [x] Trace material claims to source records and bounded research notes.
 - [ ] Test false entity matches and stale-version handling.
 - [ ] Test prompt-injection/untrusted-source handling.
-- [ ] Test contradictory documents and incomplete evidence.
-- [ ] Confirm no output becomes official without human approval.
-- [ ] Measure reviewer usefulness, correction burden, and time saved.
+- [x] Test contradictory documents and incomplete evidence through a designed fixture.
+- [x] Preserve human-only disposition and prevent prototype output from becoming official ASTRA records.
+- [ ] Measure reviewer usefulness, correction burden, and time saved with practitioners.
 
 ### Stage 6 — Expand and maintain
 - [ ] Add domain playbooks based on review demand.
@@ -931,4 +934,4 @@ Keep one canonical resource record; have playbooks link to it. Keep reusable kno
 - [ ] Integrate with offline review package only after package/access design is settled.
 - [ ] Publish concise human guide and agent-readable index.
 
-**Current conclusion:** The scaffold is sufficient to begin building a reviewer-assistance knowledge base. The next best step is not collecting hundreds of links. Validate a small end-to-end slice: one architecture question, one research task, a handful of authoritative resources, a traceable research note, a cross-reference, and explicit human disposition. That tests the information architecture before the catalogue grows.
+**Current conclusion:** A first end-to-end synthetic slice now exists in the [Reviewer-Assistance Prototype](reviewer-assistance/README.md). It demonstrates the flow from source material through extraction, research, cross-references, contradiction analysis, and human handoff. It does not yet validate formal schemas, adversarial source handling, multi-agent coordination, offline reproducibility, or practitioner usefulness. The next step is to test those failure modes before expanding the catalogue.
