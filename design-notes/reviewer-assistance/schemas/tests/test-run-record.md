@@ -12,7 +12,7 @@
 
 ## Execution
 
-The validator module and its unit-test logic were placed in a temporary repository-shaped harness so the module's repository-root path calculation could be exercised. The validator module passed Python bytecode compilation.
+The validator's semantic helper logic and the seven unit-test cases were mirrored into a temporary repository-shaped harness. The harness copy passed Python bytecode compilation. This was not execution of the checked-in validator against the repository's actual fixture tree.
 
 Command:
 
