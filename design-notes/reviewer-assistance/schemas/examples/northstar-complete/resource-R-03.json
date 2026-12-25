@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-03",
+  "title": "How Lambda works — execution roles and permissions",
+  "publisher": "Amazon Web Services",
+  "source_class": "vendor_product_documentation",
+  "canonical_uri": "https://docs.aws.amazon.com/lambda/latest/dg/concepts-basics.html",
+  "related_uris": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+  ],
+  "publication_or_version": "Current online developer documentation; retrieved 2026-12-25",
+  "phases": [
+    "Study",
+    "Review",
+    "Analyze"
+  ],
+  "lenses": [
+    "identity",
+    "cloud_architecture",
+    "least_privilege"
+  ],
+  "useful_for": [
+    "Understanding Lambda execution roles and permissions to access other AWS resources.",
+    "Framing evidence requests for actual role policies and resource scope."
+  ],
+  "authority_for": [
+    "AWS Lambda execution-role behavior and AWS guidance."
+  ],
+  "not_authority_for": [
+    "The permissions assigned to Northstar's functions."
+  ],
+  "caveats": [
+    "Actual IAM policies, trust policies, resource policies, and access activity are required."
+  ],
+  "freshness_policy": "Catalogue retrieval date: 2026-12-25; re-check current developer documentation at use.",
+  "licence_or_access_note": "Source pointer only; check licence/access before caching or redistribution."
+}
