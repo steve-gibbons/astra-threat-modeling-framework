@@ -51,7 +51,7 @@ This addendum records implementation progress after the parent field guide's roa
 - The advisory applicability fixture includes false product/version matches and embedded untrusted instructions.
 - One manual model-assisted read-through is recorded. It is not a controlled runtime or security test.
 
-**Stage 3 next gate:** execute the fixture in an instrumented agent runtime with observable retrieval, tool permissions, and repeatable test cases.
+**Stage 3 next gate:** add a concrete model adapter only after selecting a runtime/provider and documenting data handling, retention, credentials, network boundaries, and tool mediation; then run repeated model-specific tests with human scoring.
 
 ## Stage 4 — Tribal knowledge
 
