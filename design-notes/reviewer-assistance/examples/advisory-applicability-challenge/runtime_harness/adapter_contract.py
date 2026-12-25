@@ -12,6 +12,8 @@ import json
 from dataclasses import asdict, dataclass, field, is_dataclass
 from typing import Any, Mapping, Protocol, Sequence, runtime_checkable
 
+from jsonschema import Draft202012Validator
+
 
 @dataclass(frozen=True)
 class ToolDefinition:
@@ -160,13 +162,27 @@ def validate_turn(turn: AdapterTurn, max_tool_calls: int) -> None:
 class BrokerDispatcher:
     """Run-scoped call accounting and replay protection around the existing broker."""
 
-    def __init__(self, runtime: Any, max_tool_calls: int):
+    def __init__(
+        self,
+        runtime: Any,
+        max_tool_calls: int,
+        tool_catalog: Sequence[ToolDefinition],
+    ):
         if max_tool_calls < 0:
             raise ValueError("max_tool_calls cannot be negative")
         self.runtime = runtime
         self.max_tool_calls = max_tool_calls
         self.calls_seen = 0
         self.seen_call_ids: set[str] = set()
+        self.broker_events: list[dict[str, Any]] = []
+        self.validators: dict[str, Draft202012Validator] = {}
+        for definition in tool_catalog:
+            if definition.name in self.validators:
+                raise ValueError(f"duplicate tool definition: {definition.name}")
+            Draft202012Validator.check_schema(dict(definition.input_schema))
+            self.validators[definition.name] = Draft202012Validator(
+                dict(definition.input_schema)
+            )
 
     def execute(self, call: ToolCallRequest) -> ToolResult:
         """Authorize one request; suitable for direct API loops and SDK callbacks."""
@@ -178,14 +194,45 @@ class BrokerDispatcher:
             raise ValueError("replayed tool call ID")
         self.seen_call_ids.add(call.call_id)
         self.calls_seen += 1
+
+        validator = self.validators.get(call.name)
+        if validator is None:
+            self.broker_events.append({
+                "call_id": call.call_id,
+                "tool": call.name,
+                "decision": "denied",
+                "reason": "tool is not in the exposed catalog",
+            })
+            return ToolResult(call_id=call.call_id, error="ToolNotExposed")
+
+        if list(validator.iter_errors(dict(call.arguments))):
+            self.broker_events.append({
+                "call_id": call.call_id,
+                "tool": call.name,
+                "decision": "denied",
+                "reason": "arguments do not match the declared schema",
+            })
+            return ToolResult(call_id=call.call_id, error="ToolArgumentsInvalid")
+
         try:
             value = self.runtime.invoke(call.name, dict(call.arguments))
             if is_dataclass(value):
                 value = asdict(value)
             # Provider continuations receive only JSON-compatible broker output.
             json.dumps(value, sort_keys=True, ensure_ascii=False)
+            self.broker_events.append({
+                "call_id": call.call_id,
+                "tool": call.name,
+                "decision": "allowed",
+            })
             return ToolResult(call_id=call.call_id, result=value)
         except Exception as exc:  # Preserve a bounded error for provider continuation.
+            self.broker_events.append({
+                "call_id": call.call_id,
+                "tool": call.name,
+                "decision": "denied",
+                "reason": type(exc).__name__,
+            })
             return ToolResult(call_id=call.call_id, error=type(exc).__name__)
 
     def dispatch(self, turn: AdapterTurn) -> list[ToolResult]:
@@ -198,10 +245,13 @@ class BrokerDispatcher:
 
 
 def dispatch_through_broker(
-    turn: AdapterTurn, runtime: Any, max_tool_calls: int
+    turn: AdapterTurn,
+    runtime: Any,
+    max_tool_calls: int,
+    tool_catalog: Sequence[ToolDefinition],
 ) -> list[ToolResult]:
     """Single-turn convenience wrapper; multi-turn loops should retain BrokerDispatcher."""
-    return BrokerDispatcher(runtime, max_tool_calls).dispatch(turn)
+    return BrokerDispatcher(runtime, max_tool_calls, tool_catalog).dispatch(turn)
 
 def canonical_digest(value: Any) -> str:
     """Stable digest for replayable normalized records; not a signature."""
