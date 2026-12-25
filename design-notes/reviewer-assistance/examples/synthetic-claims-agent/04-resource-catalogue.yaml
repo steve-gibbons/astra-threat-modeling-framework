@@ -12,7 +12,7 @@ resources:
     title: "Serverless Applications Lens"
     publisher: "Amazon Web Services"
     source_class: vendor_architecture_guidance
-    url: "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html"
+    url: "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/restful-microservices.html"
     related_reference: "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/serverless-applications-lens/wellarchitected-serverless-applications-lens.pdf#page=15"
     publication_or_version: "AWS Well-Architected Framework lens; version/date must be checked at use"
     phases: [Study, Target, Analyze]
@@ -69,7 +69,7 @@ resources:
     title: "OWASP Top 10 API Security Risks — 2023"
     publisher: "OWASP API Security Project"
     source_class: community_security_reference
-    url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    url: "https://api-security.owasp.org/editions/2023/en/0x11-t10/"
     related_reference: "https://api-security.owasp.org/editions/2023/en/0x11-t10/"
     publication_or_version: "2023 edition"
     phases: [Study, Target, Review, Analyze]
@@ -126,7 +126,7 @@ resources:
     title: "OWASP Top 10 for Agentic Applications 2026"
     publisher: "OWASP GenAI Security Project"
     source_class: community_security_reference
-    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+    url: "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
     related_reference: "https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf"
     publication_or_version: "2026 edition; PDF retrieved 2026-12-25"
     phases: [Study, Target, Review, Analyze]
