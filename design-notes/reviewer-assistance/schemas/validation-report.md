@@ -29,7 +29,7 @@ The repository contains:
 - `tests/test-run-record.md`: records the authoritative CI run and results.
 - `.github/workflows/reviewer-assistance-validation.yml`: runs the validator and unit tests on branch updates and matching pull requests.
 
-[GitHub Actions run #3](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842115862) passed against the actual repository checkout:
+[GitHub Actions run #21](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842332437) passed against the current branch checkout (run #3 also passed after the validator fix):
 
 | Check | Result |
 |---|---|
@@ -44,7 +44,7 @@ The repository contains:
 | Cross-reference source provenance | Pass |
 | Semantic unit tests | Pass — 7/7 |
 
-The first workflow run caught an over-escaped regular expression in the workspace-wide identifier aggregation. That implementation defect was corrected; run #3 passed afterward.
+The first workflow run caught an over-escaped regular expression in the workspace-wide identifier aggregation. That implementation defect was corrected; runs #3 and #21 passed afterward.
 
 ## 4. Explicit semantic boundary
 
