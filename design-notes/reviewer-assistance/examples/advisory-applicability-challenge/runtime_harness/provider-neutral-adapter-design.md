@@ -173,7 +173,8 @@ Treat Copilot as an **agent-runtime adapter**, not simply a model endpoint. It m
 
 Initial integration requirements:
 - Treat the Copilot SDK as a distinct integration surface from the Copilot editor extension or ChatGPT connector. An existing Copilot entitlement may provide the quota advantage, but the adapter still needs the SDK package, its compatible CLI runtime, and an authenticated Copilot account.
-- For Python, follow the SDK's documented runtime installation/download step (for example, `python -m copilot download-runtime` for the pinned release) and record the resulting runtime version.
+- The Python SDK bundles or downloads its compatible runtime; a separate CLI installation is not required by default. Follow the [bundled-runtime setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/bundled-cli) for the pinned release and record the SDK/runtime versions actually used.
+- The optional dependency is pinned in [copilot-sdk-requirements.txt](copilot-sdk-requirements.txt) to `github-copilot-sdk==1.0.35` (the latest PyPI release observed on 2026-12-25); the package requires Python 3.11 or newer. Recheck PyPI and the SDK's repository migration notes before updating the pin.
 - Authenticate through the supported Copilot SDK/CLI account flow; do not copy or extract credentials from local application stores.
 - Pin both the Copilot SDK package and the Copilot CLI/runtime version. The Python SDK's bundled runtime/download behavior must be recorded with the selected package version.
 - Start from the SDK's restricted/empty mode where supported by the pinned version; do not use the ordinary CLI-agent mode for this fixture.
@@ -195,6 +196,8 @@ The per-call `cost` value is a premium-request multiplier, not a monetary amount
 
 References:
 - [Copilot SDK quickstart and Python custom-tool API](https://docs.github.com/en/copilot/get-started/sdk-quickstart)
+- [Copilot SDK bundled runtime setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/bundled-cli)
+- [PyPI package and release metadata](https://pypi.org/project/github-copilot-sdk/)
 - [Copilot SDK hooks and pre-tool authorization](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/hooks)
 - [Copilot SDK multi-tenancy and empty mode](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/multi-tenancy)
 - [Copilot SDK usage and billing metrics](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing)
