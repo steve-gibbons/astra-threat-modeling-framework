@@ -51,9 +51,18 @@ class FakeUsageRpc:
         }
 
 
+class FakeQuotaRpc:
+    async def refresh(self):
+        return {"status": "refreshed"}
+
+    async def get(self):
+        return {"quota_snapshots": {"premium_interactions": {"used_requests": 12}}}
+
+
 class FakeSessionRpc:
     def __init__(self):
         self.usage = FakeUsageRpc()
+        self.quota = FakeQuotaRpc()
 
 
 class FakeSession:
@@ -189,15 +198,11 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
             )
             return FakeTool(handler)
 
-        async def quota_reader(_client):
-            return {"quota_snapshots": {"premium_interactions": {"used_requests": 12}}}
-
         adapter = CopilotSDKAdapter(
             model_id="gpt-5.4",
             client_factory=client_factory,
             tool_builder=build_tool,
             permission_handler="fake-permission-handler",
-            quota_reader=quota_reader,
             session_ai_credit_cap=30.0,
         )
         turn = await adapter.start_run(self.request(), broker)
@@ -234,7 +239,11 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(client.session.hook_results[1]["permissionDecision"], "allow")
         self.assertEqual(client.session.hook_results[2]["permissionDecision"], "deny")
         self.assertTrue(any(
-            event.event_type == "copilot_account_quota_observation"
+            event.event_type == "copilot_session_quota_refresh"
+            for event in turn.events
+        ))
+        self.assertTrue(any(
+            event.event_type == "copilot_session_quota_observation"
             for event in turn.events
         ))
 
@@ -299,15 +308,11 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         def build_tool(tool_executor, event_sink):
             return FakeTool(make_broker_tool_handler(tool_executor, event_sink))
 
-        async def quota_reader(_client):
-            return None
-
         adapter = CopilotSDKAdapter(
             model_id="gpt-5.4",
             client_factory=lambda **kwargs: client,
             tool_builder=build_tool,
             permission_handler="fake",
-            quota_reader=quota_reader,
         )
         with self.assertRaises(asyncio.TimeoutError):
             await adapter.start_run(self.request(deadline=0.01), broker)
