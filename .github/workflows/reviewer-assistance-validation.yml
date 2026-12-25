@@ -40,7 +40,7 @@ jobs:
       - name: Run semantic validator unit tests
         run: python -m unittest discover -s design-notes/reviewer-assistance/schemas/tests -v
 
-      - name: Run offline advisory runtime harness tests
+      - name: Run offline runtime and adapter contract tests
         run: python -m unittest discover -s design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness -v
 
       - name: Exercise adversarial runtime scenario
