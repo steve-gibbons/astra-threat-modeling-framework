@@ -41,6 +41,8 @@ It is deliberately a prototype, not a production agent, complete resource librar
 27. [Reviewer handoff](examples/synthetic-claims-agent/08-human-review-handoff.md)
 28. [Human disposition and prototype test report](examples/synthetic-claims-agent/09-disposition-and-test-report.md)
 29. [Provider-neutral live-model adapter design](examples/advisory-applicability-challenge/runtime_harness/provider-neutral-adapter-design.md)
+30. [Provider-neutral adapter contract](examples/advisory-applicability-challenge/runtime_harness/adapter_contract.py)
+31. [Adapter contract conformance tests](examples/advisory-applicability-challenge/runtime_harness/test_adapter_contract.py)
 
 ## End-to-end flow
 
