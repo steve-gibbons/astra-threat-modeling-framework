@@ -2,13 +2,13 @@
 
 **Contract version:** 0.1.0  
 **Report date:** 2026-12-25  
-**Status:** Initial schema/example checks passed before the latest enum extension. Complete resource and relationship migration is committed; its new validator and unit tests have not yet been executed. No ratification claim is made.
+**Status:** Full Northstar resource and cross-reference migration passed schema and semantic validation in GitHub Actions run #3. The contract remains provisional and is not ratified.
 
 ## 1. Earlier structural validation
 
 The initial six schema definitions passed JSON Schema Draft 2020-12 meta-schema validation. Six representative instances passed validation using Python jsonschema 4.26.0. A nine-record Northstar subset also passed its corresponding schemas, with nine source/resource/component reference checks resolving.
 
-Those results predate the later extension of the cross-reference epistemic-status enum. Re-run the schema meta-validation and all instance checks after that change before treating them as current.
+The later cross-reference epistemic-status enum extension was checked by the current workspace validator. The validator re-checks the resource and cross-reference schema definitions and all migrated instances; the other four schema definitions are unchanged from the earlier successful meta-schema check.
 
 ## 2. Complete Northstar migration committed
 
@@ -19,7 +19,7 @@ The complete contents of the two named YAML registers have been represented as i
 
 The original YAML artifacts remain unchanged. The [migration index](examples/northstar-complete/README.md) documents mapping decisions, provenance normalization, and known exceptions.
 
-## 3. Validation tooling added; execution pending
+## 3. Full migration validation executed
 
 The repository now contains:
 
@@ -45,13 +45,13 @@ Seven semantic helper unit tests passed in an isolated local harness built from 
 - Six initial representative instances passed their corresponding schemas.
 - The original nine-record Northstar subset passed its schemas and nine recorded reference checks.
 
-**Committed, with unit-level helper tests executed but full validation not yet executed**
+**Executed successfully in GitHub Actions run #3**
 - Nine additional/full-set resource records and twelve full-set relationship records.
 - Updated cross-reference enum values preserving mixed epistemic states.
-- Full migration validator and seven semantic unit tests.
+- Full migration validator and seven semantic unit tests (passed in GitHub Actions run #3).
 
 **Still not established**
-- Successful execution of the new validator and unit tests.
+- Validation of the nine resources, twelve cross-references, and seven semantic unit tests in GitHub Actions run #3.
 - A standalone data-category schema and complete typed-object inventory.
 - Supersession/version-history validation.
 - Automated freshness checks, source snapshots/hashes, offline reproduction, or production enforcement.
@@ -59,7 +59,7 @@ Seven semantic helper unit tests passed in an isolated local harness built from 
 
 ## 6. Required next steps
 
-1. Run the migration validator and unit tests in a Python environment with the declared dependencies; fix any observed failures.
+1. Retain the GitHub Actions validator and unit tests as the regression gate; rerun them after any schema or fixture changes.
 2. Re-run Draft 2020-12 meta-schema validation and all existing plus migrated instances after the enum change.
 3. Decide whether data categories need their own schema and how the fixture's D-01 is represented.
 4. Decide how supersession/version history is modeled before implementing cycle checks.
