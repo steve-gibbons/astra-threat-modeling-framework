@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-05",
+  "title": "NIST SP 800-53 Release 5.2.0",
+  "publisher": "National Institute of Standards and Technology",
+  "source_class": "government_publication",
+  "canonical_uri": "https://csrc.nist.gov/Pubs/sp/800/53/r5/upd1/Final",
+  "related_uris": [
+    "https://csrc.nist.gov/news/2025/nist-releases-revision-to-sp-800-53-controls"
+  ],
+  "publication_or_version": "Release 5.2.0 issued 2025-08-27",
+  "phases": [
+    "Target",
+    "Review",
+    "Analyze"
+  ],
+  "lenses": [
+    "security_governance",
+    "access_control",
+    "auditability",
+    "contingency_planning",
+    "supply_chain"
+  ],
+  "useful_for": [
+    "Locating candidate control objectives after the architecture questions are understood.",
+    "Checking control discussions and supplemental material for current release changes."
+  ],
+  "authority_for": [
+    "The NIST publication and its stated control content."
+  ],
+  "not_authority_for": [
+    "A determination that Northstar is subject to a particular baseline or implements a control."
+  ],
+  "caveats": [
+    "Determine applicability and tailoring; do not keyword-map or claim compliance.",
+    "Check the current release and supplemental material at time of use."
+  ],
+  "freshness_policy": "Catalogue retrieval date: 2026-12-25; verify release and supplemental material at use.",
+  "licence_or_access_note": "Source pointer only; check licence/access before caching or redistribution."
+}
