@@ -1,26 +1,41 @@
-# Northstar Semantic Validator — Unit Test Run Record
+# Northstar Semantic Validator — Test Run Record
 
 **Date:** 2026-12-25  
-**Scope:** Semantic helper unit tests only  
-**Status:** Seven tests passed in an isolated local harness; full repository validator execution remains pending.
+**Status:** Full migration validation passed in GitHub Actions.
 
-## Environment
+## Authoritative repository run
 
-- Python 3.13
-- PyYAML 6.0.3
-- jsonschema 4.26.0
+- Workflow: [Reviewer-assistance prototype validation](../../../../.github/workflows/reviewer-assistance-validation.yml)
+- Run: [GitHub Actions run #3](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842115862)
+- Commit: `9388d12f56aea1d2d8959071eb417626b0101ff6`
+- Python: 3.12.16
+- PyYAML: 6.0.5
+- jsonschema: 4.26.0
+- Runner: GitHub-hosted Ubuntu 26.04
 
-## Execution
+## Full workspace validation
 
-The validator's semantic helper logic and the seven unit-test cases were mirrored into a temporary repository-shaped harness. The harness copy passed Python bytecode compilation. This was not execution of the checked-in validator against the repository's actual fixture tree.
+The workflow installed the declared dependencies and ran the validator against the actual checked-out branch.
 
-Command:
+| Check | Result |
+|---|---|
+| Resource records | Pass — 9/9 schema-valid |
+| Cross-reference records | Pass — 12/12 schema-valid |
+| Resource ID parity with original YAML | Pass |
+| Relationship ID parity with original YAML | Pass |
+| Resource and relationship duplicate-ID checks | Pass |
+| Workspace-wide identifier uniqueness | Pass |
+| Source IDs | 3 recognized |
+| Component IDs | 18 recognized |
+| Claim IDs | 11 recognized |
+| Typed cross-reference endpoints | Pass |
+| Cross-reference source provenance | Pass |
 
-```bash
-python -m unittest discover -s design-notes/reviewer-assistance/schemas/tests -v
-```
+The validator reported that all cross-reference endpoints and provenance references resolved. D-01 remains an explicitly declared fixture endpoint, not a standalone data-category record.
 
-Results:
+## Unit tests
+
+**Result:** 7 tests passed.
 
 | Test | Result |
 |---|---|
@@ -32,11 +47,13 @@ Results:
 | Duplicate IDs detected | Pass |
 | Cross-type identifier collision detected | Pass |
 
-**Result:** 7 tests passed.
+## Defect found and corrected
 
-## Limitations
+The first workflow run failed because the workspace-wide identifier aggregation used over-escaped regular expressions, which yielded empty-string entries. The validator was corrected to aggregate the already-parsed component and claim identifier sets. Run #3 passed after that correction.
 
-- This run exercised the semantic helper logic, not the full `main()` path against the committed repository fixture tree.
-- The nine resource JSON instances and twelve cross-reference JSON instances have not yet been run through the complete workspace validator in a repository checkout.
-- The latest schema set and all 21 migrated instances still require a full Draft 2020-12 validation run.
-- No supersession-cycle test is possible until the schema defines a supersession relationship.
+## Remaining validation boundaries
+
+- X-08's D-01 data-category endpoint is fixture-local and has no standalone record/schema.
+- Supersession-cycle validation is not implemented because schema 0.1.0 has no supersession field.
+- Schema/reference validation does not establish source authenticity, freshness, applicability, factual correctness, or production control effectiveness.
+- The run does not test an instrumented agent runtime, prompt-injection enforcement, multi-agent concurrency, offline reproducibility, or practitioner usefulness.
