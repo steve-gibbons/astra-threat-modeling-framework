@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, is_dataclass
 from datetime import datetime, timezone
+import os
+from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 from uuid import uuid4
 
@@ -166,6 +168,7 @@ class CopilotSDKAdapter:
         permission_handler: Any | None = None,
         quota_reader: Callable[[Any], Any] | None = None,
         session_ai_credit_cap: float | None = None,
+        base_directory: str | None = None,
     ):
         if not isinstance(model_id, str) or not model_id.strip():
             raise ValueError("model_id must be an explicit non-empty model identifier")
@@ -177,6 +180,9 @@ class CopilotSDKAdapter:
         if session_ai_credit_cap is not None and session_ai_credit_cap < 30:
             raise ValueError("session_ai_credit_cap must be at least 30 AI credits")
         self.session_ai_credit_cap = session_ai_credit_cap
+        self.base_directory = str(
+            Path(base_directory or os.environ.get("COPILOT_HOME", Path.home() / ".copilot"))
+        )
 
     def _load_sdk(self) -> tuple[Any, Any, Any]:
         if self.client_factory is not None and self.tool_builder is not None:
@@ -209,7 +215,9 @@ class CopilotSDKAdapter:
         def build_client(**kwargs: Any) -> Any:
             return CopilotClient(
                 mode="empty",
-                runtime=RuntimeConnection.for_spawned_stdio(),
+                runtime=RuntimeConnection.for_spawned_stdio(
+                    base_directory=self.base_directory
+                ),
             )
 
         return build_client, build_tool, lambda request, invocation: PermissionDecisionApproveOnce()
