@@ -242,6 +242,7 @@ class CopilotAdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(args.max_tool_calls, 6)
         self.assertEqual(args.deadline_seconds, 180.0)
         self.assertIsNone(args.max_ai_credits)
+        self.assertIsNone(args.copilot_home)
 
     async def test_adapter_rejects_unapproved_tool_catalog(self):
         client_created = False
