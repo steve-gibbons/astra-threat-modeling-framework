@@ -23,7 +23,7 @@ All files use JSON Schema Draft 2020-12. They are intentionally strict so schema
 - Representative instances are in the [examples directory](examples/).
 - The original nine-record subset is indexed in [northstar-subset](examples/northstar-subset/README.md).
 - The complete Northstar migration is indexed in [northstar-complete](examples/northstar-complete/README.md): nine resources, twelve relationships, and one first-class data category.
-- The [workspace validator](validate_northstar_workspace.py), [unit tests](tests/test_validate_northstar_workspace.py), [dependency list](requirements.txt), [unit-test run record](tests/test-run-record.md), and [GitHub Actions workflow](../../../.github/workflows/reviewer-assistance-validation.yml) are committed. The current run is being checked after the data-category and supersession changes; see the run record for the latest verified result.
+- The [workspace validator](validate_northstar_workspace.py), [unit tests](tests/test_validate_northstar_workspace.py), [dependency list](requirements.txt), [unit-test run record](tests/test-run-record.md), and [GitHub Actions workflow](../../../.github/workflows/reviewer-assistance-validation.yml) are committed. [GitHub Actions run #90](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51844404608) passed: 7/7 schemas meta-validated, 9/9 resources, 12/12 cross-references, 1/1 data categories, 14/14 schema/semantic tests, and 7/7 offline runtime tests.
 - The [validation report](validation-report.md) records schema checks, migration scope, and the current regression gate.
 - The schema $id values currently use the reserved example.invalid namespace and must be replaced with a stable repository namespace before publication or integration.
 
@@ -66,7 +66,7 @@ The canonical representation is a cross-reference whose relationship is exactly 
 
 A structurally valid JSON document does not prove that an identifier exists, a URL is authentic/current/authoritative, a product/version match is correct, a claim is supported, a reviewer is qualified for a specialist conclusion, or an ASTRA record should be created.
 
-The workspace validator checks migrated resource, relationship, and data-category instances; source provenance; typed endpoints; global ID uniqueness; and supersession graph invariants. It does not establish source truth, operational control effectiveness, or legal applicability.
+The workspace validator checks all seven schema definitions, migrated resource, relationship, and data-category instances; source provenance; typed endpoints; global ID uniqueness; and supersession graph invariants. Run #90 passed. The offline runtime harness separately tests tool-broker policy enforcement with deterministic adapters; it does not establish live LLM behavior.
 
 ## Deliberate omissions
 
