@@ -66,7 +66,7 @@ When its tests pass, it establishes only that:
 - `adapter_contract.py` defines the provider protocol, normalized request/turn/tool-call/result types, usage fields, and event envelope.
 - `BrokerDispatcher` enforces a run-wide tool-call ceiling and rejects repeated call IDs across turns. Direct API adapters use batch dispatch; managed-runtime custom-tool callbacks use the narrow `ToolExecutor.execute()` capability. Both paths reach the same existing runtime broker; adapters never receive the raw runtime object.
 - Broker results are converted to JSON-compatible values before they can be returned to a provider.
-- `test_adapter_contract.py` contains thirteen tests covering no-tool responses, multiple tool calls, prohibited and unknown tools, duplicate/replayed IDs, per-turn and run-wide limits, malformed arguments, event ordering, protocol conformance, and deterministic event digests.
+- `test_adapter_contract.py` contains fourteen tests covering no-tool responses, multiple tool calls, prohibited and unknown tools, duplicate/replayed IDs, per-turn and run-wide limits, malformed arguments, event ordering, protocol conformance, and deterministic event digests.
 - These are contract tests with a fake adapter, not live provider tests. The provider implementations do not exist yet.
 
 ## Next design increment
