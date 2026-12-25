@@ -223,6 +223,19 @@ Do not simply concatenate every profile. Identify the specific interactions and 
 - Escalate to qualified specialists when physical safety, clinical, cryptographic, or other domain expertise is required.
 - Preserve the distinction between reported, documented, observed, verified, inferred, and unresolved information where useful.
 
+### 5.1 Domain awareness, practitioner competence, and fitness for purpose
+
+ASTRA's recognition of a domain and its provision of prompts or profile guidance must not be read as a claim that every practitioner is an expert in that domain, or that ASTRA is already fit for purpose for every domain named in this research.
+
+Keep four distinct claims separate:
+
+- **Domain awareness:** ASTRA recognizes the domain, its architectural characteristics, and potentially relevant consequences.
+- **Methodological support:** ASTRA offers prompts and analytical lenses to help practitioners identify relevant questions, dependencies, and escalation needs.
+- **Practitioner competence:** The practitioner must have sufficient knowledge and experience to conduct the review responsibly. A profile does not confer specialist expertise. Where the review exceeds the practitioner's competence, the practitioner should involve a qualified domain specialist or narrow the review's claims and scope.
+- **Fitness for purpose:** Listing or discussing a domain does not establish that ASTRA has been integrated, evaluated, or validated for that domain. ASTRA must not be represented as fit for purpose in a domain until the relevant guidance and workflow have been integrated and appropriately evaluated. Some domains may require specialist methods, assurance, regulatory, safety, clinical, or engineering work beyond ASTRA's intended scope.
+
+Accordingly, profile and sector-catalog inclusion means **recognized and considered**, not **fully supported, validated, certified, or expert-covered**. Be explicit about the boundary between an ASTRA architecture review and any specialist assessment it does not perform.
+
 ## 6. Recommended priority
 
 | Priority | Profile | Reason |
