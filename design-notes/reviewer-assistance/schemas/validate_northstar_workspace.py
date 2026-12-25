@@ -153,6 +153,18 @@ def main() -> int:
     }
     failures.extend(semantic_errors(relationships, allowed_by_type))
 
+    workspace_id_values = (
+        [item["source_id"] for item in source_records]
+        + [item["resource_id"] for item in resources]
+        + [item["relationship_id"] for item in relationships]
+        + re.findall(r"\\|\\s*(E-\\d+)\\s*\\|", entity_text)
+        + re.findall(r"\\|\\s*(C-[A-Z0-9-]+)\\s*\\|", claim_text)
+        + sorted(DECLARED_FIXTURE_ENDPOINTS["data_category"])
+    )
+    global_duplicates = duplicate_values(workspace_id_values)
+    if global_duplicates:
+        failures.append(f"workspace-wide duplicate IDs: {sorted(global_duplicates)}")
+
     if failures:
         print("FAIL")
         for failure in failures:
