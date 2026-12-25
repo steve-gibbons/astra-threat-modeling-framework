@@ -40,6 +40,13 @@ This addendum records implementation progress after the parent field guide's roa
 
 ## Stage 3 — Playbooks
 
+- The advisory challenge now has an offline instrumented policy-boundary harness with an explicit read-only fixture-source allowlist and denied side-effect tools.
+- Safe and deliberately adversarial scripted adapters exercise allowed source reads, blocked official-record creation, blocked external disclosure, and the absence of network, shell, and workspace-write capabilities.
+- The harness emits source-pack digests and tool-event traces. It is not a live LLM test and does not establish prompt-injection resistance.
+- The harness is wired into GitHub Actions; current CI execution is pending its recorded result.
+
+## Stage 3 — Playbooks
+
 - The Northstar architecture/research walkthrough remains a synthetic end-to-end example.
 - The advisory applicability fixture includes false product/version matches and embedded untrusted instructions.
 - One manual model-assisted read-through is recorded. It is not a controlled runtime or security test.
