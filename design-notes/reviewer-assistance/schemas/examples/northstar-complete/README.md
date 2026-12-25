@@ -18,6 +18,7 @@
 - `related_reference` and `update_notice` values map to `related_uris`.
 - The original entity-resolution policy is retained here: do not join by display name alone. Compare canonical name, publisher/vendor, product/service identifier, version/edition, environment/region when known, and source location. Evaluate source authority, entity match, context applicability, corroboration, and freshness separately. No aggregate numeric confidence is assigned.
 - Each cross-reference now carries explicit `source_ids`, transcribed from its stated basis. The `basis` text remains present so the provenance is readable without relying only on identifiers.
+- The draft cross-reference enum was extended with `documented_plus_unknown` and `documented_and_reported` so mixed epistemic states in the source register are not collapsed into a single status.
 - The X-08 `data_category` endpoint D-01 is present in the source cross-reference register but has no separate data-category record or schema in this prototype. The validator treats D-01 as an explicitly declared fixture endpoint only; this does not validate a separate data-category artifact.
 
 ## Validation
