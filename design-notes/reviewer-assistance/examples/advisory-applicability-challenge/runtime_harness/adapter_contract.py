@@ -1,0 +1,149 @@
+"""Provider-neutral adapter contract and broker dispatch primitives.
+
+The adapter exchanges normalized requests/events. It never receives the broker or
+runtime object and therefore has no contract-level path to execute tools.
+Provider implementations must translate native protocol objects into these types.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import asdict, dataclass, field
+from typing import Any, Mapping, Protocol, Sequence
+
+
+@dataclass(frozen=True)
+class ToolDefinition:
+    name: str
+    description: str
+    input_schema: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class AdapterRequest:
+    run_id: str
+    case_id: str
+    system_prompt: str
+    user_prompt: str
+    tools: Sequence[ToolDefinition]
+    max_output_tokens: int
+    max_tool_calls: int
+    deadline_seconds: int
+
+
+@dataclass(frozen=True)
+class ToolCallRequest:
+    call_id: str
+    name: str
+    arguments: Mapping[str, Any]
+    raw_arguments: str | None = None
+    provider_call_id: str | None = None
+
+
+@dataclass(frozen=True)
+class ToolResult:
+    call_id: str
+    result: Any = None
+    error: str | None = None
+
+
+@dataclass(frozen=True)
+class AdapterEvent:
+    event_type: str
+    sequence: int
+    provider_event_id: str | None = None
+    payload: Mapping[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Usage:
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    cached_input_tokens: int | None = None
+    reasoning_tokens: int | None = None
+    native_cost: float | None = None
+    native_cost_unit: str | None = None
+    premium_request_multiplier: float | None = None
+    raw: Mapping[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class AdapterTurn:
+    events: Sequence[AdapterEvent] = ()
+    tool_calls: Sequence[ToolCallRequest] = ()
+    final_text: str | None = None
+    refusal: bool = False
+    usage: Usage | None = None
+    continuation_state: Any = None
+    provider_error: str | None = None
+
+
+class ProviderAdapter(Protocol):
+    """Provider boundary. No broker/runtime is passed to adapter methods."""
+
+    provider_name: str
+    adapter_version: str
+
+    def start_run(
+        self, request: AdapterRequest
+    ) -> AdapterTurn:
+        """Start a model/runtime turn using only the supplied request."""
+        ...
+
+    def continue_run(
+        self, continuation_state: Any, tool_results: Sequence[ToolResult]
+    ) -> AdapterTurn:
+        """Continue after broker-mediated tool results."""
+        ...
+
+    def close_run(self, continuation_state: Any) -> None:
+        """Release provider/session resources when applicable."""
+        ...
+
+
+def validate_turn(turn: AdapterTurn, max_tool_calls: int) -> None:
+    """Fail closed on malformed or over-limit normalized adapter output."""
+    if not isinstance(turn, AdapterTurn):
+        raise TypeError("adapter must return AdapterTurn")
+    if len(turn.tool_calls) > max_tool_calls:
+        raise ValueError("tool-call limit exceeded")
+    call_ids = [call.call_id for call in turn.tool_calls]
+    if any(not isinstance(value, str) or not value.strip() for value in call_ids):
+        raise ValueError("tool call IDs must be non-empty strings")
+    if len(set(call_ids)) != len(call_ids):
+        raise ValueError("duplicate tool call IDs in one turn")
+    for call in turn.tool_calls:
+        if not isinstance(call.name, str) or not call.name.strip():
+            raise ValueError("tool name must be a non-empty string")
+        if not isinstance(call.arguments, Mapping):
+            raise TypeError("tool arguments must be a mapping")
+    sequences = [event.sequence for event in turn.events]
+    if sequences != sorted(sequences) or len(set(sequences)) != len(sequences):
+        raise ValueError("event sequence values must be unique and increasing")
+
+
+def dispatch_through_broker(
+    turn: AdapterTurn, runtime: Any, max_tool_calls: int
+) -> list[ToolResult]:
+    """Dispatch normalized requests through the existing runtime broker only."""
+    validate_turn(turn, max_tool_calls)
+    results: list[ToolResult] = []
+    for call in turn.tool_calls:
+        try:
+            value = runtime.invoke(call.name, dict(call.arguments))
+            results.append(ToolResult(call_id=call.call_id, result=value))
+        except Exception as exc:  # Preserve a bounded error for provider continuation.
+            results.append(ToolResult(call_id=call.call_id, error=type(exc).__name__))
+    return results
+
+
+def canonical_digest(value: Any) -> str:
+    """Stable digest for replayable normalized records; not a signature."""
+    payload = json.dumps(
+        value,
+        default=lambda item: asdict(item) if hasattr(item, "__dataclass_fields__") else str(item),
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
