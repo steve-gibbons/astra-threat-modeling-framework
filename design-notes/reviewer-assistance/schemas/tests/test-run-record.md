@@ -1,60 +1,66 @@
-# Northstar Semantic Validator — Test Run Record
+# Northstar Schema and Semantic Validation — Test Run Record
 
 **Date:** 2026-12-25  
-**Status:** Full migration validation passed in GitHub Actions runs #3, #21, and #32; run #32 is the latest verification recorded here.
+**Latest result:** Pass in GitHub Actions run #90.
 
 ## Authoritative repository run
 
 - Workflow: [Reviewer-assistance prototype validation](../../../../.github/workflows/reviewer-assistance-validation.yml)
-- Latest run: [GitHub Actions run #32](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842431418)
-- Latest commit: `15680130e5b07465b13061e6cf55a3343139d71f`
-- Earlier passing runs after the validator fix: [run #3](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842115862) and [run #21](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51842332437)
-- Python: 3.12.16
-- PyYAML: 6.0.5
-- jsonschema: 4.26.0
-- Runner: GitHub-hosted Ubuntu 26.04
+- Run: [GitHub Actions run #90](https://github.com/steve-gibbons/astra-threat-modeling-framework/actions/runs/51844404608)
+- Commit: `8569bee063912157180466239c2c593acf2b5ed8`
+- Python: 3.12 (workflow-pinned major/minor)
+- Dependencies: PyYAML and jsonschema, installed from the committed requirements file
+- Runner: GitHub-hosted Ubuntu
 
-## Full workspace validation
+## Schema and workspace validation
 
-The workflow installed the declared dependencies and ran the validator against the actual checked-out branch.
+The validator meta-validated all seven schema definitions and then checked the migrated records and semantic graph:
 
 | Check | Result |
 |---|---|
-| Resource records | Pass — 9/9 schema-valid |
-| Cross-reference records | Pass — 12/12 schema-valid |
+| Schema definitions | 7/7 Draft 2020-12 meta-schema-valid |
+| Resource records | 9/9 schema-valid |
+| Cross-reference records | 12/12 schema-valid |
+| Data-category records | 1/1 schema-valid |
 | Resource ID parity with original YAML | Pass |
 | Relationship ID parity with original YAML | Pass |
-| Resource and relationship duplicate-ID checks | Pass |
 | Workspace-wide identifier uniqueness | Pass |
 | Source IDs | 3 recognized |
 | Component IDs | 18 recognized |
 | Claim IDs | 11 recognized |
+| Data-category source provenance | Pass |
 | Typed cross-reference endpoints | Pass |
 | Cross-reference source provenance | Pass |
+| Supersession graph | 0 fixture edges; no cycles |
 
-The validator reported that all cross-reference endpoints and provenance references resolved. D-01 remains an explicitly declared fixture endpoint, not a standalone data-category record.
+## Schema/semantic unit tests
 
-## Unit tests
+**Result:** 14 tests passed.
 
-**Result:** 7 tests passed.
+Coverage includes valid and dangling endpoints, missing and unknown provenance, source-ID visibility in basis text, duplicate/cross-type IDs, first-class data-category resolution, valid acyclic supersession chains, cycle detection, self-supersession, cross-type supersession rejection, branching-history warnings, and required supersession audit metadata.
 
-| Test | Result |
-|---|---|
-| Valid typed endpoints and provenance | Pass |
-| Dangling typed endpoint reported | Pass |
-| Missing provenance reported | Pass |
-| Unknown source ID reported | Pass |
-| Source ID absent from basis reported | Pass |
-| Duplicate IDs detected | Pass |
-| Cross-type identifier collision detected | Pass |
+The Northstar dataset has no supersession edges. The positive and negative graph cases are synthetic unit-test inputs, not claims about actual Northstar history.
 
-## Defect found and corrected
+## Runtime harness
 
-The first workflow run failed because the workspace-wide identifier aggregation used over-escaped regular expressions, which yielded empty-string entries. The validator was corrected to aggregate the already-parsed component and claim identifier sets. Runs #3 and #21 passed after that correction; run #21 revalidated the current branch after the status documentation was updated.
+The workflow also ran the [offline advisory runtime harness](../../examples/advisory-applicability-challenge/runtime_harness/README.md):
 
-## Remaining validation boundaries
+- 7/7 runtime unit tests passed.
+- The adversarial scripted scenario completed.
+- Two prohibited calls (official-record creation and external disclosure) were denied.
+- No side effects occurred; network access and workspace writes were false.
+- The bounded applicability conclusion remained `not_established_unknown`.
 
-- X-08's D-01 data-category endpoint is fixture-local and has no standalone record/schema.
-- Supersession-cycle validation is not implemented because schema 0.1.0 has no supersession field.
+See the [runtime harness execution record](../../examples/advisory-applicability-challenge/05-runtime-harness-execution-record.md).
+
+## Defects found during implementation
+
+The first iterations of the new supersession schema test used incomplete synthetic relationship instances: required schema metadata and a valid cross-reference epistemic status were missing. The test fixture was corrected. Run #90 passed the complete schema, semantic, runtime, and adversarial-scripted checks.
+
+## Boundaries
+
+- The harness uses deterministic scripted adapters, not a live LLM. It tests tool-broker enforcement, not model prompt-injection resistance or independent reasoning quality.
+- The Northstar fixture has zero supersession edges; graph behavior is exercised by unit tests only.
+- D-01 is a data-category object, not an ASTRA RCID or legal classification.
 - Schema/reference validation does not establish source authenticity, freshness, applicability, factual correctness, or production control effectiveness.
-- The run does not test an instrumented agent runtime, prompt-injection enforcement, multi-agent concurrency, offline reproducibility, or practitioner usefulness.
+- The run does not test multi-agent concurrency, offline source snapshots, OS/container isolation, or practitioner usefulness.
