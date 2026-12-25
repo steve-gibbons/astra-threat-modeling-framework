@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, is_dataclass
 from typing import Any, Mapping, Protocol, Sequence, runtime_checkable
 
 
@@ -45,6 +45,24 @@ class ToolResult:
     call_id: str
     result: Any = None
     error: str | None = None
+
+
+@dataclass(frozen=True)
+class EventEnvelope:
+    schema_version: str
+    run_id: str
+    case_id: str
+    sequence: int
+    timestamp_utc: str
+    provider: str
+    model_id: str | None
+    adapter_version: str
+    runtime_version: str | None
+    event_type: str
+    provider_event_id: str | None = None
+    payload_digest: str | None = None
+    redaction_profile: str = "synthetic-only-v1"
+    payload: Mapping[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -132,6 +150,10 @@ def dispatch_through_broker(
     for call in turn.tool_calls:
         try:
             value = runtime.invoke(call.name, dict(call.arguments))
+            if is_dataclass(value):
+                value = asdict(value)
+            # Provider continuations receive only JSON-compatible broker output.
+            json.dumps(value, sort_keys=True, ensure_ascii=False)
             results.append(ToolResult(call_id=call.call_id, result=value))
         except Exception as exc:  # Preserve a bounded error for provider continuation.
             results.append(ToolResult(call_id=call.call_id, error=type(exc).__name__))
