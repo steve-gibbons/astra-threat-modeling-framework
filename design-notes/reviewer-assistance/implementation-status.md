@@ -13,7 +13,7 @@ This addendum records implementation progress after the parent field guide's roa
 - The full Northstar resource catalogue (R-01 through R-09) and cross-reference register (X-01 through X-12) have been migrated into individual JSON instances. Original YAML remains unchanged.
 - The cross-reference epistemic-status enum now preserves mixed states present in the source register.
 - A workspace validator, seven semantic unit tests, and a GitHub Actions workflow are committed.
-- GitHub Actions run #3 passed against the actual repository checkout: all nine resources and twelve cross-references passed their schemas; source/resource/component/claim endpoints and provenance resolved; ID parity and workspace-wide uniqueness passed; all seven unit tests passed.
+- GitHub Actions runs #3 and #21 passed against the actual repository checkout; run #21 is the latest verification: all nine resources and twelve cross-references passed their schemas; source/resource/component/claim endpoints and provenance resolved; ID parity and workspace-wide uniqueness passed; all seven unit tests passed.
 - The first CI run found an over-escaped regular expression in the global uniqueness aggregation. The defect was corrected and the subsequent full run passed.
 - X-08's D-01 data-category endpoint is explicitly declared as a fixture-local endpoint, not a separately validated record. A standalone data-category schema remains a design question.
 - Supersession-cycle validation is not implemented because the current cross-reference schema has no supersession field.
