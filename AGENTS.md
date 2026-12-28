@@ -28,7 +28,7 @@ Check document links, template consistency, and relevant examples after edits. W
 
 ## Internal agent collaboration (RACP)
 
-This repository participates in the owner's internal use of the Repository Agent Collaboration Protocol (RACP). The reference snapshot is [RACP at commit a06e30afb8b1d081409cc93220e3a5b1d54ced64](https://github.com/steve-gibbons/racp/tree/a06e30afb8b1d081409cc93220e3a5b1d54ced64).
+This repository participates in the owner's internal use of the Repository Agent Collaboration Protocol (RACP) as a working convention. The referenced RACP snapshot is a design draft, not a published or ratified standard: [commit a06e30afb8b1d081409cc93220e3a5b1d54ced64](https://github.com/steve-gibbons/racp/tree/a06e30afb8b1d081409cc93220e3a5b1d54ced64).
 
 Use RACP proportionately for owner-directed collaborative work. Its work brief, Work Participation Declaration, handover, and result are semantic building blocks, not mandatory files or a fixed sequence. Prefer existing repository records and host-native mechanisms. Routine, low-risk edits do not require formal coordination records. For substantial, consequential, overlapping, multi-agent, or interruption-prone work, use only the records that materially improve bounded scope, discoverability, recovery, or review.
 
