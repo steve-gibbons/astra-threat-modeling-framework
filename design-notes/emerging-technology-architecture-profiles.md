@@ -118,6 +118,61 @@ These questions are reusable across technologies. Profiles add only the domain-s
 - Which long-lived devices, protocols, and suppliers cannot support upgrades?
 - Have signatures, certificates, key establishment, and recovery processes all been considered?
 
+### 3.4.1 December 2026 migration priorities
+
+The U.S. Government's 2026-12-30 follow-up statement identifies specific public-key cryptography for accelerated migration. Treat this as a dated government prioritization signal and an input to the organization's risk assessment, not as evidence that a cryptographically relevant quantum computer is currently available or as a universal private-sector compliance deadline.
+
+**Algorithm discovery and treatment**
+
+| Algorithm or family | Architecture-review treatment |
+|---|---|
+| DSA | Highest urgency in the statement. Identify use in signatures, certificates, code signing, and trust infrastructure; mitigate immediately by replacing or disabling affected uses where feasible, with compensating controls while migration is completed. |
+| Deprecated IKE Diffie-Hellman groups 22, 23, and 24 | Highest urgency. Identify VPN/IKE peers and negotiated groups; configure approved alternatives and verify both ends and operational dependencies. |
+| Pairing-based elliptic-curve cryptography | Highest urgency. Identify protocols, libraries, identity systems, and specialist applications using pairings; remove exposure or apply effective compensating controls pending migration. |
+| Prime-field ECC other than P-384 or P-521, including P-256 and Ed25519 | Accelerated transition. Inventory ECDH/ECDSA, EdDSA, certificates, signatures, and dependent trust chains; plan migration to suitable PQC standards. |
+| P-384 and P-521 | The statement identifies these as interim approved classical choices where appropriate. They are **not post-quantum** and should not be mistaken for completion of PQC migration. |
+
+The statement calls DSA, the deprecated DH groups, and pairing-based cryptography the most vulnerable of the listed categories and recommends immediate mitigation. It calls for rapid transition of ECC in accordance with NSA, NIST, and CISA guidance. Apply the stated urgency proportionately to actual use, exposure, asset value, and migration feasibility.
+
+**PQC primitive selection is use-case specific**
+
+- **Key establishment:** evaluate ML-KEM (FIPS 203) for key establishment and protocol integration.
+- **Digital signatures:** evaluate ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures, certificates, code/firmware signing, and provenance.
+- Do not treat a signature standard as a key-establishment replacement, or vice versa.
+- Evaluate hybrid and composite constructions only against current standards, policy, interoperability, and the organization's required end-state. A hybrid construction that retains a classical component is not the same as eliminating that classical dependency.
+- Validate implementations, cryptographic-module requirements, parameter sets, protocol profiles, certificate path support, hardware acceleration, and supplier roadmaps before choosing an algorithm.
+
+**Prioritization questions for ASTRA discovery**
+
+1. Which systems, data stores, backups, archives, and communications protect information whose confidentiality must persist for years?
+2. Which keys establish trust for identity, authentication, certificate authorities, code signing, firmware, software updates, archives, and recovery?
+3. Where are the named algorithms used directly, negotiated dynamically, embedded in libraries, or inherited through suppliers and managed services?
+4. Which affected systems are internet-facing, externally reachable, remotely administered, or exposed to high-capability adversaries?
+5. Which assets have high business, safety, mission, privacy, or systemic value?
+6. What is the time and complexity to migrate, including procurement, certification, protocol negotiation, hardware replacement, interoperability, and operational windows?
+7. Which legacy, embedded, OT, medical, or safety-related systems cannot be changed quickly, and what compensating controls genuinely reduce exposure during transition?
+8. How will the organization test downgrade resistance, algorithm negotiation, certificate chains, key rotation, recovery, and rollback?
+9. Who owns each migration dependency, exception, target date, and evidence of successful deployment?
+
+**Practical work sequence**
+
+1. Establish an authoritative cryptographic inventory across applications, infrastructure, protocols, devices, products, certificates, key stores, and suppliers.
+2. Identify vulnerable algorithms and classify each use as key establishment, signature/authentication, or another cryptographic function.
+3. Prioritize by confidentiality lifetime, trust-infrastructure importance, asset value, adversarial exposure, algorithm urgency, and transition lead time.
+4. Mitigate the highest-urgency uses first; document interim controls, residual exposure, accountable owners, and review dates.
+5. Define target PQC profiles and interoperability requirements per protocol and use case; avoid an organization-wide algorithm choice detached from implementation context.
+6. Pilot with representative clients, servers, certificates, devices, suppliers, and recovery paths. Test downgrade handling and failure behavior.
+7. Track deployment evidence and exceptions through the organization's normal risk governance. Revisit the inventory as systems, standards, and implementation support change.
+
+**Source snapshot (accessed 2026-12-30)**
+
+- U.S. Government, [USG Follow-Up Joint Statement on Post-Quantum Cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) (2026-12-30).
+- NIST, [NIST IR 8547 — Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final) (final, 2026-10-27).
+- NIST, [Post-Quantum Cryptography project and FIPS 203/204/205](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography).
+- NSA, [CNSA 2.0 and PQC transition information](https://www.nsa.gov/Press-Room/Press-Releases-Statements/).
+
+The NIST IR 8547 transition schedule is federal standards guidance. Its dates should not be represented as automatically binding on every private organization; assess applicable regulation, contract, sector direction, and risk.
+
 **Disposition:** Maintain a distinct cryptographic-transition profile. Do not equate PQC migration with adoption of quantum computing. NIST published its first PQC standards in 2024 and its transition guidance NIST IR 8547 in October 2026.
 
 ### 3.5 Distributed ledger and decentralized systems
