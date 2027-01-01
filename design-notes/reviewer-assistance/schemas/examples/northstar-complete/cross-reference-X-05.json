@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-05",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-11",
+    "label": "AI orchestration Lambda"
+  },
+  "relationship": "invokes",
+  "to": {
+    "object_type": "component",
+    "object_id": "E-12",
+    "label": "get_claim_summary"
+  },
+  "basis": "F-01 §7; F-03 AI-01. Tool existence is stated; implementation and authorization are not supplied.",
+  "source_ids": [
+    "F-01",
+    "F-03"
+  ],
+  "epistemic_status": "documented_and_reported",
+  "interpretation": "Tool existence is stated; implementation and authorization are not supplied.",
+  "reviewer_action": "Request tool schema, caller identity, input validation, and audit behavior."
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "REL-EXAMPLE-001",
+  "from": {
+    "object_type": "component",
+    "object_id": "COMP-API-01",
+    "label": "Public API"
+  },
+  "relationship": "described_by",
+  "to": {
+    "object_type": "source",
+    "object_id": "SRC-EXAMPLE-001"
+  },
+  "basis": "The architecture document identifies the public API component.",
+  "source_ids": ["SRC-EXAMPLE-001"],
+  "epistemic_status": "documented_claim",
+  "interpretation": "The source describes the component; deployment remains unverified.",
+  "reviewer_action": "Request deployed route and authorizer configuration."
+}

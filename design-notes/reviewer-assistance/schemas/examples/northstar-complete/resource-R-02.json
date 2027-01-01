@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-02",
+  "title": "Prioritize API security — Serverless Multi-Tier Architectures with API Gateway and Lambda",
+  "publisher": "Amazon Web Services",
+  "source_class": "vendor_security_guidance",
+  "canonical_uri": "https://docs.aws.amazon.com/whitepapers/latest/serverless-multi-tier-architectures-api-gateway-lambda/prioritize-api-security.html",
+  "publication_or_version": "Current online whitepaper; retrieved 2026-12-25",
+  "phases": [
+    "Study",
+    "Target",
+    "Review"
+  ],
+  "lenses": [
+    "api_security",
+    "identity",
+    "cloud_architecture"
+  ],
+  "useful_for": [
+    "Reviewing supported API authorization patterns and throttling options.",
+    "Distinguishing API authentication from resource-level authorization questions."
+  ],
+  "authority_for": [
+    "AWS API Gateway features and AWS-recommended patterns."
+  ],
+  "not_authority_for": [
+    "Whether Northstar has configured or correctly implemented any of those features."
+  ],
+  "caveats": [
+    "A capability being available does not prove it is enabled or correctly scoped."
+  ],
+  "freshness_policy": "Catalogue retrieval date: 2026-12-25; re-check current online content at use.",
+  "licence_or_access_note": "Source pointer only; check licence/access before caching or redistribution."
+}

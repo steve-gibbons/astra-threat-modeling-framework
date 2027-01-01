@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-09",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-10",
+    "label": "External OCR/LLM provider"
+  },
+  "relationship": "has_lifecycle_reference",
+  "to": {
+    "object_type": "resource",
+    "object_id": "R-06"
+  },
+  "basis": "F-02/F-03 provider data handling unknowns.",
+  "source_ids": [
+    "F-02",
+    "F-03"
+  ],
+  "epistemic_status": "research_prompt",
+  "interpretation": "NIST GAI guidance supports lifecycle inquiry but cannot establish provider-specific terms.",
+  "reviewer_action": "Keep provider-specific claims pending direct evidence."
+}

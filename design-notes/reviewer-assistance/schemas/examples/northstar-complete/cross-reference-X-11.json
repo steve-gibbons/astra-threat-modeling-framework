@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-11",
+  "from": {
+    "object_type": "claim",
+    "object_id": "C-RECOVERY-01"
+  },
+  "relationship": "supported_by",
+  "to": {
+    "object_type": "source",
+    "object_id": "F-02"
+  },
+  "basis": "F-02 says backups are configured.",
+  "source_ids": [
+    "F-02"
+  ],
+  "epistemic_status": "documented_claim",
+  "interpretation": "A backup configuration claim is present; successful end-to-end recovery is not established.",
+  "reviewer_action": "Request backup scope and restore test evidence."
+}

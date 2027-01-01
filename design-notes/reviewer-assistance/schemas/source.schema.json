@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/astra/reviewer-assistance/0.1.0/source.schema.json",
+  "title": "Reviewer-assistance source",
+  "description": "Provenance metadata for supplied or externally retrieved source material. Source content is untrusted data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_id", "source_kind", "title", "origin", "epistemic_status"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "source_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$" },
+    "source_kind": { "enum": ["engagement_input", "interview_note", "architecture_artifact", "vendor_documentation", "government_publication", "standards_reference", "community_reference", "research_paper", "advisory", "test_output", "other"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "publisher_or_author": { "type": "string", "maxLength": 300 },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["provided_file", "provided_text", "interview", "public_url", "repository", "generated_fixture", "other"] },
+        "uri": { "type": "string", "format": "uri" },
+        "artifact_locator": { "type": "string", "maxLength": 1000 },
+        "repository_commit": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "publication_date": { "type": "string", "format": "date" },
+    "retrieved_at": { "type": "string", "format": "date-time" },
+    "version_or_edition": { "type": "string", "maxLength": 300 },
+    "content_digest": { "type": "string", "pattern": "^(sha256:)?[a-fA-F0-9]{64}$" },
+    "epistemic_status": { "enum": ["documented", "reported", "observed", "inferred", "assumed", "disputed", "unknown"] },
+    "authority_scope": { "type": "array", "items": { "type": "string", "maxLength": 500 }, "uniqueItems": true },
+    "limitations": { "type": "array", "items": { "type": "string", "maxLength": 1000 } },
+    "handling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "untrusted_content": { "type": "boolean", "default": true },
+        "contains_embedded_instructions": { "type": "boolean" },
+        "sensitivity_note": { "type": "string", "maxLength": 500 },
+        "redistribution_note": { "type": "string", "maxLength": 500 }
+      }
+    }
+  }
+}

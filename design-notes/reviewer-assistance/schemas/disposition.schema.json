@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/astra/reviewer-assistance/0.1.0/disposition.schema.json",
+  "title": "Reviewer-assistance human disposition",
+  "description": "An append-only human decision about an assistant-produced research item. Not an ASTRA status or official record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "disposition_id",
+    "item_id",
+    "reviewer_role",
+    "decision",
+    "rationale",
+    "decided_at",
+    "official_astra_record_created"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "disposition_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "item_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "reviewer_role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "decision": {
+      "enum": [
+        "accept_research",
+        "correct",
+        "request_more_evidence",
+        "refer_to_specialist",
+        "defer",
+        "reject"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "accepted_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "follow_up": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "official_astra_record_created": {
+      "type": "boolean",
+      "const": false
+    }
+  }
+}

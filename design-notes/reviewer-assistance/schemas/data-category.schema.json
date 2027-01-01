@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/astra/reviewer-assistance/0.1.0/data-category.schema.json",
+  "title": "Reviewer-assistance data category",
+  "description": "A provenance-bearing description of a kind of information in the reviewed system. It is not an ASTRA RCID, sensitivity rating, or legal classification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "data_category_id", "label", "description", "source_ids", "epistemic_status", "limitations"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "data_category_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$" },
+    "label": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "examples": { "type": "array", "items": { "type": "string", "maxLength": 500 }, "uniqueItems": true },
+    "data_subjects": { "type": "array", "items": { "type": "string", "maxLength": 300 }, "uniqueItems": true },
+    "source_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "epistemic_status": { "enum": ["documented", "reported", "observed", "inferred", "assumed", "disputed", "unknown"] },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scheme", "designation", "basis"],
+      "properties": {
+        "scheme": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "designation": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "basis": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "source_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "handling_notes": { "type": "array", "items": { "type": "string", "maxLength": 1000 } },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "maxLength": 1000 } }
+  }
+}

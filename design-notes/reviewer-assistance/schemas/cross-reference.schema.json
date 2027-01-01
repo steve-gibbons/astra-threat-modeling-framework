@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/astra/reviewer-assistance/0.1.0/cross-reference.schema.json",
+  "title": "Reviewer-assistance cross-reference",
+  "description": "A provenance-bearing typed relationship between workspace objects.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "relationship_id",
+    "from",
+    "relationship",
+    "to",
+    "basis",
+    "epistemic_status",
+    "interpretation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "relationship_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "from": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "relationship": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "A typed relationship label. The reserved value 'supersedes' denotes a directed, provenance-bearing successor edge from the newer object in 'from' to the older object in 'to'."
+    },
+    "to": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "epistemic_status": {
+      "enum": [
+        "documented_pattern_match",
+        "documented_claim",
+        "documented_plus_unknown",
+        "documented_and_reported",
+        "reported",
+        "observed",
+        "inferred",
+        "assumed",
+        "disputed",
+        "unknown",
+        "research_prompt",
+        "contextual_reference"
+      ]
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "reviewer_action": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "match_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "uniqueItems": true
+    },
+    "match_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "supersession_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_type",
+        "object_id"
+      ],
+      "properties": {
+        "object_type": {
+          "enum": [
+            "source",
+            "resource",
+            "task",
+            "claim",
+            "component",
+            "data_category",
+            "identity",
+            "relationship",
+            "gap",
+            "advisory",
+            "other",
+            "disposition"
+          ]
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "relationship": {
+            "const": "supersedes"
+          }
+        },
+        "required": [
+          "relationship"
+        ]
+      },
+      "then": {
+        "required": [
+          "supersession_reason",
+          "recorded_at",
+          "recorded_by"
+        ],
+        "properties": {
+          "from": {
+            "properties": {
+              "object_type": {
+                "enum": [
+                  "source",
+                  "resource",
+                  "task",
+                  "claim",
+                  "component",
+                  "data_category",
+                  "identity",
+                  "gap",
+                  "advisory",
+                  "disposition"
+                ]
+              }
+            }
+          },
+          "to": {
+            "properties": {
+              "object_type": {
+                "enum": [
+                  "source",
+                  "resource",
+                  "task",
+                  "claim",
+                  "component",
+                  "data_category",
+                  "identity",
+                  "gap",
+                  "advisory",
+                  "disposition"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

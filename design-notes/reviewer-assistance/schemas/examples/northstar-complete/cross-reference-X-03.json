@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-03",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-07",
+    "label": "DynamoDB claims store"
+  },
+  "relationship": "exposes_object_authorization_question",
+  "to": {
+    "object_type": "resource",
+    "object_id": "R-04"
+  },
+  "basis": "F-02 says caller-supplied claim ID is checked for ownership.",
+  "source_ids": [
+    "F-02"
+  ],
+  "epistemic_status": "research_prompt",
+  "interpretation": "OWASP API1/API3/API5 provide relevant question categories; no vulnerability is established.",
+  "reviewer_action": "Request negative authorization test evidence and identify all object access paths."
+}

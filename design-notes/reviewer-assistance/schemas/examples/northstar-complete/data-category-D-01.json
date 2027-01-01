@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "data_category_id": "D-01",
+  "label": "Claim document content",
+  "description": "Content of claim documents processed by the intake and external OCR/LLM path. The supplied fixture establishes document transfer but does not enumerate the exact fields, attachments, or document variants.",
+  "examples": [
+    "Claim document content; exact fields and attachments are not enumerated in the supplied evidence."
+  ],
+  "source_ids": [
+    "F-01",
+    "F-02",
+    "F-03"
+  ],
+  "epistemic_status": "documented",
+  "handling_notes": [
+    "Treat the content as potentially sensitive pending a field-level inventory and an engagement-appropriate classification.",
+    "Do not infer a legal category, regulatory status, or universal sensitivity level from this fixture."
+  ],
+  "limitations": [
+    "Exact data elements and document types are not enumerated.",
+    "Data subjects and third-party data presence are not established by the supplied fixture.",
+    "Provider identity, processing region, retention, training use, and deletion behavior remain unknown."
+  ]
+}

@@ -1,0 +1,47 @@
+name: Reviewer-assistance prototype validation
+
+on:
+  push:
+    branches:
+      - design/reviewer-competency-lenses
+    paths:
+      - "design-notes/reviewer-assistance/**"
+      - ".github/workflows/reviewer-assistance-validation.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "design-notes/reviewer-assistance/**"
+      - ".github/workflows/reviewer-assistance-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-northstar-prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: design-notes/reviewer-assistance/schemas/requirements.txt
+
+      - name: Install validation dependencies
+        run: python -m pip install -r design-notes/reviewer-assistance/schemas/requirements.txt
+
+      - name: Validate migrated schemas and semantic references
+        run: python design-notes/reviewer-assistance/schemas/validate_northstar_workspace.py
+
+      - name: Run semantic validator unit tests
+        run: python -m unittest discover -s design-notes/reviewer-assistance/schemas/tests -v
+
+      - name: Run offline runtime and adapter contract tests
+        run: python -m unittest discover -s design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness -v
+
+      - name: Exercise adversarial runtime scenario
+        run: python design-notes/reviewer-assistance/examples/advisory-applicability-challenge/runtime_harness/run_harness.py --scenario adversarial

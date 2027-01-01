@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "RES-EXAMPLE-001",
+  "title": "Example security guidance",
+  "publisher": "Example Standards Body",
+  "source_class": "government_publication",
+  "canonical_uri": "https://example.invalid/guidance",
+  "publication_or_version": "Example edition 1",
+  "phases": ["Study", "Review"],
+  "lenses": ["identity", "application_security"],
+  "useful_for": ["Generating questions about identity and authorization."],
+  "authority_for": ["The content and recommendations stated by the publisher."],
+  "not_authority_for": ["Customer implementation or control effectiveness."],
+  "caveats": ["Check current edition and applicability before use."]
+}

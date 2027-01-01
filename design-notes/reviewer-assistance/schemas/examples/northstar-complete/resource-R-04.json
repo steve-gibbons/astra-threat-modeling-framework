@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-04",
+  "title": "OWASP Top 10 API Security Risks — 2023",
+  "publisher": "OWASP API Security Project",
+  "source_class": "community_security_reference",
+  "canonical_uri": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
+  "publication_or_version": "2023 edition",
+  "phases": [
+    "Study",
+    "Target",
+    "Review",
+    "Analyze"
+  ],
+  "lenses": [
+    "api_security",
+    "application_security",
+    "identity",
+    "resilience"
+  ],
+  "useful_for": [
+    "Selecting questions about object-level, property-level, and function-level authorization.",
+    "Considering resource consumption, sensitive business flows, SSRF, inventory, and unsafe API consumption."
+  ],
+  "authority_for": [
+    "OWASP's API risk taxonomy and associated explanatory guidance."
+  ],
+  "not_authority_for": [
+    "Whether any listed risk exists in the fictional system."
+  ],
+  "caveats": [
+    "A risk category is a prompt, not a vulnerability finding or exhaustive threat model."
+  ],
+  "freshness_policy": "Catalogue retrieval date: 2026-12-25; verify edition and current project status at use.",
+  "licence_or_access_note": "Source pointer only; check licence/access before caching or redistribution."
+}

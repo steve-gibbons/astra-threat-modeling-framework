@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-08",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-10",
+    "label": "External OCR/LLM provider"
+  },
+  "relationship": "processes_data_about",
+  "to": {
+    "object_type": "data_category",
+    "object_id": "D-01",
+    "label": "Claim document content"
+  },
+  "basis": "F-01 §6; F-02 AI provider; F-03 ENG-01/AI-01.",
+  "source_ids": [
+    "F-01",
+    "F-02",
+    "F-03"
+  ],
+  "epistemic_status": "documented_and_reported",
+  "interpretation": "Document content is sent to an unspecified provider; exact fields, region, retention, and use are unknown.",
+  "reviewer_action": "Request provider identity, contract schedule, configuration, and data-flow detail."
+}

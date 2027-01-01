@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-06",
+  "from": {
+    "object_type": "component",
+    "object_id": "E-11",
+    "label": "AI orchestration Lambda"
+  },
+  "relationship": "invokes",
+  "to": {
+    "object_type": "component",
+    "object_id": "E-13",
+    "label": "append_triage_note"
+  },
+  "basis": "F-01 §7; F-03 AI-01. Write capability is stated; write scope and side effects remain unknown.",
+  "source_ids": [
+    "F-01",
+    "F-03"
+  ],
+  "epistemic_status": "documented_and_reported",
+  "interpretation": "Write capability is stated; write scope and side effects remain unknown.",
+  "reviewer_action": "Confirm allowed fields, claim scoping, idempotency, and downstream triggers."
+}

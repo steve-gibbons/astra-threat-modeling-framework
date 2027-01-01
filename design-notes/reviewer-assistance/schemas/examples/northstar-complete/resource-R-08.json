@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-08",
+  "title": "Data protection in Amazon Cognito",
+  "publisher": "Amazon Web Services",
+  "source_class": "vendor_product_documentation",
+  "canonical_uri": "https://docs.aws.amazon.com/cognito/latest/developerguide/data-protection.html",
+  "publication_or_version": "Current online documentation; retrieved 2026-12-25",
+  "phases": [
+    "Study",
+    "Review"
+  ],
+  "lenses": [
+    "identity",
+    "privacy",
+    "cloud_architecture"
+  ],
+  "useful_for": [
+    "Understanding AWS's shared-responsibility statements and documented transport/security guidance for Cognito."
+  ],
+  "authority_for": [
+    "AWS Cognito service behavior and AWS recommendations."
+  ],
+  "not_authority_for": [
+    "Northstar's token configuration, data handling, or compliance."
+  ],
+  "caveats": [
+    "Shared responsibility does not eliminate customer configuration and application responsibilities."
+  ],
+  "freshness_policy": "Catalogue retrieval date: 2026-12-25; re-check current documentation at use.",
+  "licence_or_access_note": "Source pointer only; check licence/access before caching or redistribution."
+}

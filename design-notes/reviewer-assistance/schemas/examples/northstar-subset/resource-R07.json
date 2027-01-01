@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-07",
+  "title": "OWASP Top 10 for Agentic Applications 2026",
+  "publisher": "OWASP GenAI Security Project",
+  "source_class": "community_security_reference",
+  "canonical_uri": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+  "related_uris": ["https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf"],
+  "publication_or_version": "2026 edition",
+  "phases": ["Study", "Target", "Review", "Analyze"],
+  "lenses": ["agentic_ai", "identity", "delegated_authority", "tool_security", "runtime_isolation"],
+  "useful_for": ["Generating bounded questions about agent tool misuse, identity, permissions, and evaluation."],
+  "authority_for": ["OWASP's published agentic-application risk taxonomy."],
+  "not_authority_for": ["Proof of a vulnerability or exploitability in Northstar."],
+  "caveats": ["Use selectively as a reference; it is not an ASTRA checklist or scoring model."]
+}

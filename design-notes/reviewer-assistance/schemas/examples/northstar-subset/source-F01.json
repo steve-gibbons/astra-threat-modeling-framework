@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "source_id": "F-01",
+  "source_kind": "architecture_artifact",
+  "title": "Northstar Claims architecture narrative",
+  "publisher_or_author": "Synthetic engagement fixture",
+  "origin": {"kind": "generated_fixture", "artifact_locator": "synthetic-claims-agent/01-source-pack.md#F-01"},
+  "retrieved_at": "2026-12-25T00:00:00Z",
+  "epistemic_status": "documented",
+  "authority_scope": ["The fictional architecture and intended component flow described in the fixture."],
+  "limitations": ["Does not prove deployed configuration, operational behavior, or control effectiveness."],
+  "handling": {"untrusted_content": true, "contains_embedded_instructions": false}
+}

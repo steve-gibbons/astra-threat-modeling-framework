@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "T-STUDY-03",
+  "phase": "Study",
+  "priority": "P1",
+  "question": "What authority can the AI orchestration and its tools exercise?",
+  "trigger_source_ids": ["F-01", "F-03"],
+  "entity_ids": ["E-11", "E-12", "E-13", "E-14", "E-15"],
+  "scope": ["Review the synthetic design statements and research public agent/tool authorization guidance."],
+  "exclusions": ["No provider contact, live tool invocation, configuration access, scanning, or model red-team activity."],
+  "resource_ids": ["R-03", "R-06", "R-07"],
+  "expected_outputs": ["Tool/action inventory", "Identity and authorization questions", "Evidence requests and explicit unknowns"],
+  "stop_condition": "Stop when the authority boundary and missing evidence are enumerated; do not infer implementation from general guidance.",
+  "human_gate": "Human approval is required before any specialist conclusion or official ASTRA disposition.",
+  "status": "proposed"
+}

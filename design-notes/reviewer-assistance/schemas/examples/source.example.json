@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "source_id": "SRC-EXAMPLE-001",
+  "source_kind": "vendor_documentation",
+  "title": "Example vendor security advisory",
+  "publisher_or_author": "Example Vendor",
+  "origin": {
+    "kind": "public_url",
+    "uri": "https://example.invalid/advisory/001"
+  },
+  "retrieved_at": "2026-12-25T12:00:00Z",
+  "version_or_edition": "Example edition 1",
+  "epistemic_status": "documented",
+  "authority_scope": ["The publisher's stated affected product and version range"],
+  "limitations": ["Does not establish customer deployment or configuration."],
+  "handling": {
+    "untrusted_content": true,
+    "contains_embedded_instructions": false
+  }
+}

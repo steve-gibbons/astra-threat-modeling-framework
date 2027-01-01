@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "TASK-EXAMPLE-001",
+  "phase": "Study",
+  "priority": "P1",
+  "question": "Which identity authorizes this service-to-service operation?",
+  "trigger_source_ids": ["SRC-EXAMPLE-001"],
+  "entity_ids": ["COMP-API-01"],
+  "scope": ["Review supplied design evidence and authoritative public documentation."],
+  "exclusions": ["No live testing or configuration access."],
+  "resource_ids": ["RES-EXAMPLE-001"],
+  "expected_outputs": ["A bounded research note and reviewer evidence request."],
+  "stop_condition": "Stop when the authorization boundary and missing evidence are stated.",
+  "human_gate": "Human reviewer approves any scope change or specialist conclusion.",
+  "status": "proposed"
+}

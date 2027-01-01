@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "relationship_id": "X-12",
+  "from": {
+    "object_type": "claim",
+    "object_id": "C-RECOVERY-02"
+  },
+  "relationship": "reported_by",
+  "to": {
+    "object_type": "source",
+    "object_id": "F-03"
+  },
+  "basis": "F-03 OPS-01 says no full end-to-end exercise with provider unavailable has been run.",
+  "source_ids": [
+    "F-03"
+  ],
+  "epistemic_status": "reported",
+  "interpretation": "The reported absence of a full exercise qualifies the recovery picture; it does not prove backups are absent.",
+  "reviewer_action": "Clarify scope/date of tests and provider outage reconciliation."
+}

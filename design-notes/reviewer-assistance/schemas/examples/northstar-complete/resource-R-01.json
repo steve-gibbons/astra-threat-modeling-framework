@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1.0",
+  "resource_id": "R-01",
+  "title": "Serverless Applications Lens",
+  "publisher": "Amazon Web Services",
+  "source_class": "vendor_architecture_guidance",
+  "canonical_uri": "https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/restful-microservices.html",
+  "related_uris": [
+    "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/serverless-applications-lens/wellarchitected-serverless-applications-lens.pdf#page=15"
+  ],
+  "publication_or_version": "AWS Well-Architected Framework lens; version/date must be checked at use",
+  "phases": [
+    "Study",
+    "Target",
+    "Analyze"
+  ],
+  "lenses": [
+    "cloud_architecture",
+    "serverless",
+    "api_security",
+    "resilience"
+  ],
+  "useful_for": [
+    "Understanding AWS's documented serverless reference patterns.",
+    "Generating architecture questions about API Gateway, Lambda, and DynamoDB."
+  ],
+  "authority_for": [
+    "AWS service capabilities and AWS's recommended architecture patterns."
+  ],
+  "not_authority_for": [
+    "The fictional customer's actual configuration, control effectiveness, or compliance."
+  ],
+  "caveats": [
+    "Vendor guidance; architecture examples are not independent assurance.",
+    "Confirm current page/version and service behavior when used."
+  ],
+  "freshness_policy": "Catalogue retrieval date: 2026-12-25; check the current page/version and service behavior at use.",
+  "licence_or_access_note": "Source pointer only; check licence/access before caching or redistribution."
+}
