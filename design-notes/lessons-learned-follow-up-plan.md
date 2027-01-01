@@ -26,6 +26,9 @@ Convert the consolidated candidate lessons into the smallest useful set of valid
 - [x] Record the author's precedence decision: the Practitioner’s Manual governs the Quick Guide and UWS.
 - [x] Update the Manual and Quick Guide to define Review Completion / Information Gap for otherwise uncategorized Critical Action Items.
 - [x] Run static Quick Guide consistency checks against the Manual: RCID taxonomy, six statuses, six risk levels/matrix, treatment strategies, six record types, and the dedicated AI fallback rule are present; the stale Closed definition is absent.
+- [x] Redesign the participant exercise for lower burden: one structured response row per scenario, short selections/phrases, optional rationale, and facilitator-owned analysis.
+- [x] Add a reusable six-scenario response-template CSV; it is a calibration aid, not a new UWS field set or ASTRA workflow.
+- [x] Reduce the proposed participant time target from 45–60 to 30–40 minutes; mark it explicitly as unpiloted.
 
 ## P0 — Artifact reconciliation
 
@@ -65,13 +68,16 @@ Detailed findings: [v1.3.0 artifact reconciliation](./v1.3.0-artifact-reconcilia
 
 | Task | Status | Notes |
 |---|---|---|
-| Draft independent-practitioner protocol | Complete | Six scenarios; 45–60 minutes; no expected answers shown in participant pack. |
+| Draft independent-practitioner protocol | Complete | Six scenarios; now structured for a 30–40 minute target; time target awaits pilot. |
+| Prepare participant response template | Complete | One response row per scenario; concise selections and short phrases; optional rationale. |
+| Pilot participant burden | Pending | Record actual elapsed time and friction before inviting external participants. |
 | Collect independent responses | Pending external participants | Assistant self-review is not independent calibration. |
 | Analyze divergences | Pending responses | Classify as wording gap, example gap, cross-artifact drift, methodology gap, or participant knowledge gap. |
 | Decide minimal wording/example changes | Pending responses | Prefer clarification over new fields or record types. |
 | Revisit closure guidance | Candidate | Manual says “Fully resolved. No further action needed”; verification evidence is not an explicit current requirement. |
 
-Protocol: [independent-practitioner calibration](./practitioner-calibration-protocol.md).
+Protocol: [independent-practitioner calibration](./practitioner-calibration-protocol.md).  
+Participant response template: [calibration response template](./practitioner-calibration-response-template.csv).
 
 ## P2 — Targeted optional guidance
 
@@ -87,7 +93,7 @@ No universal testing checklist is proposed.
 Deferred:
 - Resource-aware polling and automation guidance.
 - Reusable Shostack four-question assessment prompt.
-- Structured failure-register guidance for complex engagements only.
+- Structured failure-register guidance for complex engagements.
 
 These remain supporting practices, not ASTRA core workflow requirements.
 
@@ -107,4 +113,6 @@ PR #2 merged the Manual, Quick Guide, reconciliation findings, calibration proto
 
 **Execution update (2026-12-25):** PR #1 merged the STRATA candidate lessons note. PR #5 superseded the stale-base PR #3 and merged the emerging-technology profiles, AI architecture assessment, CVE/CWE research plan, exercise-adapter note, questionnaire updates, and README links. PR #6 aligned the independent-practitioner calibration protocol to Manual v1.3.0 and explicitly gated participant sessions on UWS reconciliation and regression. PR #8 separated the participant-facing scenario pack from the facilitator protocol and rubric, so independent participants can receive a clean handout. PR #3 was closed as superseded. These merges add candidate guidance only; they do not ratify it or authorize release.
 
-The next substantive work is to reconcile the canonical UWS lookup and dependent workbook behavior, then run regression checks. Independent calibration still requires actual independent practitioners; do not fabricate results or substitute this assistant's own review.
+**Calibration burden reduction (2026-12-25):** The participant pack now targets 30–40 minutes, uses one structured response row per scenario, limits free text to one useful follow-up/evidence request, makes rationale optional, and leaves comparison, issue classification, and recommendations to the facilitator. A CSV response template is supplied. This target is unpiloted and must not be represented as measured. No external participants have completed calibration.
+
+The next substantive work is to reconcile the canonical UWS lookup and dependent workbook behavior, then run regression checks. Only after that gate should the streamlined calibration be piloted and independent participants invited. Do not fabricate results or substitute this assistant's own review.
