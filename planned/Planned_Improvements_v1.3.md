@@ -73,3 +73,24 @@ The enhancements below are prioritized to be practical, high-impact, and communi
 ---
 
 # End of ASTRA v1.3 Planned Improvements Document
+
+
+---
+
+## Subsequent design track — portable review package and offline capture
+
+**Status:** Discovery draft opened on `design/review-package-discovery`; not part of the v1.3 release scope and not ratified.
+
+A separate design track has begun for an offline-first capture application and portable ASTRA review package. The first draft is maintained in [ASTRA Review Package Specification — Discovery and Draft](../design-notes/review-package-specification-discovery.md).
+
+Current design direction:
+- Give every participant an individual workspace, independent of role.
+- Promote selected contributions explicitly into official role/group input buckets.
+- Keep frozen review-specific source material separate from reusable boilerplate templates.
+- Keep prepared, audience-readable deliverables separate from the full official input record.
+- Model person, role, assignment, workspace, contribution, artifact identity, and artifact version as distinct concepts.
+- Preserve authorship, immutable submitted versions, provenance, and derivation links through consolidation and publication.
+- Support offline contribution import, additive merge, and explicit conflict resolution; never silently overwrite competing revisions.
+- Build sanitized, synthetic, and composite examples for both contributors/reviewees and practitioners/reviewers.
+
+Next step: complete the artifact inventory and source-to-destination mapping before ratifying a directory tree, archive format, manifest schema, or application architecture. See the discovery draft for the provisional tree, candidate manifest fields, acceptance criteria, and unresolved decisions.
