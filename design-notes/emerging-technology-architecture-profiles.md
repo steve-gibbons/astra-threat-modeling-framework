@@ -127,12 +127,15 @@ The U.S. Government's 2026-12-30 follow-up statement identifies specific public-
 | Algorithm or family | Architecture-review treatment |
 |---|---|
 | DSA | Highest urgency in the statement. Identify use in signatures, certificates, code signing, and trust infrastructure; mitigate immediately by replacing or disabling affected uses where feasible, with compensating controls while migration is completed. |
-| Deprecated IKE Diffie-Hellman groups 22, 23, and 24 | Highest urgency. Identify VPN/IKE peers and negotiated groups; configure approved alternatives and verify both ends and operational dependencies. |
+| Finite-field Diffie-Hellman and MQV with FIPS 186-type parameters | NIST's current transition page marks these disallowed now. Identify TLS DHE, IKE and other key-agreement uses; replace or disable affected parameters and verify both ends. |
+| Deprecated IKE Diffie-Hellman groups 22, 23, and 24 | Highest urgency in the USG statement. Identify VPN/IKE peers and negotiated groups; configure approved alternatives and verify both ends and operational dependencies. |
 | Pairing-based elliptic-curve cryptography | Highest urgency. Identify protocols, libraries, identity systems, and specialist applications using pairings; remove exposure or apply effective compensating controls pending migration. |
 | Prime-field ECC other than P-384 or P-521, including P-256 and Ed25519 | Accelerated transition. Inventory ECDH/ECDSA, EdDSA, certificates, signatures, and dependent trust chains; plan migration to suitable PQC standards. |
 | P-384 and P-521 | The statement identifies these as interim approved classical choices where appropriate. They are **not post-quantum** and should not be mistaken for completion of PQC migration. |
 
 The statement calls DSA, the deprecated DH groups, and pairing-based cryptography the most vulnerable of the listed categories and recommends immediate mitigation. It calls for rapid transition of ECC in accordance with NSA, NIST, and CISA guidance. Apply the stated urgency proportionately to actual use, exposure, asset value, and migration feasibility.
+
+The statement's examples are illustrative, not an exhaustive inventory. Include **Curve25519/X25519 key agreement** in discovery where present (for example, WireGuard uses Curve25519 for ECDH and SSH defines the `curve25519-sha256` key-exchange method using X25519). These are not named in the statement's examples; classify them against the broader prime-field ECC transition category and current protocol-specific NSA/NIST guidance rather than assuming that an unlisted curve is exempt. Record the actual protocol, provider, negotiated group, and deployment policy before assigning a finding. WireGuard also documents an optional pre-shared symmetric key mixed into its handshake as an additional layer for post-quantum resistance; assess that separately for entropy, provisioning, rotation, and policy rather than treating it as interchangeable with ML-KEM.
 
 **PQC primitive selection is use-case specific**
 
@@ -572,6 +575,9 @@ The guidance should be revised if the assistant systematically over-selects meth
 - UK Department for Science, Innovation and Technology, [Emerging technologies and their effect on cyber security](https://www.gov.uk/government/publications/emerging-technology-pairings-and-their-effects-on-cyber-security/emerging-technologies-and-their-effect-on-cyber-security), 8 August 2025. Technology convergence across AI, blockchain, IoT, edge, quantum, 6G, robotics, and related domains.
 - World Economic Forum, [Global Cybersecurity Outlook 2026 — The Trends Reshaping Cybersecurity](https://www.weforum.org/publications/global-cybersecurity-outlook-2026/3-the-trends-reshaping-cybersecurity). Survey and analysis of AI, cloud, quantum, robotics, decentralized, and space infrastructure; survey perceptions are not incident-frequency measurements.
 - NIST, [Post-Quantum Cryptography](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography) and [NIST IR 8547: Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final), October 2026.
+- NIST, [Cryptographic Algorithm Transitions](https://csrc.nist.gov/Projects/crypto-transitions), updated 30 December 2026.
+- IETF, [RFC 7748: Elliptic Curves for Security](https://www.rfc-editor.org/rfc/rfc7748.html) and [RFC 8731: Secure Shell Key Exchange Method Using Curve25519 and Curve448](https://www.rfc-editor.org/rfc/rfc8731.html).
+- WireGuard, [Protocol & Cryptography](https://www.wireguard.com/protocol/), documenting Curve25519 ECDH in the WireGuard handshake.
 - CISA, [Post-Quantum Considerations for Operational Technology](https://www.cisa.gov/sites/default/files/2024-10/Post-Quantum%20Considerations%20for%20Operational%20Technology%20%28508%29.pdf). OT-specific performance, lifecycle, and safety constraints.
 - NSA, [Model Context Protocol: Security Design Considerations](https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.PDF), May 2026. Agentic tool, identity, context, and trust concerns.
 - NIST, [AI RMF Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1). AI lifecycle and generative AI risk considerations.
